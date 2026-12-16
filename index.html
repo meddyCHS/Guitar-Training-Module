@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guitar Training Module</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 0.35;
+      }
+      100% {
+        transform: scale(0.95);
+        opacity: 0.9;
+      }
+    }
+
+    .active-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.7s ease-in-out infinite;
+    }
+
+    .fret-circle-interactive {
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .fret-circle-interactive:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Custom subtle scrollbar for narrow viewports */
+    .board-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .board-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    .board-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <!-- Header & Tabs -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-200">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">Guitar Training Module</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Fretboard Trainer · Answer Key · Tuner · Circle of Fifths</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <nav class="inline-flex flex-wrap bg-slate-200/80 p-1 rounded-xl" role="tablist" aria-label="Module views">
+          <button
+            id="tab-quiz"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-quiz"
+            class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm"
+          >
+            Fretboard Quiz
+          </button>
+          <button
+            id="tab-key"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-key"
+            class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Answer Key
+          </button>
+          <button
+            id="tab-tuner"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-tuner"
+            class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Tuner
+          </button>
+          <button
+            id="tab-cof"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-cof"
+            class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Circle of Fifths
+          </button>
+        </nav>
+
+        <button
+          id="btn-sound"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+          title="Toggle guitar pluck audio"
+          aria-pressed="true"
+        >
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-label">Audio On</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: QUIZ PANEL -->
+    <main id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" class="mt-5 space-y-5">
+      <!-- Top Controls & Stats Bar -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Stats -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs sm:text-sm font-medium text-slate-700">
+              Progress: <span id="stat-progress" class="font-bold text-slate-900">0 / 72</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-emerald-50 text-xs sm:text-sm font-medium text-emerald-700">
+              Correct: <span id="stat-correct" class="font-bold">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-rose-50 text-xs sm:text-sm font-medium text-rose-700">
+              Missed: <span id="stat-missed" class="font-bold">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-amber-50 text-xs sm:text-sm font-medium text-amber-800">
+              Accuracy: <span id="stat-accuracy" class="font-bold">—</span>
+            </div>
+          </div>
+
+          <!-- Reveal Toggle + Reset -->
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 hover:bg-slate-100 transition-colors">
+              <input
+                id="toggle-reveal"
+                type="checkbox"
+                class="sr-only peer"
+              />
+              <div class="relative w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-amber-600 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+              <span class="text-xs sm:text-sm font-medium text-slate-700">Reveal Previously Answered</span>
+            </label>
+
+            <button
+              id="btn-reset"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.98] transition-all shadow-sm"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              Reset Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-slate-600">
+              <span class="font-medium">Frets:</span>
+              <select id="select-range" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="1-12" selected>Frets 1–12 (Full Octave)</option>
+                <option value="1-5">Frets 1–5 (Open Position)</option>
+                <option value="5-9">Frets 5–9 (Mid Neck)</option>
+                <option value="8-12">Frets 8–12 (Upper Neck)</option>
+              </select>
+            </label>
+
+            <label class="inline-flex items-center gap-1.5 text-slate-600">
+              <span class="font-medium">Notes:</span>
+              <select id="select-notes" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="all" selected>All Chromatic (12 Notes)</option>
+                <option value="natural">Natural Notes Only (A–G)</option>
+              </select>
+            </label>
+
+            <div class="inline-flex items-center gap-1.5 text-slate-600">
+              <span class="font-medium">Display:</span>
+              <div class="inline-flex bg-slate-100 p-0.5 rounded-lg" role="group" aria-label="Accidental display mode">
+                <button type="button" data-acc="sharp" class="acc-btn px-2 py-0.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm">#</button>
+                <button type="button" data-acc="flat" class="acc-btn px-2 py-0.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">♭</button>
+                <button type="button" data-acc="both" class="acc-btn px-2 py-0.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">#/♭</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-amber-200"></span>Current</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Correct</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Missed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Fretboard Container (Quiz) -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-5">
+        <div class="board-scroll overflow-x-auto pb-1">
+          <div id="quiz-fretboard-wrap" class="min-w-[780px] relative">
+            <svg id="quiz-fretboard" viewBox="0 0 1140 305" class="w-full h-auto block select-none" role="img" aria-label="Interactive guitar fretboard quiz"></svg>
+          </div>
+        </div>
+
+        <!-- Hover Tooltip Readout (only shows details for revealed frets) -->
+        <div class="mt-2 flex items-center justify-between text-xs text-slate-500 min-h-[1.25rem]">
+          <span id="quiz-hover-info">Tip: Answer using the note buttons below or type a note (e.g., F#, Gb, C) and press Enter.</span>
+          <span id="quiz-hidden-badge" class="font-medium text-slate-400">Answered labels hidden</span>
+        </div>
+      </section>
+
+      <!-- Active Question & Answer Input Panel -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <!-- Prompt Header + Feedback -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-amber-100 text-amber-800 font-bold text-sm shrink-0">?</span>
+            <div>
+              <p id="prompt-title" class="text-base sm:text-lg font-bold text-slate-900">Identify the highlighted fret</p>
+              <p id="prompt-subtitle" class="text-xs sm:text-sm text-slate-500">Enharmonic equivalents (e.g., C# and Db) are both accepted.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button
+              id="btn-play-current"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              <span>♪</span> Play Pitch
+            </button>
+            <button
+              id="btn-skip"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors"
+            >
+              Skip &amp; Reveal
+            </button>
+          </div>
+        </div>
+
+        <!-- Last Answer Feedback Banner -->
+        <div id="feedback-banner" class="hidden rounded-xl px-4 py-2.5 text-sm font-medium border flex items-center justify-between gap-2">
+          <span id="feedback-text"></span>
+          <span id="feedback-streak" class="text-xs font-semibold opacity-80"></span>
+        </div>
+
+        <!-- Quiz Complete Card (hidden until finished) -->
+        <div id="complete-card" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-center space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-emerald-900">Fretboard Round Complete!</h2>
+          <p id="complete-summary" class="text-sm text-emerald-800"></p>
+          <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
+            <button id="btn-complete-reveal" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 transition-colors">
+              Reveal All Answers on Board
+            </button>
+            <button id="btn-complete-reset" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 transition-colors">
+              Start New Randomized Round
+            </button>
+          </div>
+        </div>
+
+        <!-- Chromatic Note Buttons + Text Input -->
+        <div id="answer-controls" class="space-y-4">
+          <!-- 12 Note Buttons -->
+          <div id="note-buttons" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-2"></div>
+
+          <!-- Quick Text Input Form -->
+          <form id="text-answer-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-slate-100">
+            <label for="text-answer-input" class="text-xs sm:text-sm font-medium text-slate-600 shrink-0">Or type note:</label>
+            <input
+              id="text-answer-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="e.g. C, F#, Bb"
+              class="flex-1 sm:max-w-[200px] px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 text-sm font-semibold rounded-xl bg-amber-600 text-white hover:bg-amber-700 active:scale-[0.98] transition-all"
+            >
+              Submit
+            </button>
+            <span id="text-input-error" class="text-xs text-rose-600 font-medium hidden">Enter a valid note (A–G, optional # or b).</span>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: STATIC ANSWER KEY PANEL -->
+    <section id="panel-key" role="tabpanel" aria-labelledby="tab-key" class="hidden mt-5 space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Complete Fretboard Answer Key</h2>
+            <p class="text-xs sm:text-sm text-slate-500">All open strings and frets 1–12 in standard tuning. Click any note to hear its pitch.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-600">
+              <span class="font-medium">Notation:</span>
+              <div class="inline-flex bg-slate-100 p-0.5 rounded-lg" role="group" aria-label="Answer key notation">
+                <button type="button" data-key-acc="sharp" class="key-acc-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm">Sharps (#)</button>
+                <button type="button" data-key-acc="flat" class="key-acc-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">Flats (♭)</button>
+                <button type="button" data-key-acc="both" class="key-acc-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">Both</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note Highlighter Bar -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+          <span class="text-xs font-medium text-slate-500 mr-1">Highlight note:</span>
+          <div id="key-highlight-buttons" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Static Answer Key Fretboard -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-5">
+        <div class="board-scroll overflow-x-auto pb-1">
+          <div class="min-w-[820px]">
+            <svg id="key-fretboard" viewBox="0 0 1180 305" class="w-full h-auto block select-none" role="img" aria-label="Static guitar fretboard answer key showing all notes"></svg>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex items-center gap-4">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-700 inline-block"></span>
+              Natural Notes (A, B, C, D, E, F, G)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-indigo-900 border border-indigo-400 inline-block"></span>
+              Sharps / Flats (Accidentals)
+            </span>
+          </div>
+          <span id="key-clicked-note" class="font-medium text-amber-700">Click any note circle to play its pitch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OPEN-STRING TUNER PANEL -->
+    <section id="panel-tuner" role="tabpanel" aria-labelledby="tab-tuner" class="hidden mt-5 space-y-5">
+      <!-- Tuning Selector & Custom Creator Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Open-String Guitar Tuner</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Click any open string to play a 5-second reference tone. Click the active string again to cancel.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="tuner-select" class="text-xs sm:text-sm font-medium text-slate-600">Tuning:</label>
+            <select
+              id="tuner-select"
+              class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            ></select>
+            <button
+              id="btn-tuner-new-custom"
+              type="button"
+              class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors"
+            >
+              + Custom Tuning
+            </button>
+            <button
+              id="btn-tuner-delete-custom"
+              type="button"
+              class="hidden px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Custom Tuning Creator (hidden by default) -->
+        <div id="custom-tuning-panel" class="hidden rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">Create Custom Tuning</h3>
+            <span class="text-xs text-slate-500">Starts at standard A = 440 Hz reference</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label for="custom-tuning-name" class="text-xs sm:text-sm font-medium text-slate-700 shrink-0">Tuning Name:</label>
+            <input
+              id="custom-tuning-name"
+              type="text"
+              maxlength="40"
+              placeholder="e.g. Open C6 or My Drop B"
+              class="flex-1 sm:max-w-xs px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+            <span id="custom-tuning-error" class="hidden text-xs font-medium text-rose-600">Please enter a name for your custom tuning.</span>
+          </div>
+
+          <div id="custom-string-pickers" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              id="btn-custom-cancel"
+              type="button"
+              class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              id="btn-custom-save"
+              type="button"
+              class="px-4 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors shadow-sm"
+            >
+              Save Custom Tuning
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open Strings Interactive Display -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span id="tuner-tuning-summary" class="font-semibold text-slate-700">Standard · E2 – A2 – D3 – G3 – B3 – E4</span>
+          <span id="tuner-status-readout" class="font-medium text-amber-700">Click any open string to play its 5s reference tone</span>
+        </div>
+
+        <div id="tuner-strings-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Bottom Reference Frequency Slider & Input Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Reference Frequency (A4)</h3>
+            <p class="text-xs text-slate-500">Adjusts all 6 open strings proportionally for this tuning and stays saved until reset.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5">
+              <span class="text-xs font-semibold text-slate-500">A4 =</span>
+              <input
+                id="tuner-ref-input"
+                type="number"
+                min="380"
+                max="500"
+                step="0.1"
+                value="440"
+                aria-label="Reference frequency in Hz"
+                class="w-20 text-sm font-bold text-slate-900 bg-transparent focus:outline-none text-right"
+              />
+              <span class="text-xs font-semibold text-slate-500">Hz</span>
+            </div>
+
+            <button
+              id="btn-tuner-reset-ref"
+              type="button"
+              class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              Reset to 440 Hz
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <input
+            id="tuner-ref-slider"
+            type="range"
+            min="415"
+            max="465"
+            step="0.5"
+            value="440"
+            aria-label="Reference frequency slider"
+            class="w-full accent-amber-600 cursor-pointer"
+          />
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span>415 Hz</span>
+            <span id="tuner-cents-readout" class="font-semibold text-slate-700">Standard Pitch (0.0 cents)</span>
+            <span>465 Hz</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INTERACTIVE CIRCLE OF FIFTHS PANEL -->
+    <section id="panel-cof" role="tabpanel" aria-labelledby="tab-cof" class="hidden mt-5 space-y-5">
+      <!-- Interactive Wheel + Live Key Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Interactive SVG Circle of Fifths -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Interactive Circle of Fifths</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Click any Major (outer) or Relative Minor (inner) wedge to inspect its key and chord family.</p>
+            </div>
+            <div class="inline-flex bg-slate-100 p-0.5 rounded-lg text-xs" role="group" aria-label="Key mode focus">
+              <button id="cof-mode-major" type="button" class="px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm">Major Focus</button>
+              <button id="cof-mode-minor" type="button" class="px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900">Minor Focus</button>
+            </div>
+          </div>
+
+          <div class="max-w-[460px] mx-auto">
+            <svg id="cof-svg" viewBox="0 0 460 460" class="w-full h-auto block select-none" role="img" aria-label="Interactive Circle of Fifths wheel"></svg>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 pt-1 border-t border-slate-100">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>Selected Key (I / i)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>IV &amp; V Neighbors</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-500 inline-block"></span>Related Chords (ii, iii, vi)</span>
+          </div>
+        </div>
+
+        <!-- Right: Key Details, Diatonic Chords & Audio Preview -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="cof-key-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 mb-1">0 Sharps / Flats</span>
+              <h3 id="cof-key-title" class="text-xl font-extrabold text-slate-900">C Major</h3>
+              <p id="cof-key-relative" class="text-xs sm:text-sm text-slate-500">Relative Minor: A Minor</p>
+            </div>
+            <button
+              id="btn-cof-play-prog"
+              type="button"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-amber-600 text-white hover:bg-amber-700 active:scale-[0.98] transition-all shadow-sm"
+            >
+              <span>♪</span> Play I–V–vi–IV
+            </button>
+          </div>
+
+          <!-- Key Signature & Scale Notes -->
+          <div class="grid grid-cols-1 gap-3">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Key Signature Accidentals</div>
+              <div id="cof-accidentals" class="text-sm font-bold text-slate-800">None (all natural notes)</div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Scale Notes</div>
+              <div id="cof-scale-notes" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Clickable Diatonic Chords -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Diatonic Chords (Click to Hear)</span>
+              <span id="cof-chord-status" class="text-xs font-medium text-amber-700"></span>
+            </div>
+            <div id="cof-chords-grid" class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- Guitar Application Tip -->
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-amber-800 mb-1">Guitar Tip for This Key</div>
+            <p id="cof-guitar-tip" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paginated Circle of Fifths Guide Box -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <span id="cof-guide-kicker" class="text-xs font-bold uppercase tracking-wider text-amber-700">Guide · Page 1 of 6</span>
+            <h3 id="cof-guide-title" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">What Is the Circle of Fifths?</h3>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="btn-cof-prev"
+              type="button"
+              aria-label="Previous guide page"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 active:scale-95 transition-all shadow-sm"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+
+            <div id="cof-guide-dots" class="inline-flex items-center gap-1.5 px-1"></div>
+
+            <button
+              id="btn-cof-next"
+              type="button"
+              aria-label="Next guide page"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 active:scale-95 transition-all shadow-sm"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="cof-guide-body" class="text-sm text-slate-700 leading-relaxed space-y-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      // ==========================================
+      // 1. MUSIC THEORY & FRETBOARD DATA
+      // ==========================================
+      // Visual top-to-bottom order: String 1 (High e) -> String 6 (Low E)
+      const STRINGS = [
+        { num: 1, label: 'e', fullName: 'String 1 (High e)', openMidi: 64, gauge: 1.3 },
+        { num: 2, label: 'B', fullName: 'String 2 (B)',      openMidi: 59, gauge: 1.65 },
+        { num: 3, label: 'G', fullName: 'String 3 (G)',      openMidi: 55, gauge: 2.05 },
+        { num: 4, label: 'D', fullName: 'String 4 (D)',      openMidi: 50, gauge: 2.5 },
+        { num: 5, label: 'A', fullName: 'String 5 (A)',      openMidi: 45, gauge: 3.0 },
+        { num: 6, label: 'E', fullName: 'String 6 (Low E)',  openMidi: 40, gauge: 3.5 }
+      ];
+
+      const PITCH_CLASSES = [
+        { pc: 0,  sharp: 'C',  flat: 'C',  natural: true },
+        { pc: 1,  sharp: 'C#', flat: 'D♭', natural: false },
+        { pc: 2,  sharp: 'D',  flat: 'D',  natural: true },
+        { pc: 3,  sharp: 'D#', flat: 'E♭', natural: false },
+        { pc: 4,  sharp: 'E',  flat: 'E',  natural: true },
+        { pc: 5,  sharp: 'F',  flat: 'F',  natural: true },
+        { pc: 6,  sharp: 'F#', flat: 'G♭', natural: false },
+        { pc: 7,  sharp: 'G',  flat: 'G',  natural: true },
+        { pc: 8,  sharp: 'G#', flat: 'A♭', natural: false },
+        { pc: 9,  sharp: 'A',  flat: 'A',  natural: true },
+        { pc: 10, sharp: 'A#', flat: 'B♭', natural: false },
+        { pc: 11, sharp: 'B',  flat: 'B',  natural: true }
+      ];
+
+      const NOTE_INPUT_MAP = {
+        'C': 0, 'B#': 0,
+        'C#': 1, 'DB': 1, 'C♯': 1, 'D♭': 1,
+        'D': 2,
+        'D#': 3, 'EB': 3, 'D♯': 3, 'E♭': 3,
+        'E': 4, 'FB': 4, 'F♭': 4,
+        'F': 5, 'E#': 5, 'E♯': 5,
+        'F#': 6, 'GB': 6, 'F♯': 6, 'G♭': 6,
+        'G': 7,
+        'G#': 8, 'AB': 8, 'G♯': 8, 'A♭': 8,
+        'A': 9,
+        'A#': 10, 'BB': 10, 'A♯': 10, 'B♭': 10,
+        'B': 11, 'CB': 11, 'C♭': 11
+      };
+
+      const INLAY_SINGLE_FRETS = new Set([3, 5, 7, 9]);
+      const INLAY_DOUBLE_FRETS = new Set([12]);
+      const TOTAL_FRETS = 12;
+
+      function getNoteInfo(stringIdx, fret) {
+        const midi = STRINGS[stringIdx].openMidi + fret;
+        const pc = ((midi % 12) + 12) % 12;
+        return {
+          ...PITCH_CLASSES[pc],
+          midi,
+          freq: 440 * Math.pow(2, (midi - 69) / 12)
+        };
+      }
+
+      function formatNoteLabel(pcObj, mode) {
+        if (pcObj.natural) return pcObj.sharp;
+        if (mode === 'sharp') return pcObj.sharp;
+        if (mode === 'flat') return pcObj.flat;
+        return `${pcObj.sharp}/${pcObj.flat}`;
+      }
+
+      function posKey(stringIdx, fret) {
+        return `${stringIdx}-${fret}`;
+      }
+
+      // ==========================================
+      // 2. WEB AUDIO SYNTHESIZED GUITAR PLUCK
+      // ==========================================
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function playGuitarNote(freq) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const now = audioCtx.currentTime;
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, now);
+
+          osc2.type = 'sawtooth';
+          osc2.frequency.setValueAtTime(freq, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(Math.min(freq * 6, 4200), now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 280), now + 0.65);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+
+          const mix2 = audioCtx.createGain();
+          mix2.gain.setValueAtTime(0.28, now);
+
+          osc1.connect(filter);
+          osc2.connect(mix2);
+          mix2.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 1.2);
+          osc2.stop(now + 1.2);
+        } catch (_err) {
+          // Audio unavailable in environment
+        }
+      }
+
+      let activeSustainedVoice = null;
+
+      function stopSustainedTone() {
+        if (!activeSustainedVoice) return;
+        const voice = activeSustainedVoice;
+        activeSustainedVoice = null;
+        try {
+          const now = audioCtx.currentTime;
+          voice.masterGain.gain.cancelScheduledValues(now);
+          voice.masterGain.gain.setValueAtTime(Math.max(voice.masterGain.gain.value, 0.0001), now);
+          voice.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.035);
+          voice.oscs.forEach((osc) => {
+            try { osc.stop(now + 0.045); } catch (_e) {}
+          });
+        } catch (_err) {
+          // Ignore cleanup errors
+        }
+        if (typeof voice.onStop === 'function') {
+          voice.onStop();
+        }
+      }
+
+      function playSustainedReferenceTone(freq, durationSec = 5.0, sourceKey = null, onStop = null) {
+        if (!soundEnabled) return false;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return false;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          // Stop any previously playing Answer Key tone cleanly
+          stopSustainedTone();
+
+          const now = audioCtx.currentTime;
+          const fadeIn = 0.03;
+          const fadeOut = 0.15;
+          const sustainEnd = Math.max(now + fadeIn + 0.1, now + durationSec - fadeOut);
+          const stopTime = now + durationSec;
+
+          // Rich harmonic stack for a full, steady reference tone across all strings (including low E2)
+          const layers = [
+            { type: 'sine',     mult: 1, gain: 0.62 },
+            { type: 'triangle', mult: 1, gain: 0.34 },
+            { type: 'sine',     mult: 2, gain: 0.18 },
+            { type: 'sine',     mult: 3, gain: 0.06 }
+          ];
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(Math.min(freq * 5.5, 3400), now);
+
+          const masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, now);
+          masterGain.gain.linearRampToValueAtTime(0.32, now + fadeIn);
+          masterGain.gain.setValueAtTime(0.32, sustainEnd);
+          masterGain.gain.linearRampToValueAtTime(0.0001, stopTime);
+
+          filter.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+
+          const oscs = layers.map((layer) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = layer.type;
+            osc.frequency.setValueAtTime(freq * layer.mult, now);
+            g.gain.setValueAtTime(layer.gain, now);
+            osc.connect(g);
+            g.connect(filter);
+            osc.start(now);
+            osc.stop(stopTime + 0.02);
+            return osc;
+          });
+
+          const voice = { oscs, layers, filter, masterGain, sourceKey, onStop };
+          activeSustainedVoice = voice;
+          oscs[0].onended = () => {
+            if (activeSustainedVoice === voice) {
+              activeSustainedVoice = null;
+              if (typeof voice.onStop === 'function') {
+                voice.onStop();
+              }
+            }
+          };
+          return true;
+        } catch (_err) {
+          // Audio unavailable in environment
+          return false;
+        }
+      }
+
+      function updateSustainedToneFreq(newFreq) {
+        if (!activeSustainedVoice || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          activeSustainedVoice.oscs.forEach((osc, idx) => {
+            const mult = activeSustainedVoice.layers[idx].mult;
+            osc.frequency.setTargetAtTime(newFreq * mult, now, 0.015);
+          });
+          activeSustainedVoice.filter.frequency.setTargetAtTime(Math.min(newFreq * 5.5, 3400), now, 0.015);
+        } catch (_err) {
+          // Ignore update errors
+        }
+      }
+
+      let cofProgTimers = [];
+
+      function clearCofProgression() {
+        cofProgTimers.forEach((id) => clearTimeout(id));
+        cofProgTimers = [];
+      }
+
+      function playTriadChord(rootMidi, quality = 'major', durationSec = 1.35) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const intervals =
+            quality === 'minor' ? [0, 3, 7, 12] :
+            quality === 'dim'   ? [0, 3, 6, 12] : [0, 4, 7, 12];
+
+          const now = audioCtx.currentTime;
+          intervals.forEach((semi, idx) => {
+            const start = now + idx * 0.028;
+            const freq = 440 * Math.pow(2, (rootMidi + semi - 69) / 12);
+
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = idx === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(Math.min(freq * 4.5, 3000), start);
+
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.10, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0005, start + durationSec);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(start);
+            osc.stop(start + durationSec + 0.05);
+          });
+        } catch (_err) {
+          // Audio unavailable
+        }
+      }
+
+      // ==========================================
+      // 3. APPLICATION STATE
+      // ==========================================
+      const state = {
+        activeTab: 'quiz', // 'quiz' | 'key'
+        fretRange: '1-12',
+        noteFilter: 'all', // 'all' | 'natural'
+        accMode: 'sharp',  // 'sharp' | 'flat' | 'both'
+        revealAnswered: false, // OFF by default per user request
+        queue: [],
+        currentIndex: 0,
+        answered: {}, // key -> { status: 'correct' | 'wrong' | 'skipped', userPc, correctPc }
+        correctCount: 0,
+        missedCount: 0,
+        streak: 0,
+        lastFeedback: null,
+        // Answer Key state
+        keyAccMode: 'sharp',
+        keyHighlightPc: null, // null = all
+        keyPlayingKey: null,
+        // Tuner state
+        tunerSelectedId: 'standard',
+        tunerRefById: {}, // tuningId -> user-selected A4 Hz (defaults to 440)
+        customTunings: [], // [{ id, name, midis: [s6..s1] }]
+        tunerPlayingIdx: null, // 0..5 (visual top-to-bottom string index: 0 = String 1 High .. 5 = String 6 Low)
+        customDraftMidis: [40, 45, 50, 55, 59, 64], // Low String 6 -> High String 1
+        // Circle of Fifths state
+        cofSelectedIdx: 0, // 0 = C Major / A Minor
+        cofMode: 'major',  // 'major' | 'minor'
+        cofGuidePage: 0    // 0..5
+      };
+
+      // Common guitar tunings: midis ordered String 6 (Low) -> String 1 (High)
+      const PRESET_TUNINGS = [
+        { id: 'standard',      name: 'Standard (E A D G B E)',              midis: [40, 45, 50, 55, 59, 64] },
+        { id: 'half-down',     name: 'Half-Step Down (E♭ A♭ D♭ G♭ B♭ E♭)', midis: [39, 44, 49, 54, 58, 63], preferFlat: true },
+        { id: 'full-down',     name: 'Full-Step Down / D Standard',         midis: [38, 43, 48, 53, 57, 62] },
+        { id: 'drop-d',        name: 'Drop D (D A D G B E)',                midis: [38, 45, 50, 55, 59, 64] },
+        { id: 'drop-csharp',   name: 'Drop C# / D♭ (C# G# C# F# A# D#)',   midis: [37, 44, 49, 54, 58, 63] },
+        { id: 'drop-c',        name: 'Drop C (C G C F A D)',                midis: [36, 43, 48, 53, 57, 62] },
+        { id: 'double-drop-d', name: 'Double Drop D (D A D G B D)',         midis: [38, 45, 50, 55, 59, 62] },
+        { id: 'dadgad',        name: 'DADGAD (D A D G A D)',                midis: [38, 45, 50, 55, 57, 62] },
+        { id: 'open-g',        name: 'Open G (D G D G B D)',                midis: [38, 43, 50, 55, 59, 62] },
+        { id: 'open-d',        name: 'Open D (D A D F# A D)',               midis: [38, 45, 50, 54, 57, 62] },
+        { id: 'open-e',        name: 'Open E (E B E G# B E)',               midis: [40, 47, 52, 56, 59, 64] },
+        { id: 'open-a',        name: 'Open A (E A E A C# E)',               midis: [40, 45, 52, 57, 61, 64] },
+        { id: 'open-c',        name: 'Open C (C G C G C E)',                midis: [36, 43, 48, 55, 60, 64] }
+      ];
+
+      const TUNER_STORAGE_KEY = 'guitar_fretboard_tuner_v1';
+
+      function loadTunerPersistence() {
+        try {
+          const raw = localStorage.getItem(TUNER_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.tunerRefById && typeof parsed.tunerRefById === 'object') {
+              state.tunerRefById = parsed.tunerRefById;
+            }
+            if (Array.isArray(parsed.customTunings)) {
+              state.customTunings = parsed.customTunings.filter(
+                (t) => t && typeof t.id === 'string' && typeof t.name === 'string' && Array.isArray(t.midis) && t.midis.length === 6
+              );
+            }
+          }
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveTunerPersistence() {
+        try {
+          localStorage.setItem(TUNER_STORAGE_KEY, JSON.stringify({
+            tunerRefById: state.tunerRefById,
+            customTunings: state.customTunings
+          }));
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function getAllTunings() {
+        return [...PRESET_TUNINGS, ...state.customTunings];
+      }
+
+      function getActiveTuning() {
+        const all = getAllTunings();
+        return all.find((t) => t.id === state.tunerSelectedId) || PRESET_TUNINGS[0];
+      }
+
+      function getTuningRefHz(tuningId) {
+        const val = state.tunerRefById[tuningId];
+        return typeof val === 'number' && Number.isFinite(val) ? val : 440.0;
+      }
+
+      function midiToNoteNameWithOctave(midi, preferFlat = false) {
+        const pc = ((midi % 12) + 12) % 12;
+        const octave = Math.floor(midi / 12) - 1;
+        const pcObj = PITCH_CLASSES[pc];
+        const note = preferFlat ? pcObj.flat : pcObj.sharp;
+        return `${note}${octave}`;
+      }
+
+      function midiToFreq(midi, refHz) {
+        return refHz * Math.pow(2, (midi - 69) / 12);
+      }
+
+      // ==========================================
+      // 4. QUIZ LOGIC
+      // ==========================================
+      function parseFretRange(rangeStr) {
+        const [minStr, maxStr] = rangeStr.split('-');
+        return [parseInt(minStr, 10), parseInt(maxStr, 10)];
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function initQuiz() {
+        const [minFret, maxFret] = parseFretRange(state.fretRange);
+        const items = [];
+        for (let s = 0; s < STRINGS.length; s++) {
+          for (let f = minFret; f <= maxFret; f++) {
+            const info = getNoteInfo(s, f);
+            if (state.noteFilter === 'natural' && !info.natural) continue;
+            items.push({ stringIdx: s, fret: f, key: posKey(s, f), ...info });
+          }
+        }
+        state.queue = shuffleArray(items);
+        state.currentIndex = 0;
+        state.answered = {};
+        state.correctCount = 0;
+        state.missedCount = 0;
+        state.streak = 0;
+        state.lastFeedback = null;
+        renderQuizAll();
+      }
+
+      function getCurrentQuestion() {
+        if (state.currentIndex >= state.queue.length) return null;
+        return state.queue[state.currentIndex];
+      }
+
+      function submitAnswer(chosenPc) {
+        const q = getCurrentQuestion();
+        if (!q) return;
+
+        const isCorrect = chosenPc === q.pc;
+        state.answered[q.key] = {
+          status: isCorrect ? 'correct' : 'wrong',
+          userPc: chosenPc,
+          correctPc: q.pc
+        };
+
+        if (isCorrect) {
+          state.correctCount += 1;
+          state.streak += 1;
+        } else {
+          state.missedCount += 1;
+          state.streak = 0;
+        }
+
+        const correctText = formatNoteLabel(PITCH_CLASSES[q.pc], state.accMode);
+        const userText = formatNoteLabel(PITCH_CLASSES[chosenPc], state.accMode);
+        state.lastFeedback = {
+          type: isCorrect ? 'correct' : 'wrong',
+          message: isCorrect
+            ? `Correct! ${STRINGS[q.stringIdx].fullName}, Fret ${q.fret} is ${correctText}.`
+            : `Not quite — ${STRINGS[q.stringIdx].fullName}, Fret ${q.fret} is ${correctText} (you answered ${userText}).`,
+          streak: state.streak
+        };
+
+        playGuitarNote(q.freq);
+        state.currentIndex += 1;
+        renderQuizAll();
+      }
+
+      function skipQuestion() {
+        const q = getCurrentQuestion();
+        if (!q) return;
+
+        state.answered[q.key] = {
+          status: 'skipped',
+          userPc: null,
+          correctPc: q.pc
+        };
+        state.missedCount += 1;
+        state.streak = 0;
+
+        const correctText = formatNoteLabel(PITCH_CLASSES[q.pc], state.accMode);
+        state.lastFeedback = {
+          type: 'skipped',
+          message: `Skipped — ${STRINGS[q.stringIdx].fullName}, Fret ${q.fret} is ${correctText}.`,
+          streak: 0
+        };
+
+        playGuitarNote(q.freq);
+        state.currentIndex += 1;
+        renderQuizAll();
+      }
+
+      // ==========================================
+      // 5. SVG FRETBOARD RENDERING HELPERS
+      // ==========================================
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function createSvgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
+      }
+
+      function appendCircleLabel(parent, cx, cy, pcObj, mode, fill, radius) {
+        if (!pcObj.natural && mode === 'both') {
+          const t1 = createSvgEl('text', {
+            x: cx,
+            y: cy - 3.6,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill,
+            'font-size': radius >= 14 ? '9.5' : '8.5',
+            'font-weight': '700'
+          });
+          t1.textContent = pcObj.sharp;
+
+          const t2 = createSvgEl('text', {
+            x: cx,
+            y: cy + 5.6,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill,
+            'font-size': radius >= 14 ? '9.5' : '8.5',
+            'font-weight': '700'
+          });
+          t2.textContent = pcObj.flat;
+
+          parent.appendChild(t1);
+          parent.appendChild(t2);
+        } else {
+          const label = formatNoteLabel(pcObj, mode);
+          const t = createSvgEl('text', {
+            x: cx,
+            y: cy + 0.5,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill,
+            'font-size': label.length > 1 ? '11.5' : '12.5',
+            'font-weight': '700'
+          });
+          t.textContent = label;
+          parent.appendChild(t);
+        }
+      }
+
+      function buildBoardBase(svg, { width, boardLeft, boardRight, boardTop, boardBottom, showOpenColumn }) {
+        svg.innerHTML = '';
+        const defs = createSvgEl('defs');
+
+        // Rosewood wood gradient
+        const woodGrad = createSvgEl('linearGradient', { id: `${svg.id}-wood`, x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+        woodGrad.appendChild(createSvgEl('stop', { offset: '0%', 'stop-color': '#4a2c1d' }));
+        woodGrad.appendChild(createSvgEl('stop', { offset: '50%', 'stop-color': '#361e13' }));
+        woodGrad.appendChild(createSvgEl('stop', { offset: '100%', 'stop-color': '#26140c' }));
+        defs.appendChild(woodGrad);
+
+        // Fret wire metallic gradient
+        const fretGrad = createSvgEl('linearGradient', { id: `${svg.id}-fret`, x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+        fretGrad.appendChild(createSvgEl('stop', { offset: '0%', 'stop-color': '#94a3b8' }));
+        fretGrad.appendChild(createSvgEl('stop', { offset: '50%', 'stop-color': '#f1f5f9' }));
+        fretGrad.appendChild(createSvgEl('stop', { offset: '100%', 'stop-color': '#64748b' }));
+        defs.appendChild(fretGrad);
+
+        svg.appendChild(defs);
+
+        const boardWidth = boardRight - boardLeft;
+        const boardHeight = boardBottom - boardTop;
+        const fretWidth = boardWidth / TOTAL_FRETS;
+
+        // Subtle neck shadow
+        svg.appendChild(createSvgEl('rect', {
+          x: boardLeft - 6,
+          y: boardTop - 4,
+          width: boardWidth + 10,
+          height: boardHeight + 8,
+          rx: 6,
+          fill: '#1e100a',
+          opacity: '0.2'
+        }));
+
+        // Fretboard body
+        svg.appendChild(createSvgEl('rect', {
+          x: boardLeft,
+          y: boardTop,
+          width: boardWidth,
+          height: boardHeight,
+          rx: 4,
+          fill: `url(#${svg.id}-wood)`,
+          stroke: '#d6c7b2',
+          'stroke-width': '2'
+        }));
+
+        // Subtle horizontal wood grain streaks
+        for (let i = 1; i <= 7; i++) {
+          const gy = boardTop + (boardHeight / 8) * i;
+          svg.appendChild(createSvgEl('line', {
+            x1: boardLeft + 2,
+            y1: gy,
+            x2: boardRight - 2,
+            y2: gy,
+            stroke: '#5e3926',
+            'stroke-width': '1',
+            opacity: '0.22'
+          }));
+        }
+
+        // Pearloid inlay dots (placed between strings so they don't collide with note circles)
+        const midY = (boardTop + boardBottom) / 2;
+        const stringSpacing = (boardHeight - 36) / (STRINGS.length - 1);
+        const firstStringY = boardTop + 18;
+
+        for (let f = 1; f <= TOTAL_FRETS; f++) {
+          const cx = boardLeft + (f - 0.5) * fretWidth;
+          if (INLAY_SINGLE_FRETS.has(f)) {
+            svg.appendChild(createSvgEl('circle', {
+              cx,
+              cy: midY,
+              r: 6.5,
+              fill: '#f1ede4',
+              opacity: '0.32'
+            }));
+          } else if (INLAY_DOUBLE_FRETS.has(f)) {
+            const y1 = firstStringY + stringSpacing * 1.5;
+            const y2 = firstStringY + stringSpacing * 3.5;
+            svg.appendChild(createSvgEl('circle', { cx, cy: y1, r: 6.5, fill: '#f1ede4', opacity: '0.34' }));
+            svg.appendChild(createSvgEl('circle', { cx, cy: y2, r: 6.5, fill: '#f1ede4', opacity: '0.34' }));
+          }
+        }
+
+        // Vertical fret wires (1..12)
+        for (let f = 1; f <= TOTAL_FRETS; f++) {
+          const fx = boardLeft + f * fretWidth;
+          svg.appendChild(createSvgEl('rect', {
+            x: fx - 2,
+            y: boardTop + 1,
+            width: 4,
+            height: boardHeight - 2,
+            fill: `url(#${svg.id}-fret)`
+          }));
+        }
+
+        // Cream/bone Nut at fret 0
+        svg.appendChild(createSvgEl('rect', {
+          x: boardLeft - 5,
+          y: boardTop - 1,
+          width: 10,
+          height: boardHeight + 2,
+          rx: 2,
+          fill: '#f5efe6',
+          stroke: '#b8aa96',
+          'stroke-width': '1'
+        }));
+
+        // 6 Horizontal Strings + Left Labels
+        const stringYs = [];
+        for (let s = 0; s < STRINGS.length; s++) {
+          const sy = firstStringY + s * stringSpacing;
+          stringYs.push(sy);
+
+          // String shadow
+          svg.appendChild(createSvgEl('line', {
+            x1: boardLeft - 5,
+            y1: sy + 1.5,
+            x2: boardRight,
+            y2: sy + 1.5,
+            stroke: '#000000',
+            'stroke-width': STRINGS[s].gauge,
+            opacity: '0.35'
+          }));
+
+          // String metallic wire
+          svg.appendChild(createSvgEl('line', {
+            x1: boardLeft - 5,
+            y1: sy,
+            x2: boardRight,
+            y2: sy,
+            stroke: s < 2 ? '#e2e8f0' : '#d4b483',
+            'stroke-width': STRINGS[s].gauge
+          }));
+
+          // String name on left
+          const labelX = showOpenColumn ? 24 : boardLeft - 28;
+          const lbl = createSvgEl('text', {
+            x: labelX,
+            y: sy + 0.5,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: '#334155',
+            'font-size': '14',
+            'font-weight': '700'
+          });
+          lbl.textContent = STRINGS[s].label;
+          svg.appendChild(lbl);
+        }
+
+        // Open label header if showing open column
+        if (showOpenColumn) {
+          const openHdr = createSvgEl('text', {
+            x: boardLeft - 28,
+            y: boardBottom + 24,
+            'text-anchor': 'middle',
+            fill: '#64748b',
+            'font-size': '12',
+            'font-weight': '600'
+          });
+          openHdr.textContent = 'Open';
+          svg.appendChild(openHdr);
+        }
+
+        // Fret numbers along bottom
+        for (let f = 1; f <= TOTAL_FRETS; f++) {
+          const cx = boardLeft + (f - 0.5) * fretWidth;
+          const isMarker = INLAY_SINGLE_FRETS.has(f) || INLAY_DOUBLE_FRETS.has(f);
+          const numText = createSvgEl('text', {
+            x: cx,
+            y: boardBottom + 24,
+            'text-anchor': 'middle',
+            fill: isMarker ? '#0f172a' : '#64748b',
+            'font-size': isMarker ? '13' : '12',
+            'font-weight': isMarker ? '700' : '500'
+          });
+          numText.textContent = String(f);
+          svg.appendChild(numText);
+        }
+
+        return { fretWidth, stringYs, boardLeft };
+      }
+
+      // ==========================================
+      // 6. RENDER QUIZ FRETBOARD & UI
+      // ==========================================
+      function renderQuizFretboard() {
+        const svg = document.getElementById('quiz-fretboard');
+        const { fretWidth, stringYs, boardLeft } = buildBoardBase(svg, {
+          width: 1140,
+          boardLeft: 56,
+          boardRight: 1124,
+          boardTop: 18,
+          boardBottom: 262,
+          showOpenColumn: false
+        });
+
+        const [minFret, maxFret] = parseFretRange(state.fretRange);
+        const activeKeys = new Set(state.queue.map((q) => q.key));
+        const currentQ = getCurrentQuestion();
+        const hoverInfo = document.getElementById('quiz-hover-info');
+
+        for (let s = 0; s < STRINGS.length; s++) {
+          const cy = stringYs[s];
+          for (let f = 1; f <= TOTAL_FRETS; f++) {
+            const cx = boardLeft + (f - 0.5) * fretWidth;
+            const key = posKey(s, f);
+            const inScope = f >= minFret && f <= maxFret && activeKeys.has(key);
+            const isCurrent = currentQ && currentQ.key === key;
+            const ans = state.answered[key];
+            const info = getNoteInfo(s, f);
+
+            const g = createSvgEl('g');
+
+            if (isCurrent) {
+              // Pulsing halo ring
+              g.appendChild(createSvgEl('circle', {
+                cx,
+                cy,
+                r: 20,
+                fill: '#f59e0b',
+                opacity: '0.35',
+                class: 'active-pulse'
+              }));
+              // Active blank target circle
+              g.appendChild(createSvgEl('circle', {
+                cx,
+                cy,
+                r: 15.5,
+                fill: '#fffbeb',
+                stroke: '#f59e0b',
+                'stroke-width': '3'
+              }));
+              const qMark = createSvgEl('text', {
+                x: cx,
+                y: cy + 0.5,
+                'text-anchor': 'middle',
+                'dominant-baseline': 'central',
+                fill: '#b45309',
+                'font-size': '15',
+                'font-weight': '800'
+              });
+              qMark.textContent = '?';
+              g.appendChild(qMark);
+            } else if (ans) {
+              if (state.revealAnswered) {
+                // Revealed previously answered circle
+                const fill =
+                  ans.status === 'correct' ? '#16a34a' :
+                  ans.status === 'wrong'   ? '#dc2626' : '#64748b';
+                const stroke =
+                  ans.status === 'correct' ? '#bbf7d0' :
+                  ans.status === 'wrong'   ? '#fecaca' : '#cbd5e1';
+
+                g.setAttribute('class', 'fret-circle-interactive');
+                g.appendChild(createSvgEl('circle', {
+                  cx,
+                  cy,
+                  r: 14.5,
+                  fill,
+                  stroke,
+                  'stroke-width': '2'
+                }));
+                appendCircleLabel(g, cx, cy, info, state.accMode, '#ffffff', 14.5);
+
+                g.addEventListener('mouseenter', () => {
+                  const correctLbl = formatNoteLabel(info, state.accMode);
+                  const detail = ans.status === 'correct'
+                    ? 'Answered correctly'
+                    : ans.status === 'wrong'
+                      ? `Missed (you answered ${formatNoteLabel(PITCH_CLASSES[ans.userPc], state.accMode)})`
+                      : 'Skipped';
+                  hoverInfo.textContent = `${STRINGS[s].fullName} · Fret ${f} — ${correctLbl} (${detail})`;
+                });
+                g.addEventListener('mouseleave', () => {
+                  hoverInfo.textContent = 'Tip: Answer using the note buttons below or type a note (e.g., F#, Gb, C) and press Enter.';
+                });
+                g.addEventListener('click', () => playGuitarNote(info.freq));
+              } else {
+                // Hidden by default after answering: blank-style subtle muted circle (no note text!)
+                g.appendChild(createSvgEl('circle', {
+                  cx,
+                  cy,
+                  r: 12.5,
+                  fill: '#1e293b',
+                  'fill-opacity': '0.52',
+                  stroke: '#94a3b8',
+                  'stroke-width': '1.5',
+                  'stroke-opacity': '0.55'
+                }));
+                g.appendChild(createSvgEl('circle', {
+                  cx,
+                  cy,
+                  r: 3,
+                  fill: '#cbd5e1',
+                  opacity: '0.6'
+                }));
+              }
+            } else if (inScope) {
+              // Unanswered in-scope blank circle in the middle of the fret
+              g.appendChild(createSvgEl('circle', {
+                cx,
+                cy,
+                r: 13,
+                fill: '#0f172a',
+                'fill-opacity': '0.32',
+                stroke: '#e2e8f0',
+                'stroke-width': '1.6',
+                'stroke-opacity': '0.7'
+              }));
+            } else {
+              // Out-of-scope fret (subtle dim blank outline)
+              g.appendChild(createSvgEl('circle', {
+                cx,
+                cy,
+                r: 9,
+                fill: 'none',
+                stroke: '#e2e8f0',
+                'stroke-width': '1',
+                'stroke-opacity': '0.18'
+              }));
+            }
+
+            svg.appendChild(g);
+          }
+        }
+      }
+
+      function renderNoteButtons() {
+        const container = document.getElementById('note-buttons');
+        container.innerHTML = '';
+        const disabled = getCurrentQuestion() === null;
+
+        PITCH_CLASSES.forEach((pcObj) => {
+          if (state.noteFilter === 'natural' && !pcObj.natural) return;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = disabled;
+          const label = formatNoteLabel(pcObj, state.accMode);
+          btn.textContent = label;
+
+          const baseClasses = 'py-2.5 px-1 rounded-xl font-bold text-sm transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm border';
+          const styleClasses = pcObj.natural
+            ? 'bg-white text-slate-900 border-slate-300 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900'
+            : 'bg-slate-800 text-slate-100 border-slate-700 hover:bg-amber-600 hover:border-amber-500 hover:text-white';
+
+          btn.className = `${baseClasses} ${styleClasses}`;
+          btn.addEventListener('click', () => submitAnswer(pcObj.pc));
+          container.appendChild(btn);
+        });
+      }
+
+      function renderQuizUI() {
+        const total = state.queue.length;
+        const answeredCount = state.correctCount + state.missedCount;
+        const accPct = answeredCount > 0 ? `${Math.round((state.correctCount / answeredCount) * 100)}%` : '—';
+
+        document.getElementById('stat-progress').textContent = `${answeredCount} / ${total}`;
+        document.getElementById('stat-correct').textContent = String(state.correctCount);
+        document.getElementById('stat-missed').textContent = String(state.missedCount);
+        document.getElementById('stat-accuracy').textContent = accPct;
+
+        const hiddenBadge = document.getElementById('quiz-hidden-badge');
+        hiddenBadge.textContent = state.revealAnswered
+          ? 'Showing previously answered notes'
+          : 'Answered labels hidden';
+        hiddenBadge.className = state.revealAnswered
+          ? 'font-semibold text-amber-700'
+          : 'font-medium text-slate-400';
+
+        // Feedback banner
+        const fbBanner = document.getElementById('feedback-banner');
+        const fbText = document.getElementById('feedback-text');
+        const fbStreak = document.getElementById('feedback-streak');
+        if (state.lastFeedback) {
+          fbBanner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'bg-slate-100', 'border-slate-200', 'text-slate-700');
+          if (state.lastFeedback.type === 'correct') {
+            fbBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+          } else if (state.lastFeedback.type === 'wrong') {
+            fbBanner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+          } else {
+            fbBanner.classList.add('bg-slate-100', 'border-slate-200', 'text-slate-700');
+          }
+          fbText.textContent = state.lastFeedback.message;
+          fbStreak.textContent = state.lastFeedback.streak >= 2 ? `🔥 Streak: ${state.lastFeedback.streak}` : '';
+        } else {
+          fbBanner.classList.add('hidden');
+        }
+
+        // Current Question vs Complete State
+        const q = getCurrentQuestion();
+        const promptTitle = document.getElementById('prompt-title');
+        const promptSub = document.getElementById('prompt-subtitle');
+        const completeCard = document.getElementById('complete-card');
+        const answerControls = document.getElementById('answer-controls');
+        const btnPlay = document.getElementById('btn-play-current');
+        const btnSkip = document.getElementById('btn-skip');
+
+        if (q) {
+          promptTitle.textContent = `${STRINGS[q.stringIdx].fullName} · Fret ${q.fret}`;
+          promptSub.textContent = 'Select or type the note at the glowing circle. Enharmonic equivalents (e.g., C# / Db) are both accepted.';
+          completeCard.classList.add('hidden');
+          answerControls.classList.remove('hidden');
+          btnPlay.disabled = false;
+          btnSkip.disabled = false;
+        } else {
+          promptTitle.textContent = 'All frets in this round completed!';
+          promptSub.textContent = 'Toggle "Reveal Previously Answered" to inspect your results or reset for a new randomized order.';
+          document.getElementById('complete-summary').textContent =
+            `You scored ${state.correctCount} out of ${total} (${accPct} accuracy).`;
+          completeCard.classList.remove('hidden');
+          answerControls.classList.add('hidden');
+          btnPlay.disabled = true;
+          btnSkip.disabled = true;
+        }
+      }
+
+      function renderQuizAll() {
+        renderQuizFretboard();
+        renderQuizUI();
+        renderNoteButtons();
+      }
+
+      // ==========================================
+      // 7. RENDER STATIC ANSWER KEY TAB
+      // ==========================================
+      function renderKeyHighlightButtons() {
+        const container = document.getElementById('key-highlight-buttons');
+        container.innerHTML = '';
+
+        const makePill = (label, pcVal) => {
+          const isActive = state.keyHighlightPc === pcVal;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = label;
+          btn.className = isActive
+            ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition-colors'
+            : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
+          btn.addEventListener('click', () => {
+            state.keyHighlightPc = pcVal;
+            renderKeyAll();
+          });
+          return btn;
+        };
+
+        container.appendChild(makePill('All', null));
+        PITCH_CLASSES.forEach((pcObj) => {
+          container.appendChild(makePill(formatNoteLabel(pcObj, state.keyAccMode), pcObj.pc));
+        });
+      }
+
+      function renderKeyFretboard() {
+        const svg = document.getElementById('key-fretboard');
+        const { fretWidth, stringYs, boardLeft } = buildBoardBase(svg, {
+          width: 1180,
+          boardLeft: 96,
+          boardRight: 1164,
+          boardTop: 18,
+          boardBottom: 262,
+          showOpenColumn: true
+        });
+
+        const clickedReadout = document.getElementById('key-clicked-note');
+
+        for (let s = 0; s < STRINGS.length; s++) {
+          const cy = stringYs[s];
+
+          // Fret 0 (Open string) through Fret 12
+          for (let f = 0; f <= TOTAL_FRETS; f++) {
+            const cx = f === 0 ? boardLeft - 28 : boardLeft + (f - 0.5) * fretWidth;
+            const info = getNoteInfo(s, f);
+            const isHighlighted = state.keyHighlightPc === null || state.keyHighlightPc === info.pc;
+            const isExactHighlight = state.keyHighlightPc !== null && state.keyHighlightPc === info.pc;
+
+            const g = createSvgEl('g', {
+              class: 'fret-circle-interactive',
+              opacity: isHighlighted ? '1' : '0.24'
+            });
+
+            let fill, stroke, textFill;
+            if (isExactHighlight) {
+              fill = '#f59e0b';
+              stroke = '#fef3c7';
+              textFill = '#ffffff';
+            } else if (info.natural) {
+              fill = '#ffffff';
+              stroke = f === 0 ? '#64748b' : '#cbd5e1';
+              textFill = '#0f172a';
+            } else {
+              fill = '#312e81';
+              stroke = '#818cf8';
+              textFill = '#e0e7ff';
+            }
+
+            const noteKey = posKey(s, f);
+            const isPlaying = state.keyPlayingKey === noteKey;
+            const r = f === 0 ? 13.5 : 14.5;
+
+            if (isPlaying) {
+              g.appendChild(createSvgEl('circle', {
+                cx,
+                cy,
+                r: r + 5.5,
+                fill: '#f59e0b',
+                opacity: '0.35',
+                class: 'active-pulse'
+              }));
+            }
+
+            g.appendChild(createSvgEl('circle', {
+              cx,
+              cy,
+              r,
+              fill,
+              stroke: isPlaying ? '#f59e0b' : stroke,
+              'stroke-width': isPlaying ? '3' : (isExactHighlight ? '2.5' : '1.6')
+            }));
+
+            appendCircleLabel(g, cx, cy, info, state.keyAccMode, textFill, r);
+
+            g.addEventListener('click', () => {
+              const fretLabel = f === 0 ? 'Open String' : `Fret ${f}`;
+              if (activeSustainedVoice && activeSustainedVoice.sourceKey === noteKey) {
+                stopSustainedTone();
+                clickedReadout.textContent = `Cancelled: ${STRINGS[s].fullName} · ${fretLabel} → ${formatNoteLabel(info, state.keyAccMode)}`;
+                return;
+              }
+              const started = playSustainedReferenceTone(info.freq, 5.0, noteKey, () => {
+                if (state.keyPlayingKey === noteKey) {
+                  state.keyPlayingKey = null;
+                  if (state.activeTab === 'key') {
+                    renderKeyFretboard();
+                  }
+                }
+              });
+              if (started) {
+                state.keyPlayingKey = noteKey;
+                clickedReadout.textContent = `Playing (5s — click again to stop): ${STRINGS[s].fullName} · ${fretLabel} → ${formatNoteLabel(info, state.keyAccMode)} (${Math.round(info.freq)} Hz)`;
+                renderKeyFretboard();
+              }
+            });
+
+            svg.appendChild(g);
+          }
+        }
+      }
+
+      function renderKeyAll() {
+        renderKeyHighlightButtons();
+        renderKeyFretboard();
+      }
+
+      // ==========================================
+      // 7B. RENDER OPEN-STRING TUNER TAB
+      // ==========================================
+      function renderTunerDropdown() {
+        const select = document.getElementById('tuner-select');
+        select.innerHTML = '';
+
+        const presetGroup = document.createElement('optgroup');
+        presetGroup.label = 'Common Tunings';
+        PRESET_TUNINGS.forEach((t) => {
+          const opt = document.createElement('option');
+          opt.value = t.id;
+          const ref = getTuningRefHz(t.id);
+          opt.textContent = ref !== 440 ? `${t.name} [${ref.toFixed(1)} Hz]` : t.name;
+          presetGroup.appendChild(opt);
+        });
+        select.appendChild(presetGroup);
+
+        if (state.customTunings.length > 0) {
+          const customGroup = document.createElement('optgroup');
+          customGroup.label = 'Custom Tunings';
+          state.customTunings.forEach((t) => {
+            const opt = document.createElement('option');
+            opt.value = t.id;
+            const ref = getTuningRefHz(t.id);
+            opt.textContent = ref !== 440 ? `${t.name} [${ref.toFixed(1)} Hz]` : t.name;
+            customGroup.appendChild(opt);
+          });
+          select.appendChild(customGroup);
+        }
+
+        const createOpt = document.createElement('option');
+        createOpt.value = '__create_custom__';
+        createOpt.textContent = '+ Create Custom Tuning...';
+        select.appendChild(createOpt);
+
+        select.value = state.tunerSelectedId;
+
+        const isCustom = state.customTunings.some((t) => t.id === state.tunerSelectedId);
+        document.getElementById('btn-tuner-delete-custom').classList.toggle('hidden', !isCustom);
+      }
+
+      function renderTunerRefControls() {
+        const tuning = getActiveTuning();
+        const refHz = getTuningRefHz(tuning.id);
+        const slider = document.getElementById('tuner-ref-slider');
+        const input = document.getElementById('tuner-ref-input');
+        const centsEl = document.getElementById('tuner-cents-readout');
+
+        const clampedSlider = Math.min(465, Math.max(415, refHz));
+        slider.value = String(clampedSlider);
+        if (document.activeElement !== input) {
+          input.value = Number.isInteger(refHz) ? String(refHz) : refHz.toFixed(1);
+        }
+
+        const cents = 1200 * Math.log2(refHz / 440);
+        if (Math.abs(cents) < 0.05) {
+          centsEl.textContent = 'Standard Pitch (0.0 cents)';
+          centsEl.className = 'font-semibold text-slate-700';
+        } else {
+          const sign = cents > 0 ? '+' : '';
+          centsEl.textContent = `${sign}${cents.toFixed(1)} cents vs 440 Hz`;
+          centsEl.className = 'font-semibold text-amber-700';
+        }
+      }
+
+      function renderTunerStrings() {
+        const tuning = getActiveTuning();
+        const refHz = getTuningRefHz(tuning.id);
+        const listEl = document.getElementById('tuner-strings-list');
+        const summaryEl = document.getElementById('tuner-tuning-summary');
+        const statusEl = document.getElementById('tuner-status-readout');
+
+        const lowToHighNotes = tuning.midis.map((m) => midiToNoteNameWithOctave(m, Boolean(tuning.preferFlat)));
+        summaryEl.textContent = `${tuning.name} · ${lowToHighNotes.join(' – ')} (A4 = ${refHz.toFixed(1)} Hz)`;
+
+        listEl.innerHTML = '';
+
+        // Display top-to-bottom: String 1 (High, index 5 in midis) -> String 6 (Low, index 0 in midis)
+        for (let visualIdx = 0; visualIdx < 6; visualIdx++) {
+          const midiIdx = 5 - visualIdx;
+          const stringNum = visualIdx + 1;
+          const midi = tuning.midis[midiIdx];
+          const noteLabel = midiToNoteNameWithOctave(midi, Boolean(tuning.preferFlat));
+          const freq = midiToFreq(midi, refHz);
+          const gaugePx = STRINGS[visualIdx].gauge;
+          const tunerKey = `tuner-${tuning.id}-${visualIdx}`;
+          const isPlaying = state.tunerPlayingIdx === visualIdx;
+
+          const rowBtn = document.createElement('button');
+          rowBtn.type = 'button';
+          rowBtn.className = isPlaying
+            ? 'w-full flex items-center gap-3 sm:gap-4 px-3.5 py-3 rounded-xl border-2 border-amber-500 bg-amber-50/70 shadow-sm transition-all text-left'
+            : 'w-full flex items-center gap-3 sm:gap-4 px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50/40 hover:border-amber-300 transition-all text-left';
+
+          // Left: String number + clickable pitch circle
+          const leftWrap = document.createElement('div');
+          leftWrap.className = 'flex items-center gap-3 shrink-0';
+
+          const strBadge = document.createElement('span');
+          strBadge.className = 'w-16 text-xs font-semibold text-slate-500';
+          strBadge.textContent = `String ${stringNum}`;
+
+          const noteCircle = document.createElement('span');
+          noteCircle.className = isPlaying
+            ? 'w-11 h-11 rounded-full bg-amber-500 text-white font-bold text-sm flex items-center justify-center ring-4 ring-amber-200 shadow-sm shrink-0 transition-all'
+            : 'w-11 h-11 rounded-full bg-slate-900 text-white font-bold text-sm flex items-center justify-center shadow-sm shrink-0 transition-all';
+          noteCircle.textContent = noteLabel;
+
+          leftWrap.appendChild(strBadge);
+          leftWrap.appendChild(noteCircle);
+
+          // Middle: Visual horizontal guitar string bar
+          const stringTrack = document.createElement('div');
+          stringTrack.className = 'flex-1 h-9 rounded-lg bg-[#331c12] border border-[#d6c7b2] px-3 flex items-center relative overflow-hidden';
+
+          const nutBar = document.createElement('span');
+          nutBar.className = 'w-1.5 h-full bg-[#f5efe6] absolute left-2 top-0';
+          stringTrack.appendChild(nutBar);
+
+          const wire = document.createElement('span');
+          wire.style.height = `${Math.max(1.5, gaugePx)}px`;
+          wire.className = isPlaying
+            ? 'w-full rounded-full bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.9)] transition-all'
+            : (visualIdx < 2 ? 'w-full rounded-full bg-slate-200/90' : 'w-full rounded-full bg-[#d4b483]');
+          stringTrack.appendChild(wire);
+
+          // Right: Exact Hz + Play/Stop badge
+          const rightWrap = document.createElement('div');
+          rightWrap.className = 'flex items-center gap-3 shrink-0';
+
+          const hzText = document.createElement('span');
+          hzText.className = 'w-20 text-right font-mono text-xs sm:text-sm font-bold text-slate-800';
+          hzText.textContent = `${freq.toFixed(2)} Hz`;
+
+          const actionPill = document.createElement('span');
+          actionPill.className = isPlaying
+            ? 'w-20 text-center px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white'
+            : 'w-20 text-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700';
+          actionPill.textContent = isPlaying ? 'Stop' : 'Play 5s';
+
+          rightWrap.appendChild(hzText);
+          rightWrap.appendChild(actionPill);
+
+          rowBtn.appendChild(leftWrap);
+          rowBtn.appendChild(stringTrack);
+          rowBtn.appendChild(rightWrap);
+
+          rowBtn.addEventListener('click', () => {
+            if (activeSustainedVoice && activeSustainedVoice.sourceKey === tunerKey) {
+              stopSustainedTone();
+              statusEl.textContent = `Cancelled: String ${stringNum} (${noteLabel})`;
+              return;
+            }
+
+            const currentFreq = midiToFreq(midi, getTuningRefHz(tuning.id));
+            const started = playSustainedReferenceTone(currentFreq, 5.0, tunerKey, () => {
+              if (state.tunerPlayingIdx === visualIdx) {
+                state.tunerPlayingIdx = null;
+                if (state.activeTab === 'tuner') {
+                  renderTunerStrings();
+                }
+              }
+            });
+
+            if (started) {
+              state.tunerPlayingIdx = visualIdx;
+              statusEl.textContent = `Playing (5s — click again to cancel): String ${stringNum} · ${noteLabel} (${currentFreq.toFixed(2)} Hz)`;
+              renderTunerStrings();
+            }
+          });
+
+          listEl.appendChild(rowBtn);
+        }
+      }
+
+      function renderCustomStringPickers() {
+        const container = document.getElementById('custom-string-pickers');
+        container.innerHTML = '';
+
+        // Ordered String 6 (Low) -> String 1 (High) for intuitive guitar tuning entry
+        for (let i = 0; i < 6; i++) {
+          const stringNum = 6 - i;
+          const wrap = document.createElement('div');
+          wrap.className = 'bg-white rounded-xl border border-slate-200 p-2.5 flex flex-col gap-1.5';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'text-xs font-semibold text-slate-500';
+          lbl.textContent = i === 0 ? `String ${stringNum} (Low)` : i === 5 ? `String ${stringNum} (High)` : `String ${stringNum}`;
+
+          const select = document.createElement('select');
+          select.className = 'w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500';
+          for (let m = 33; m <= 69; m++) {
+            const opt = document.createElement('option');
+            opt.value = String(m);
+            opt.textContent = midiToNoteNameWithOctave(m, false);
+            select.appendChild(opt);
+          }
+          select.value = String(state.customDraftMidis[i]);
+          select.addEventListener('change', (e) => {
+            state.customDraftMidis[i] = parseInt(e.target.value, 10);
+          });
+
+          wrap.appendChild(lbl);
+          wrap.appendChild(select);
+          container.appendChild(wrap);
+        }
+      }
+
+      function openCustomTuningCreator() {
+        const current = getActiveTuning();
+        state.customDraftMidis = current.midis.slice();
+        document.getElementById('custom-tuning-name').value = '';
+        document.getElementById('custom-tuning-error').classList.add('hidden');
+        renderCustomStringPickers();
+        document.getElementById('custom-tuning-panel').classList.remove('hidden');
+        document.getElementById('custom-tuning-name').focus();
+      }
+
+      function closeCustomTuningCreator() {
+        document.getElementById('custom-tuning-panel').classList.add('hidden');
+        document.getElementById('tuner-select').value = state.tunerSelectedId;
+      }
+
+      function applyTunerRefHz(newVal) {
+        if (!Number.isFinite(newVal)) return;
+        const clamped = Math.round(Math.min(500, Math.max(380, newVal)) * 10) / 10;
+        const tuning = getActiveTuning();
+        if (clamped === 440) {
+          delete state.tunerRefById[tuning.id];
+        } else {
+          state.tunerRefById[tuning.id] = clamped;
+        }
+        saveTunerPersistence();
+        renderTunerDropdown();
+        renderTunerRefControls();
+        renderTunerStrings();
+
+        // Smoothly retune the active 5s tone in real time if one is currently playing
+        if (state.tunerPlayingIdx !== null && activeSustainedVoice) {
+          const midi = tuning.midis[5 - state.tunerPlayingIdx];
+          const updatedFreq = midiToFreq(midi, clamped);
+          updateSustainedToneFreq(updatedFreq);
+          const noteLabel = midiToNoteNameWithOctave(midi, Boolean(tuning.preferFlat));
+          document.getElementById('tuner-status-readout').textContent =
+            `Playing (5s — click again to cancel): String ${state.tunerPlayingIdx + 1} · ${noteLabel} (${updatedFreq.toFixed(2)} Hz)`;
+        }
+      }
+
+      function renderTunerAll() {
+        renderTunerDropdown();
+        renderTunerRefControls();
+        renderTunerStrings();
+      }
+
+      // ==========================================
+      // 7C. CIRCLE OF FIFTHS DATA, WHEEL & GUIDE
+      // ==========================================
+      const COF_KEYS = [
+        {
+          idx: 0, major: 'C', minor: 'Am', sigLabel: '0 Sharps / Flats',
+          accidentals: 'None (all natural notes)',
+          majorRootMidi: 48, minorRootMidi: 45,
+          majorScale: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+          minorScale: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+          chords: [
+            { roman: 'I',    name: 'C',   midi: 48, q: 'major' },
+            { roman: 'ii',   name: 'Dm',  midi: 50, q: 'minor' },
+            { roman: 'iii',  name: 'Em',  midi: 52, q: 'minor' },
+            { roman: 'IV',   name: 'F',   midi: 53, q: 'major' },
+            { roman: 'V',    name: 'G',   midi: 55, q: 'major' },
+            { roman: 'vi',   name: 'Am',  midi: 57, q: 'minor' },
+            { roman: 'vii°', name: 'B°',  midi: 59, q: 'dim' }
+          ],
+          tip: 'The classic open-chord key: C, Dm, Em, F (or Fmaj7), G, and Am all sit in open position at the bottom of the neck.'
+        },
+        {
+          idx: 1, major: 'G', minor: 'Em', sigLabel: '1 Sharp (1♯)',
+          accidentals: 'F#',
+          majorRootMidi: 55, minorRootMidi: 52,
+          majorScale: ['G', 'A', 'B', 'C', 'D', 'E', 'F#'],
+          minorScale: ['E', 'F#', 'G', 'A', 'B', 'C', 'D'],
+          chords: [
+            { roman: 'I',    name: 'G',   midi: 55, q: 'major' },
+            { roman: 'ii',   name: 'Am',  midi: 57, q: 'minor' },
+            { roman: 'iii',  name: 'Bm',  midi: 59, q: 'minor' },
+            { roman: 'IV',   name: 'C',   midi: 48, q: 'major' },
+            { roman: 'V',    name: 'D',   midi: 50, q: 'major' },
+            { roman: 'vi',   name: 'Em',  midi: 52, q: 'minor' },
+            { roman: 'vii°', name: 'F#°', midi: 54, q: 'dim' }
+          ],
+          tip: 'One of the most resonant guitar keys—G, C, D, Em, and Am ring with open strings, making it a staple for folk, country, and rock.'
+        },
+        {
+          idx: 2, major: 'D', minor: 'Bm', sigLabel: '2 Sharps (2♯)',
+          accidentals: 'F#, C#',
+          majorRootMidi: 50, minorRootMidi: 47,
+          majorScale: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'],
+          minorScale: ['B', 'C#', 'D', 'E', 'F#', 'G', 'A'],
+          chords: [
+            { roman: 'I',    name: 'D',   midi: 50, q: 'major' },
+            { roman: 'ii',   name: 'Em',  midi: 52, q: 'minor' },
+            { roman: 'iii',  name: 'F#m', midi: 54, q: 'minor' },
+            { roman: 'IV',   name: 'G',   midi: 55, q: 'major' },
+            { roman: 'V',    name: 'A',   midi: 57, q: 'major' },
+            { roman: 'vi',   name: 'Bm',  midi: 59, q: 'minor' },
+            { roman: 'vii°', name: 'C#°', midi: 49, q: 'dim' }
+          ],
+          tip: 'Open D, G, A, and Em are effortless; try switching to Drop D tuning on the Tuner tab for a huge low D drone in this key.'
+        },
+        {
+          idx: 3, major: 'A', minor: 'F#m', sigLabel: '3 Sharps (3♯)',
+          accidentals: 'F#, C#, G#',
+          majorRootMidi: 57, minorRootMidi: 54,
+          majorScale: ['A', 'B', 'C#', 'D', 'E', 'F#', 'G#'],
+          minorScale: ['F#', 'G#', 'A', 'B', 'C#', 'D', 'E'],
+          chords: [
+            { roman: 'I',    name: 'A',   midi: 45, q: 'major' },
+            { roman: 'ii',   name: 'Bm',  midi: 47, q: 'minor' },
+            { roman: 'iii',  name: 'C#m', midi: 49, q: 'minor' },
+            { roman: 'IV',   name: 'D',   midi: 50, q: 'major' },
+            { roman: 'V',    name: 'E',   midi: 52, q: 'major' },
+            { roman: 'vi',   name: 'F#m', midi: 54, q: 'minor' },
+            { roman: 'vii°', name: 'G#°', midi: 56, q: 'dim' }
+          ],
+          tip: 'A powerhouse blues and rock key—A, D, and E are all open chords, and the open A string anchors pentatonic riffs at the 5th fret.'
+        },
+        {
+          idx: 4, major: 'E', minor: 'C#m', sigLabel: '4 Sharps (4♯)',
+          accidentals: 'F#, C#, G#, D#',
+          majorRootMidi: 52, minorRootMidi: 49,
+          majorScale: ['E', 'F#', 'G#', 'A', 'B', 'C#', 'D#'],
+          minorScale: ['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B'],
+          chords: [
+            { roman: 'I',    name: 'E',   midi: 52, q: 'major' },
+            { roman: 'ii',   name: 'F#m', midi: 54, q: 'minor' },
+            { roman: 'iii',  name: 'G#m', midi: 56, q: 'minor' },
+            { roman: 'IV',   name: 'A',   midi: 57, q: 'major' },
+            { roman: 'V',    name: 'B',   midi: 59, q: 'major' },
+            { roman: 'vi',   name: 'C#m', midi: 49, q: 'minor' },
+            { roman: 'vii°', name: 'D#°', midi: 51, q: 'dim' }
+          ],
+          tip: 'Leverages both the lowest and highest open strings on a standard guitar—great for acoustic fingerstyle, blues shuffles, and big rock riffs.'
+        },
+        {
+          idx: 5, major: 'B', minor: 'G#m', sigLabel: '5 Sharps (5♯)',
+          accidentals: 'F#, C#, G#, D#, A#  (Enharmonic: C♭ Major · 7♭)',
+          majorRootMidi: 47, minorRootMidi: 56,
+          majorScale: ['B', 'C#', 'D#', 'E', 'F#', 'G#', 'A#'],
+          minorScale: ['G#', 'A#', 'B', 'C#', 'D#', 'E', 'F#'],
+          chords: [
+            { roman: 'I',    name: 'B',   midi: 47, q: 'major' },
+            { roman: 'ii',   name: 'C#m', midi: 49, q: 'minor' },
+            { roman: 'iii',  name: 'D#m', midi: 51, q: 'minor' },
+            { roman: 'IV',   name: 'E',   midi: 52, q: 'major' },
+            { roman: 'V',    name: 'F#',  midi: 54, q: 'major' },
+            { roman: 'vi',   name: 'G#m', midi: 56, q: 'minor' },
+            { roman: 'vii°', name: 'A#°', midi: 58, q: 'dim' }
+          ],
+          tip: 'Barre-chord intensive in open tuning. For easy open strumming, place a capo on Fret 2 (play A shapes) or Fret 4 (play G shapes).'
+        },
+        {
+          idx: 6, major: 'F#/G♭', minor: 'D#m/E♭m', sigLabel: '6 Sharps / 6 Flats',
+          accidentals: 'F#, C#, G#, D#, A#, E#  (or B♭, E♭, A♭, D♭, G♭, C♭)',
+          majorRootMidi: 54, minorRootMidi: 51,
+          majorScale: ['F#', 'G#', 'A#', 'B', 'C#', 'D#', 'E#'],
+          minorScale: ['D#', 'E#', 'F#', 'G#', 'A#', 'B', 'C#'],
+          chords: [
+            { roman: 'I',    name: 'F#',  midi: 54, q: 'major' },
+            { roman: 'ii',   name: 'G#m', midi: 56, q: 'minor' },
+            { roman: 'iii',  name: 'A#m', midi: 58, q: 'minor' },
+            { roman: 'IV',   name: 'B',   midi: 47, q: 'major' },
+            { roman: 'V',    name: 'C#',  midi: 49, q: 'major' },
+            { roman: 'vi',   name: 'D#m', midi: 51, q: 'minor' },
+            { roman: 'vii°', name: 'E#°', midi: 53, q: 'dim' }
+          ],
+          tip: 'The enharmonic crossroads directly opposite C. Use Capo Fret 2 with E-shape chords or Capo Fret 4 with D-shape chords for open voicings.'
+        },
+        {
+          idx: 7, major: 'D♭', minor: 'B♭m', sigLabel: '5 Flats (5♭)',
+          accidentals: 'B♭, E♭, A♭, D♭, G♭  (Enharmonic: C# Major · 7♯)',
+          majorRootMidi: 49, minorRootMidi: 58,
+          majorScale: ['D♭', 'E♭', 'F', 'G♭', 'A♭', 'B♭', 'C'],
+          minorScale: ['B♭', 'C', 'D♭', 'E♭', 'F', 'G♭', 'A♭'],
+          chords: [
+            { roman: 'I',    name: 'D♭',  midi: 49, q: 'major' },
+            { roman: 'ii',   name: 'E♭m', midi: 51, q: 'minor' },
+            { roman: 'iii',  name: 'Fm',  midi: 53, q: 'minor' },
+            { roman: 'IV',   name: 'G♭',  midi: 54, q: 'major' },
+            { roman: 'V',    name: 'A♭',  midi: 56, q: 'major' },
+            { roman: 'vi',   name: 'B♭m', midi: 58, q: 'minor' },
+            { roman: 'vii°', name: 'C°',  midi: 48, q: 'dim' }
+          ],
+          tip: 'Lush key for ballads and pop. Put a capo on Fret 1 and play familiar C-shape chords (C, F, G, Am) to sound in D♭ Major.'
+        },
+        {
+          idx: 8, major: 'A♭', minor: 'Fm', sigLabel: '4 Flats (4♭)',
+          accidentals: 'B♭, E♭, A♭, D♭',
+          majorRootMidi: 56, minorRootMidi: 53,
+          majorScale: ['A♭', 'B♭', 'C', 'D♭', 'E♭', 'F', 'G'],
+          minorScale: ['F', 'G', 'A♭', 'B♭', 'C', 'D♭', 'E♭'],
+          chords: [
+            { roman: 'I',    name: 'A♭',  midi: 56, q: 'major' },
+            { roman: 'ii',   name: 'B♭m', midi: 58, q: 'minor' },
+            { roman: 'iii',  name: 'Cm',  midi: 48, q: 'minor' },
+            { roman: 'IV',   name: 'D♭',  midi: 49, q: 'major' },
+            { roman: 'V',    name: 'E♭',  midi: 51, q: 'major' },
+            { roman: 'vi',   name: 'Fm',  midi: 53, q: 'minor' },
+            { roman: 'vii°', name: 'G°',  midi: 55, q: 'dim' }
+          ],
+          tip: 'Common in R&B, soul, and jazz. Place a capo on Fret 1 and play G-shape chords (G, C, D, Em) for effortless acoustic voicings.'
+        },
+        {
+          idx: 9, major: 'E♭', minor: 'Cm', sigLabel: '3 Flats (3♭)',
+          accidentals: 'B♭, E♭, A♭',
+          majorRootMidi: 51, minorRootMidi: 48,
+          majorScale: ['E♭', 'F', 'G', 'A♭', 'B♭', 'C', 'D'],
+          minorScale: ['C', 'D', 'E♭', 'F', 'G', 'A♭', 'B♭'],
+          chords: [
+            { roman: 'I',    name: 'E♭',  midi: 51, q: 'major' },
+            { roman: 'ii',   name: 'Fm',  midi: 53, q: 'minor' },
+            { roman: 'iii',  name: 'Gm',  midi: 55, q: 'minor' },
+            { roman: 'IV',   name: 'A♭',  midi: 56, q: 'major' },
+            { roman: 'V',    name: 'B♭',  midi: 58, q: 'major' },
+            { roman: 'vi',   name: 'Cm',  midi: 48, q: 'minor' },
+            { roman: 'vii°', name: 'D°',  midi: 50, q: 'dim' }
+          ],
+          tip: 'Signature key of half-step-down tuning (select Half-Step Down in the Tuner tab and play E shapes), or use Capo Fret 1 with D shapes.'
+        },
+        {
+          idx: 10, major: 'B♭', minor: 'Gm', sigLabel: '2 Flats (2♭)',
+          accidentals: 'B♭, E♭',
+          majorRootMidi: 58, minorRootMidi: 55,
+          majorScale: ['B♭', 'C', 'D', 'E♭', 'F', 'G', 'A'],
+          minorScale: ['G', 'A', 'B♭', 'C', 'D', 'E♭', 'F'],
+          chords: [
+            { roman: 'I',    name: 'B♭',  midi: 46, q: 'major' },
+            { roman: 'ii',   name: 'Cm',  midi: 48, q: 'minor' },
+            { roman: 'iii',  name: 'Dm',  midi: 50, q: 'minor' },
+            { roman: 'IV',   name: 'E♭',  midi: 51, q: 'major' },
+            { roman: 'V',    name: 'F',   midi: 53, q: 'major' },
+            { roman: 'vi',   name: 'Gm',  midi: 55, q: 'minor' },
+            { roman: 'vii°', name: 'A°',  midi: 57, q: 'dim' }
+          ],
+          tip: 'The favorite key of brass sections and jazz standards. For acoustic strumming, try Capo Fret 3 with G-shape chords or Fret 1 with A shapes.'
+        },
+        {
+          idx: 11, major: 'F', minor: 'Dm', sigLabel: '1 Flat (1♭)',
+          accidentals: 'B♭',
+          majorRootMidi: 53, minorRootMidi: 50,
+          majorScale: ['F', 'G', 'A', 'B♭', 'C', 'D', 'E'],
+          minorScale: ['D', 'E', 'F', 'G', 'A', 'B♭', 'C'],
+          chords: [
+            { roman: 'I',    name: 'F',   midi: 53, q: 'major' },
+            { roman: 'ii',   name: 'Gm',  midi: 55, q: 'minor' },
+            { roman: 'iii',  name: 'Am',  midi: 57, q: 'minor' },
+            { roman: 'IV',   name: 'B♭',  midi: 58, q: 'major' },
+            { roman: 'V',    name: 'C',   midi: 48, q: 'major' },
+            { roman: 'vi',   name: 'Dm',  midi: 50, q: 'minor' },
+            { roman: 'vii°', name: 'E°',  midi: 52, q: 'dim' }
+          ],
+          tip: 'Great practice for 1st-fret barre chords (F and B♭). Alternatively, place a capo on Fret 5 and play C-shape chords.'
+        }
+      ];
+
+      const COF_GUIDE_PAGES = [
+        {
+          title: 'What Is the Circle of Fifths?',
+          html: `
+            <p>The <strong>Circle of Fifths</strong> is a visual map of all 12 musical keys arranged like a clock face. Instead of listing notes in alphabetical order (A, B, C…), it orders them by their strongest harmonic relationship: the <strong>perfect fifth</strong> (7 half-steps, or 7 frets up a single guitar string).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">Clockwise = Up by Fifths (+1 Sharp)</div>
+                <p class="text-xs sm:text-sm text-slate-600">Start at <strong>C</strong> (12 o'clock) and count up 5 letter names (C–D–E–F–<strong>G</strong>). Moving clockwise goes C → G → D → A → E → B → F#, adding one sharp at every step.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">Counter-Clockwise = Up by Fourths (+1 Flat)</div>
+                <p class="text-xs sm:text-sm text-slate-600">Moving left from <strong>C</strong> goes C → F → B♭ → E♭ → A♭ → D♭ → G♭, adding one flat at every step. Notice that going backward by a fifth is the same as going forward by a fourth.</p>
+              </div>
+            </div>
+            <p>The <strong>outer ring</strong> shows the 12 <strong>Major keys</strong>, while the <strong>inner ring</strong> shows each key's <strong>Relative Minor</strong>—a minor key that shares the exact same notes and key signature (for example, C Major and A Minor both have zero sharps or flats).</p>
+          `
+        },
+        {
+          title: 'Reading Key Signatures Instantly',
+          html: `
+            <p>One of the fastest uses of the Circle of Fifths is figuring out which notes are sharp or flat in any key without memorizing 12 separate scales.</p>
+            <ul class="list-disc pl-5 space-y-2 text-slate-700">
+              <li><strong>Count clockwise from C for sharps:</strong> C has 0, G has 1, D has 2, A has 3, E has 4, B has 5, and F# has 6. The sharps always appear in the same fixed order: <strong>F# – C# – G# – D# – A# – E# – B#</strong> (remember: <em>"Father Charles Goes Down And Ends Battle"</em>).</li>
+              <li><strong>Count counter-clockwise from C for flats:</strong> F has 1, B♭ has 2, E♭ has 3, A♭ has 4, D♭ has 5, and G♭ has 6. The flats appear in the exact reverse order: <strong>B♭ – E♭ – A♭ – D♭ – G♭ – C♭ – F♭</strong> (<em>"Battle Ends And Down Goes Charles's Father"</em>).</li>
+              <li><strong>Enharmonic keys at the bottom:</strong> At 6 o'clock, <strong>F# Major (6♯)</strong> and <strong>G♭ Major (6♭)</strong> sound identical on the guitar—they are simply spelled differently on sheet music.</li>
+            </ul>
+            <p class="text-xs sm:text-sm text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-3"><strong>Try it above:</strong> Click <strong>D</strong> (2 o'clock). Because it is 2 steps clockwise from C, it has the first 2 sharps: <strong>F#</strong> and <strong>C#</strong>.</p>
+          `
+        },
+        {
+          title: 'Finding Chords That Sound Good Together',
+          html: `
+            <p>Every major key contains 7 natural ("diatonic") chords, and the <strong>6 most useful chords sit right next to each other in a tight cluster</strong> on the Circle of Fifths:</p>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+              <p><strong>Pick any Major key (I) on the outer ring:</strong></p>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>1 step counter-clockwise</strong> = the <strong>IV</strong> chord (Subdominant) — warm, lifting movement away from home.</li>
+                <li><strong>1 step clockwise</strong> = the <strong>V</strong> chord (Dominant) — creates tension that wants to pull back home to I.</li>
+                <li><strong>The 3 inner-ring wedges directly beneath IV, I, and V</strong> = the three minor chords in that key: <strong>ii</strong> (under IV), <strong>vi</strong> (under I), and <strong>iii</strong> (under V).</li>
+              </ul>
+            </div>
+            <p>For example, click <strong>G Major</strong> above: its immediate neighbors are <strong>C (IV)</strong> and <strong>D (V)</strong>, and the three inner wedges right underneath them are <strong>Am (ii)</strong>, <strong>Em (vi)</strong>, and <strong>Bm (iii)</strong>. Those six chords unlock thousands of songs—and you never have to guess whether a chord belongs in the key.</p>
+          `
+        },
+        {
+          title: 'Building & Hearing Iconic Chord Progressions',
+          html: `
+            <p>Because the wheel arranges chords by harmonic pull, you can literally <strong>trace famous song progressions as geometric shapes</strong> on the circle:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">I – V – vi – IV (Pop &amp; Rock Classic)</div>
+                <p class="text-xs sm:text-sm text-slate-600">In C Major: <strong>C → G → Am → F</strong>. Start on your key, step right to V, drop inside to vi, then step left to IV. Click <em>"Play I–V–vi–IV"</em> above to hear it in any key!</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">ii – V – I (Jazz &amp; Soul Turnaround)</div>
+                <p class="text-xs sm:text-sm text-slate-600">In C Major: <strong>Dm → G → C</strong>. Notice that D → G → C marches <strong>counter-clockwise</strong> step by step straight back home. Counter-clockwise movement always feels like strong resolution.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">I – IV – V (12-Bar Blues &amp; Folk)</div>
+                <p class="text-xs sm:text-sm text-slate-600">Uses just the three adjacent outer wedges (e.g., <strong>A – D – E</strong> or <strong>G – C – D</strong>). Simple, punchy, and timeless.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">vi – IV – I – V (Emotional / Anthem)</div>
+                <p class="text-xs sm:text-sm text-slate-600">Start on the inner relative minor wedge (<strong>Am → F → C → G</strong>) for a more reflective, driving feel using the exact same cluster.</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: 'Guitar Applications: Tuning, Fretboard & Capo Shortcuts',
+          html: `
+            <p>The Circle of Fifths is baked directly into how a guitar is built and played:</p>
+            <ul class="list-disc pl-5 space-y-2 text-slate-700">
+              <li><strong>Standard tuning IS the Circle of Fifths in reverse:</strong> Look at the low strings on the wheel moving counter-clockwise: <strong>E → A → D → G</strong>. Standard guitar strings are tuned in fourths (counter-clockwise steps), except for the major third between G and B.</li>
+              <li><strong>Instant power-chord &amp; bass-note geometry:</strong> On the fretboard, the <strong>5th</strong> (clockwise neighbor) of any note on the 6th or 5th string sits <strong>one string higher and two frets up</strong>. The <strong>4th</strong> (counter-clockwise neighbor) sits <strong>directly on the same fret, one string higher</strong>.</li>
+              <li><strong>Capo cheat code for flat/sharp keys:</strong> Need to play a song in <strong>B♭ Major</strong> or <strong>E♭ Major</strong> with open chords? Pick a comfortable guitar-friendly key (like <strong>G</strong> or <strong>C</strong>), count how many half-steps up your target key is, and clamp your capo on that fret (e.g., G shapes + Capo 3 = B♭ Major). Check the <em>Guitar Tip</em> box above for every key's easiest capo position!</li>
+            </ul>
+          `
+        },
+        {
+          title: 'Transposing Songs & Smooth Key Changes (Modulation)',
+          html: `
+            <p>Once you know how to read a chord progression's shape on the wheel, you can transpose any song to fit a vocalist—or write smooth key changes—in seconds:</p>
+            <div class="space-y-2.5">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">1. Transposing by Rotating the Wheel</div>
+                <p class="text-xs sm:text-sm text-slate-600">Suppose a song uses <strong>G – Em – C – D</strong> (I–vi–IV–V in G), and you want to move it to <strong>D Major</strong> (1 step clockwise from G). Rotate every chord 1 step clockwise: <strong>G→D</strong>, <strong>Em→Bm</strong>, <strong>C→G</strong>, <strong>D→A</strong>. The progression becomes <strong>D – Bm – G – A</strong> automatically.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">2. Smooth Modulations (Closely Related Keys)</div>
+                <p class="text-xs sm:text-sm text-slate-600">Keys that sit <strong>right next to each other</strong> on the Circle of Fifths share <strong>6 out of 7 notes</strong> (for example, C Major and G Major differ only by F vs. F#). Shifting up 1 step clockwise for a final chorus or bridge lifts the energy naturally, while jumping across the circle (like C to F#) creates a dramatic, unexpected contrast.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <div class="font-bold text-slate-900 mb-1">3. Practice Routine Idea</div>
+                <p class="text-xs sm:text-sm text-slate-600">Practice any scale, arpeggio, or chord shape around the circle counter-clockwise (C → F → B♭ → E♭ → … → G → C). This forces you out of comfortable open shapes and builds true fretboard mastery across all 12 keys.</p>
+              </div>
+            </div>
+          `
+        }
+      ];
+
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = ((angleDeg - 90) * Math.PI) / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      function describeArcWedge(cx, cy, rInner, rOuter, startAngle, endAngle) {
+        const p1 = polarToCartesian(cx, cy, rOuter, startAngle);
+        const p2 = polarToCartesian(cx, cy, rOuter, endAngle);
+        const p3 = polarToCartesian(cx, cy, rInner, endAngle);
+        const p4 = polarToCartesian(cx, cy, rInner, startAngle);
+        const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+        return [
+          `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+          `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+          `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+          `A ${rInner} ${rInner} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+          'Z'
+        ].join(' ');
+      }
+
+      function renderCofWheel() {
+        const svg = document.getElementById('cof-svg');
+        svg.innerHTML = '';
+
+        const cx = 230;
+        const cy = 230;
+        const rOuter = 212;
+        const rMid = 148;
+        const rInner = 90;
+
+        const sel = state.cofSelectedIdx;
+        const leftNeighbor = (sel + 11) % 12;  // IV (counter-clockwise)
+        const rightNeighbor = (sel + 1) % 12;  // V (clockwise)
+
+        COF_KEYS.forEach((k, i) => {
+          const centerAngle = i * 30;
+          const startAngle = centerAngle - 15;
+          const endAngle = centerAngle + 15;
+
+          const isSelected = i === sel;
+          const isNeighbor = i === leftNeighbor || i === rightNeighbor;
+
+          // --- Outer Major Wedge ---
+          let majorFill = '#f8fafc';
+          let majorText = '#0f172a';
+          if (isSelected && state.cofMode === 'major') {
+            majorFill = '#f59e0b';
+            majorText = '#ffffff';
+          } else if (isSelected && state.cofMode === 'minor') {
+            majorFill = '#6366f1';
+            majorText = '#ffffff';
+          } else if (isNeighbor) {
+            majorFill = '#10b981';
+            majorText = '#ffffff';
+          }
+
+          const majorG = createSvgEl('g', { class: 'fret-circle-interactive' });
+          majorG.appendChild(createSvgEl('path', {
+            d: describeArcWedge(cx, cy, rMid, rOuter, startAngle, endAngle),
+            fill: majorFill,
+            stroke: '#ffffff',
+            'stroke-width': '2.5'
+          }));
+
+          const mPos = polarToCartesian(cx, cy, (rMid + rOuter) / 2, centerAngle);
+          const mLabel = createSvgEl('text', {
+            x: mPos.x,
+            y: mPos.y + 1,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: majorText,
+            'font-size': k.major.length > 3 ? '12.5' : '15.5',
+            'font-weight': '800'
+          });
+          mLabel.textContent = k.major;
+          majorG.appendChild(mLabel);
+
+          majorG.addEventListener('click', () => {
+            clearCofProgression();
+            state.cofSelectedIdx = i;
+            state.cofMode = 'major';
+            playTriadChord(k.majorRootMidi, 'major', 1.2);
+            renderCofAll();
+          });
+          svg.appendChild(majorG);
+
+          // --- Inner Relative Minor Wedge ---
+          let minorFill = '#f1f5f9';
+          let minorText = '#334155';
+          if (isSelected && state.cofMode === 'minor') {
+            minorFill = '#f59e0b';
+            minorText = '#ffffff';
+          } else if (isSelected || isNeighbor) {
+            minorFill = '#6366f1';
+            minorText = '#ffffff';
+          }
+
+          const minorG = createSvgEl('g', { class: 'fret-circle-interactive' });
+          minorG.appendChild(createSvgEl('path', {
+            d: describeArcWedge(cx, cy, rInner, rMid, startAngle, endAngle),
+            fill: minorFill,
+            stroke: '#ffffff',
+            'stroke-width': '2.5'
+          }));
+
+          const nPos = polarToCartesian(cx, cy, (rInner + rMid) / 2, centerAngle);
+          const nLabel = createSvgEl('text', {
+            x: nPos.x,
+            y: nPos.y + 1,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: minorText,
+            'font-size': k.minor.length > 4 ? '9.5' : '12.5',
+            'font-weight': '700'
+          });
+          nLabel.textContent = k.minor;
+          minorG.appendChild(nLabel);
+
+          minorG.addEventListener('click', () => {
+            clearCofProgression();
+            state.cofSelectedIdx = i;
+            state.cofMode = 'minor';
+            playTriadChord(k.minorRootMidi, 'minor', 1.2);
+            renderCofAll();
+          });
+          svg.appendChild(minorG);
+        });
+
+        // Outer decorative ring border
+        svg.appendChild(createSvgEl('circle', {
+          cx, cy, r: rOuter,
+          fill: 'none',
+          stroke: '#cbd5e1',
+          'stroke-width': '2'
+        }));
+
+        // Center hub readout
+        svg.appendChild(createSvgEl('circle', {
+          cx, cy, r: rInner - 2,
+          fill: '#ffffff',
+          stroke: '#e2e8f0',
+          'stroke-width': '2'
+        }));
+
+        const current = COF_KEYS[sel];
+        const hubMain = createSvgEl('text', {
+          x: cx,
+          y: cy - 12,
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: '#0f172a',
+          'font-size': '19',
+          'font-weight': '800'
+        });
+        hubMain.textContent = state.cofMode === 'major' ? `${current.major} Maj` : current.minor;
+        svg.appendChild(hubMain);
+
+        const hubSig = createSvgEl('text', {
+          x: cx,
+          y: cy + 12,
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: '#b45309',
+          'font-size': '11.5',
+          'font-weight': '700'
+        });
+        hubSig.textContent = current.sigLabel;
+        svg.appendChild(hubSig);
+
+        const hubHint = createSvgEl('text', {
+          x: cx,
+          y: cy + 31,
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: '#64748b',
+          'font-size': '9.5',
+          'font-weight': '600'
+        });
+        hubHint.textContent = '↻ +1♯   ↺ +1♭';
+        svg.appendChild(hubHint);
+      }
+
+      function renderCofInspector() {
+        const k = COF_KEYS[state.cofSelectedIdx];
+        const isMajor = state.cofMode === 'major';
+
+        // Mode toggle styling
+        const btnMaj = document.getElementById('cof-mode-major');
+        const btnMin = document.getElementById('cof-mode-minor');
+        btnMaj.className = isMajor
+          ? 'px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm'
+          : 'px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900';
+        btnMin.className = !isMajor
+          ? 'px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-sm'
+          : 'px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900';
+
+        document.getElementById('cof-key-badge').textContent = k.sigLabel;
+        document.getElementById('cof-key-title').textContent = isMajor ? `${k.major} Major` : `${k.minor} (Natural Minor)`;
+        document.getElementById('cof-key-relative').textContent = isMajor
+          ? `Relative Minor: ${k.minor}`
+          : `Relative Major: ${k.major} Major`;
+        document.getElementById('cof-accidentals').textContent = k.accidentals;
+        document.getElementById('cof-guitar-tip').textContent = k.tip;
+
+        // Scale notes chips
+        const scaleWrap = document.getElementById('cof-scale-notes');
+        scaleWrap.innerHTML = '';
+        const notes = isMajor ? k.majorScale : k.minorScale;
+        notes.forEach((n, idx) => {
+          const chip = document.createElement('span');
+          chip.className = idx === 0
+            ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500 text-white shadow-sm'
+            : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-800';
+          chip.textContent = n;
+          scaleWrap.appendChild(chip);
+        });
+
+        // Diatonic chords buttons
+        const chordsWrap = document.getElementById('cof-chords-grid');
+        chordsWrap.innerHTML = '';
+        const statusEl = document.getElementById('cof-chord-status');
+
+        // Re-order chords if minor focus (vi becomes i, vii° becomes ii°, I becomes III, ii becomes iv, iii becomes v, IV becomes VI, V becomes VII)
+        const minorRomans = ['i', 'ii°', 'III', 'iv', 'v', 'VI', 'VII'];
+        const displayChords = isMajor
+          ? k.chords
+          : [5, 6, 0, 1, 2, 3, 4].map((ci, pos) => ({ ...k.chords[ci], roman: minorRomans[pos] }));
+
+        displayChords.forEach((ch) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flex flex-col items-center justify-center py-2 px-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 active:scale-95 transition-all';
+          const romanEl = document.createElement('span');
+          romanEl.className = 'text-[11px] font-semibold text-slate-500';
+          romanEl.textContent = ch.roman;
+          const nameEl = document.createElement('span');
+          nameEl.className = 'text-sm font-extrabold text-slate-900';
+          nameEl.textContent = ch.name;
+          btn.appendChild(romanEl);
+          btn.appendChild(nameEl);
+
+          btn.addEventListener('click', () => {
+            clearCofProgression();
+            playTriadChord(ch.midi, ch.q, 1.35);
+            statusEl.textContent = `Played ${ch.name} (${ch.roman})`;
+          });
+          chordsWrap.appendChild(btn);
+        });
+      }
+
+      function renderCofGuide() {
+        const total = COF_GUIDE_PAGES.length;
+        const pageIdx = ((state.cofGuidePage % total) + total) % total;
+        state.cofGuidePage = pageIdx;
+        const page = COF_GUIDE_PAGES[pageIdx];
+
+        document.getElementById('cof-guide-kicker').textContent = `Guide · Page ${pageIdx + 1} of ${total}`;
+        document.getElementById('cof-guide-title').textContent = page.title;
+        document.getElementById('cof-guide-body').innerHTML = page.html;
+
+        const dotsWrap = document.getElementById('cof-guide-dots');
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Go to guide page ${i + 1}`);
+          dot.className = i === pageIdx
+            ? 'w-6 h-2.5 rounded-full bg-amber-600 transition-all'
+            : 'w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+          dot.addEventListener('click', () => {
+            state.cofGuidePage = i;
+            renderCofGuide();
+          });
+          dotsWrap.appendChild(dot);
+        }
+      }
+
+      function renderCofAll() {
+        renderCofWheel();
+        renderCofInspector();
+        renderCofGuide();
+      }
+
+      // ==========================================
+      // 8. EVENT LISTENERS & WIRING
+      // ==========================================
+      function switchTab(tabName) {
+        if (state.activeTab !== tabName) {
+          stopSustainedTone();
+          clearCofProgression();
+        }
+        state.activeTab = tabName;
+
+        const tabs = [
+          { name: 'quiz',  btn: document.getElementById('tab-quiz'),  panel: document.getElementById('panel-quiz') },
+          { name: 'key',   btn: document.getElementById('tab-key'),   panel: document.getElementById('panel-key') },
+          { name: 'tuner', btn: document.getElementById('tab-tuner'), panel: document.getElementById('panel-tuner') },
+          { name: 'cof',   btn: document.getElementById('tab-cof'),   panel: document.getElementById('panel-cof') }
+        ];
+
+        const activeCls = ['bg-white', 'text-slate-900', 'shadow-sm'];
+        const inactiveCls = ['text-slate-600', 'hover:text-slate-900'];
+
+        tabs.forEach((t) => {
+          const isSelected = t.name === tabName;
+          t.btn.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            t.btn.classList.add(...activeCls);
+            t.btn.classList.remove(...inactiveCls);
+            t.panel.classList.remove('hidden');
+          } else {
+            t.btn.classList.remove(...activeCls);
+            t.btn.classList.add(...inactiveCls);
+            t.panel.classList.add('hidden');
+          }
+        });
+
+        if (tabName === 'key') renderKeyAll();
+        if (tabName === 'tuner') renderTunerAll();
+        if (tabName === 'cof') renderCofAll();
+      }
+
+      document.getElementById('tab-quiz').addEventListener('click', () => switchTab('quiz'));
+      document.getElementById('tab-key').addEventListener('click', () => switchTab('key'));
+      document.getElementById('tab-tuner').addEventListener('click', () => switchTab('tuner'));
+      document.getElementById('tab-cof').addEventListener('click', () => switchTab('cof'));
+
+      // Circle of Fifths event listeners
+      document.getElementById('cof-mode-major').addEventListener('click', () => {
+        state.cofMode = 'major';
+        renderCofAll();
+      });
+
+      document.getElementById('cof-mode-minor').addEventListener('click', () => {
+        state.cofMode = 'minor';
+        renderCofAll();
+      });
+
+      document.getElementById('btn-cof-play-prog').addEventListener('click', () => {
+        clearCofProgression();
+        const k = COF_KEYS[state.cofSelectedIdx];
+        const seq = [k.chords[0], k.chords[4], k.chords[5], k.chords[3]]; // I - V - vi - IV
+        const statusEl = document.getElementById('cof-chord-status');
+        seq.forEach((ch, step) => {
+          const tid = setTimeout(() => {
+            playTriadChord(ch.midi, ch.q, 0.95);
+            statusEl.textContent = `Playing: ${ch.name} (${ch.roman})`;
+          }, step * 750);
+          cofProgTimers.push(tid);
+        });
+      });
+
+      document.getElementById('btn-cof-prev').addEventListener('click', () => {
+        state.cofGuidePage = (state.cofGuidePage - 1 + COF_GUIDE_PAGES.length) % COF_GUIDE_PAGES.length;
+        renderCofGuide();
+      });
+
+      document.getElementById('btn-cof-next').addEventListener('click', () => {
+        state.cofGuidePage = (state.cofGuidePage + 1) % COF_GUIDE_PAGES.length;
+        renderCofGuide();
+      });
+
+      // Tuner event listeners
+      document.getElementById('tuner-select').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (val === '__create_custom__') {
+          openCustomTuningCreator();
+          return;
+        }
+        stopSustainedTone();
+        state.tunerSelectedId = val;
+        document.getElementById('custom-tuning-panel').classList.add('hidden');
+        document.getElementById('tuner-status-readout').textContent = 'Click any open string to play its 5s reference tone';
+        renderTunerAll();
+      });
+
+      document.getElementById('btn-tuner-new-custom').addEventListener('click', () => {
+        openCustomTuningCreator();
+      });
+
+      document.getElementById('btn-custom-cancel').addEventListener('click', () => {
+        closeCustomTuningCreator();
+      });
+
+      document.getElementById('btn-custom-save').addEventListener('click', () => {
+        const nameInput = document.getElementById('custom-tuning-name');
+        const errEl = document.getElementById('custom-tuning-error');
+        const name = nameInput.value.trim();
+        if (!name) {
+          errEl.classList.remove('hidden');
+          nameInput.focus();
+          return;
+        }
+        errEl.classList.add('hidden');
+        const newId = `custom-${Date.now()}`;
+        state.customTunings.push({
+          id: newId,
+          name,
+          midis: state.customDraftMidis.slice()
+        });
+        stopSustainedTone();
+        state.tunerSelectedId = newId;
+        saveTunerPersistence();
+        document.getElementById('custom-tuning-panel').classList.add('hidden');
+        document.getElementById('tuner-status-readout').textContent = 'Click any open string to play its 5s reference tone';
+        renderTunerAll();
+      });
+
+      document.getElementById('custom-tuning-name').addEventListener('input', () => {
+        document.getElementById('custom-tuning-error').classList.add('hidden');
+      });
+
+      document.getElementById('btn-tuner-delete-custom').addEventListener('click', () => {
+        const idx = state.customTunings.findIndex((t) => t.id === state.tunerSelectedId);
+        if (idx === -1) return;
+        const removedId = state.customTunings[idx].id;
+        state.customTunings.splice(idx, 1);
+        delete state.tunerRefById[removedId];
+        stopSustainedTone();
+        state.tunerSelectedId = 'standard';
+        saveTunerPersistence();
+        renderTunerAll();
+      });
+
+      document.getElementById('tuner-ref-slider').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        document.getElementById('tuner-ref-input').value = Number.isInteger(val) ? String(val) : val.toFixed(1);
+        applyTunerRefHz(val);
+      });
+
+      document.getElementById('tuner-ref-input').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (Number.isFinite(val) && val >= 380 && val <= 500) {
+          applyTunerRefHz(val);
+        }
+      });
+
+      document.getElementById('tuner-ref-input').addEventListener('blur', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isFinite(val)) {
+          renderTunerRefControls();
+        } else {
+          applyTunerRefHz(val);
+        }
+      });
+
+      document.getElementById('btn-tuner-reset-ref').addEventListener('click', () => {
+        applyTunerRefHz(440.0);
+        document.getElementById('tuner-ref-input').value = '440';
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        if (!soundEnabled) stopSustainedTone();
+        const btn = document.getElementById('btn-sound');
+        btn.setAttribute('aria-pressed', String(soundEnabled));
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-label').textContent = soundEnabled ? 'Audio On' : 'Muted';
+      });
+
+      document.getElementById('toggle-reveal').addEventListener('change', (e) => {
+        state.revealAnswered = e.target.checked;
+        renderQuizFretboard();
+        renderQuizUI();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        initQuiz();
+      });
+
+      document.getElementById('btn-complete-reset').addEventListener('click', () => {
+        initQuiz();
+      });
+
+      document.getElementById('btn-complete-reveal').addEventListener('click', () => {
+        state.revealAnswered = true;
+        document.getElementById('toggle-reveal').checked = true;
+        renderQuizFretboard();
+        renderQuizUI();
+      });
+
+      document.getElementById('select-range').addEventListener('change', (e) => {
+        state.fretRange = e.target.value;
+        initQuiz();
+      });
+
+      document.getElementById('select-notes').addEventListener('change', (e) => {
+        state.noteFilter = e.target.value;
+        initQuiz();
+      });
+
+      document.querySelectorAll('.acc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.accMode = btn.getAttribute('data-acc');
+          document.querySelectorAll('.acc-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'acc-btn px-2 py-0.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm'
+              : 'acc-btn px-2 py-0.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900';
+          });
+          renderQuizAll();
+        });
+      });
+
+      document.querySelectorAll('.key-acc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.keyAccMode = btn.getAttribute('data-key-acc');
+          document.querySelectorAll('.key-acc-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'key-acc-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm'
+              : 'key-acc-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900';
+          });
+          renderKeyAll();
+        });
+      });
+
+      document.getElementById('btn-play-current').addEventListener('click', () => {
+        const q = getCurrentQuestion();
+        if (q) playGuitarNote(q.freq);
+      });
+
+      document.getElementById('btn-skip').addEventListener('click', () => {
+        skipQuestion();
+      });
+
+      document.getElementById('text-answer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('text-answer-input');
+        const errEl = document.getElementById('text-input-error');
+        const raw = input.value.trim().toUpperCase().replace(/\s+/g, '');
+        if (!raw) return;
+
+        const pc = NOTE_INPUT_MAP[raw];
+        if (pc === undefined) {
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        input.value = '';
+        submitAnswer(pc);
+      });
+
+      document.getElementById('text-answer-input').addEventListener('input', () => {
+        document.getElementById('text-input-error').classList.add('hidden');
+      });
+
+      // Initialize all views
+      loadTunerPersistence();
+      initQuiz();
+      renderKeyAll();
+      renderTunerAll();
+      renderCofAll();
+    })();
+  </script>
+</body>
+</html>
