@@ -689,10 +689,11 @@
           <label class="flex flex-col gap-1">
             <span class="text-xs font-semibold text-slate-600">Fretboard Position</span>
             <select id="scales-pos-select" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
-              <option value="0-12" selected>Full Neck (Open – Fret 12)</option>
+              <option value="0-20" selected>Full Neck (Open – Fret 20)</option>
               <option value="0-5">Open / Low Position (0–5)</option>
               <option value="4-9">Mid Neck (Frets 4–9)</option>
               <option value="7-12">Upper Neck (Frets 7–12)</option>
+              <option value="12-20">High Neck (Frets 12–20)</option>
             </select>
           </label>
 
@@ -709,8 +710,8 @@
       <!-- Horizontal Scale Fretboard Card -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-5 space-y-3">
         <div class="board-scroll overflow-x-auto pb-1">
-          <div class="min-w-[820px]">
-            <svg id="scales-fretboard" viewBox="0 0 1180 305" class="w-full h-auto block select-none" role="img" aria-label="Guitar fretboard showing selected scale"></svg>
+          <div class="min-w-[1160px]">
+            <svg id="scales-fretboard" viewBox="0 0 1660 305" class="w-full h-auto block select-none" role="img" aria-label="20-fret guitar fretboard showing selected scale"></svg>
           </div>
         </div>
 
@@ -808,7 +809,7 @@
         'B': 11, 'CB': 11, 'C♭': 11
       };
 
-      const INLAY_SINGLE_FRETS = new Set([3, 5, 7, 9]);
+      const INLAY_SINGLE_FRETS = new Set([3, 5, 7, 9, 15, 17, 19]);
       const INLAY_DOUBLE_FRETS = new Set([12]);
       const TOTAL_FRETS = 12;
 
@@ -1152,7 +1153,7 @@
         // Scales & Chords state
         scalesKeyPc: 0,              // 0 = C .. 11 = B
         scalesScaleId: 'major',
-        scalesPosRange: '0-12',
+        scalesPosRange: '0-20',
         scalesLabelMode: 'notes',    // 'notes' | 'intervals'
         scalesProgIdx: 0,
         scalesActiveChordCard: null
@@ -1389,7 +1390,7 @@
         }
       }
 
-      function buildBoardBase(svg, { width, boardLeft, boardRight, boardTop, boardBottom, showOpenColumn }) {
+      function buildBoardBase(svg, { width, boardLeft, boardRight, boardTop, boardBottom, showOpenColumn, totalFrets = TOTAL_FRETS }) {
         svg.innerHTML = '';
         const defs = createSvgEl('defs');
 
@@ -1411,7 +1412,7 @@
 
         const boardWidth = boardRight - boardLeft;
         const boardHeight = boardBottom - boardTop;
-        const fretWidth = boardWidth / TOTAL_FRETS;
+        const fretWidth = boardWidth / totalFrets;
 
         // Subtle neck shadow
         svg.appendChild(createSvgEl('rect', {
@@ -1455,7 +1456,7 @@
         const stringSpacing = (boardHeight - 36) / (STRINGS.length - 1);
         const firstStringY = boardTop + 18;
 
-        for (let f = 1; f <= TOTAL_FRETS; f++) {
+        for (let f = 1; f <= totalFrets; f++) {
           const cx = boardLeft + (f - 0.5) * fretWidth;
           if (INLAY_SINGLE_FRETS.has(f)) {
             svg.appendChild(createSvgEl('circle', {
@@ -1474,7 +1475,7 @@
         }
 
         // Vertical fret wires (1..12)
-        for (let f = 1; f <= TOTAL_FRETS; f++) {
+        for (let f = 1; f <= totalFrets; f++) {
           const fx = boardLeft + f * fretWidth;
           svg.appendChild(createSvgEl('rect', {
             x: fx - 2,
@@ -1554,7 +1555,7 @@
         }
 
         // Fret numbers along bottom
-        for (let f = 1; f <= TOTAL_FRETS; f++) {
+        for (let f = 1; f <= totalFrets; f++) {
           const cx = boardLeft + (f - 0.5) * fretWidth;
           const isMarker = INLAY_SINGLE_FRETS.has(f) || INLAY_DOUBLE_FRETS.has(f);
           const numText = createSvgEl('text', {
@@ -3255,20 +3256,22 @@
         });
 
         const svg = document.getElementById('scales-fretboard');
+        const SCALES_FRETS = 20;
         const { fretWidth, stringYs, boardLeft } = buildBoardBase(svg, {
-          width: 1180,
+          width: 1660,
           boardLeft: 96,
-          boardRight: 1164,
+          boardRight: 1640,
           boardTop: 18,
           boardBottom: 262,
-          showOpenColumn: true
+          showOpenColumn: true,
+          totalFrets: SCALES_FRETS
         });
 
         const clickedEl = document.getElementById('scales-clicked-note');
 
         for (let s = 0; s < STRINGS.length; s++) {
           const cy = stringYs[s];
-          for (let f = 0; f <= TOTAL_FRETS; f++) {
+          for (let f = 0; f <= SCALES_FRETS; f++) {
             const info = getNoteInfo(s, f);
             const intervalLbl = pcToInterval[info.pc];
             if (!intervalLbl) continue;
