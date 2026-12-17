@@ -78,24 +78,14 @@
       <div class="flex items-center gap-2 flex-wrap lg:flex-nowrap">
         <nav class="inline-flex flex-wrap lg:flex-nowrap bg-slate-200/80 p-1 rounded-xl" role="tablist" aria-label="Module views">
           <button
-            id="tab-quiz"
+            id="tab-dict"
             type="button"
             role="tab"
             aria-selected="true"
-            aria-controls="panel-quiz"
-            class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm"
+            aria-controls="panel-dict"
+            class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm"
           >
-            Fretboard Quiz
-          </button>
-          <button
-            id="tab-key"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-key"
-            class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
-          >
-            Answer Key
+            Chord Dictionary
           </button>
           <button
             id="tab-tuner"
@@ -103,7 +93,7 @@
             role="tab"
             aria-selected="false"
             aria-controls="panel-tuner"
-            class="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+            class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
           >
             Tuner
           </button>
@@ -127,6 +117,26 @@
           >
             Scales &amp; Chords
           </button>
+          <button
+            id="tab-quiz"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-quiz"
+            class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Fretboard Quiz
+          </button>
+          <button
+            id="tab-key"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-key"
+            class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Answer Key
+          </button>
         </nav>
 
         <button
@@ -143,7 +153,7 @@
     </header>
 
     <!-- TAB 1: QUIZ PANEL -->
-    <main id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" class="mt-5 space-y-5">
+    <main id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" class="hidden mt-5 space-y-5">
       <!-- Top Controls & Stats Bar -->
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -762,6 +772,53 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 6: OPEN & ESSENTIAL CHORD DICTIONARY PANEL -->
+    <section id="panel-dict" role="tabpanel" aria-labelledby="tab-dict" class="mt-5 space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Open &amp; Essential Guitar Chord Dictionary</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Standard notation with 5-string voicings for barre-based chords (full A-shape barres and 5-string E-shape voicings). Click any chord to strum.</p>
+          </div>
+          <span id="dict-strum-status" class="text-xs font-semibold text-amber-700 shrink-0">Click any chord card to hear it</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <!-- Root family filter pills -->
+          <div id="dict-family-pills" class="flex flex-wrap items-center gap-1.5"></div>
+
+          <!-- Quality filter + search -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="dict-quality-select"
+              aria-label="Filter chords by quality"
+              class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            >
+              <option value="all" selected>All Qualities</option>
+              <option value="major">Major</option>
+              <option value="minor">Minor</option>
+              <option value="m7">Minor 7th</option>
+              <option value="dom">Dominant (7, 9, 11)</option>
+              <option value="maj7">Major 7th / 9th</option>
+              <option value="sus">Suspended &amp; Add</option>
+              <option value="other">6th, Dim &amp; Slash</option>
+            </select>
+
+            <input
+              id="dict-search-input"
+              type="text"
+              placeholder="Search (e.g. Bm, Fmaj7, sus4)"
+              aria-label="Search chords"
+              class="w-48 sm:w-56 px-3 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Chord Dictionary Groups Container -->
+      <div id="dict-groups-container" class="space-y-5"></div>
+    </section>
   </div>
 
   <script>
@@ -1122,7 +1179,7 @@
       // 3. APPLICATION STATE
       // ==========================================
       const state = {
-        activeTab: 'quiz', // 'quiz' | 'key'
+        activeTab: 'dict', // 'dict' | 'tuner' | 'cof' | 'scales' | 'quiz' | 'key'
         fretRange: '1-12',
         noteFilter: 'all', // 'all' | 'natural'
         accMode: 'sharp',  // 'sharp' | 'flat' | 'both'
@@ -1156,7 +1213,12 @@
         scalesPosRange: '0-20',
         scalesLabelMode: 'notes',    // 'notes' | 'intervals'
         scalesProgIdx: 0,
-        scalesActiveChordCard: null
+        scalesActiveChordCard: null,
+        // Chord Dictionary state
+        dictFamily: 'all',
+        dictQuality: 'all',
+        dictSearch: '',
+        dictActiveChordId: null
       };
 
       // Common guitar tunings: midis ordered String 6 (Low) -> String 1 (High)
@@ -3082,9 +3144,9 @@
         return `${root}${suffixMap[quality] || ''}`;
       }
 
-      function buildChordDiagramSvg(fretsLowToHigh, rootPc) {
+      function buildChordDiagramSvg(fretsLowToHigh, rootPc, barre = null) {
         const svg = createSvgEl('svg', {
-          viewBox: '0 0 156 168',
+          viewBox: '0 0 156 184',
           class: 'w-full max-w-[156px] h-auto mx-auto block select-none'
         });
 
@@ -3150,7 +3212,28 @@
             stroke: '#64748b',
             'stroke-width': (2.2 - s * 0.22).toFixed(2)
           }));
+        }
 
+        // Optional barre bar across strings (drawn cleanly over strings, beneath root dot)
+        if (barre && barre.fret >= baseFret && barre.fret < baseFret + numFrets) {
+          const relFret = barre.fret - baseFret + 1;
+          const cy = top + (relFret - 0.5) * fretGap;
+          const x1 = left + barre.fromStr * strGap;
+          const x2 = left + barre.toStr * strGap;
+          svg.appendChild(createSvgEl('line', {
+            x1,
+            y1: cy,
+            x2,
+            y2: cy,
+            stroke: '#0f172a',
+            'stroke-width': '12',
+            'stroke-linecap': 'round'
+          }));
+        }
+
+        // Open/Muted markers and fretted finger dots
+        for (let s = 0; s < 6; s++) {
+          const x = left + s * strGap;
           const fVal = fretsLowToHigh[s];
           const notePc = ((openMidisLowToHigh[s] + Math.max(0, fVal)) % 12 + 12) % 12;
           const isRoot = fVal >= 0 && notePc === rootPc;
@@ -3179,7 +3262,10 @@
               'stroke-width': '1.8'
             }));
           } else {
-            // Fretted finger dot
+            // Skip non-root dots on the barre fret so only the bar (plus any red root dot) is shown
+            const onBarre = barre && fVal === barre.fret && s >= barre.fromStr && s <= barre.toStr;
+            if (onBarre && !isRoot) continue;
+
             const relFret = fVal - baseFret + 1;
             if (relFret >= 1 && relFret <= numFrets) {
               const cy = top + (relFret - 0.5) * fretGap;
@@ -3195,11 +3281,12 @@
           }
         }
 
-        // String name labels along bottom (E A D G B e)
+        // String name labels (E A D G B e) and string-aligned fret numbers along bottom
         const strNames = ['E', 'A', 'D', 'G', 'B', 'e'];
         strNames.forEach((lbl, s) => {
+          const sx = left + s * strGap;
           const t = createSvgEl('text', {
-            x: left + s * strGap,
+            x: sx,
             y: top + height + 14,
             'text-anchor': 'middle',
             fill: '#64748b',
@@ -3208,6 +3295,19 @@
           });
           t.textContent = lbl;
           svg.appendChild(t);
+
+          const fVal = fretsLowToHigh[s];
+          const ft = createSvgEl('text', {
+            x: sx,
+            y: top + height + 29,
+            'text-anchor': 'middle',
+            fill: fVal < 0 ? '#94a3b8' : '#334155',
+            'font-size': '10.5',
+            'font-weight': '700',
+            'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
+          });
+          ft.textContent = fVal < 0 ? 'X' : String(fVal);
+          svg.appendChild(ft);
         });
 
         return svg;
@@ -3424,6 +3524,224 @@
       }
 
       // ==========================================
+      // 7E. OPEN & ESSENTIAL CHORD DICTIONARY
+      // ==========================================
+      const CHORD_DICTIONARY = [
+        // --- A FAMILY ---
+        { id: 'a-maj',    family: 'A',     name: 'A',       rootPc: 9,  cat: 'major', tag: 'Open', frets: [-1, 0, 2, 2, 2, 0] },
+        { id: 'a-sus2',   family: 'A',     name: 'Asus2',   rootPc: 9,  cat: 'sus',   tag: 'Open', frets: [-1, 0, 2, 2, 0, 0] },
+        { id: 'a-sus4',   family: 'A',     name: 'Asus4',   rootPc: 9,  cat: 'sus',   tag: 'Open', frets: [-1, 0, 2, 2, 3, 0] },
+        { id: 'a-7',      family: 'A',     name: 'A7',      rootPc: 9,  cat: 'dom',   tag: 'Open', frets: [-1, 0, 2, 0, 2, 0] },
+        { id: 'a-7sus4',  family: 'A',     name: 'A7sus4',  rootPc: 9,  cat: 'sus',   tag: 'Open', frets: [-1, 0, 2, 0, 3, 0] },
+        { id: 'a-maj7',   family: 'A',     name: 'Amaj7',   rootPc: 9,  cat: 'maj7',  tag: 'Open', frets: [-1, 0, 2, 1, 2, 0] },
+        { id: 'a-6',      family: 'A',     name: 'A6',      rootPc: 9,  cat: 'other', tag: 'Open', frets: [-1, 0, 2, 2, 2, 2] },
+        { id: 'a-m',      family: 'A',     name: 'Am',      rootPc: 9,  cat: 'minor', tag: 'Open', frets: [-1, 0, 2, 2, 1, 0] },
+        { id: 'a-m7',     family: 'A',     name: 'Am7',     rootPc: 9,  cat: 'm7',    tag: 'Open', frets: [-1, 0, 2, 0, 1, 0] },
+        { id: 'a-m6',     family: 'A',     name: 'Am6',     rootPc: 9,  cat: 'other', tag: 'Open', frets: [-1, 0, 2, 2, 1, 2] },
+
+        // --- B / Bb FAMILY (5-string A-shape barres for barre chords) ---
+        { id: 'b-maj',    family: 'B/B♭',  name: 'B',       rootPc: 11, cat: 'major', tag: '5-Str Barre', frets: [-1, 2, 4, 4, 4, 2], barre: { fret: 2, fromStr: 1, toStr: 5 } },
+        { id: 'b-m',      family: 'B/B♭',  name: 'Bm',      rootPc: 11, cat: 'minor', tag: '5-Str Barre', frets: [-1, 2, 4, 4, 3, 2], barre: { fret: 2, fromStr: 1, toStr: 5 } },
+        { id: 'b-m7',     family: 'B/B♭',  name: 'Bm7',     rootPc: 11, cat: 'm7',    tag: '5-Str Barre', frets: [-1, 2, 4, 2, 3, 2], barre: { fret: 2, fromStr: 1, toStr: 5 } },
+        { id: 'b-7',      family: 'B/B♭',  name: 'B7',      rootPc: 11, cat: 'dom',   tag: 'Open',        frets: [-1, 2, 1, 2, 0, 2] },
+        { id: 'bb-maj',   family: 'B/B♭',  name: 'B♭',      rootPc: 10, cat: 'major', tag: '5-Str Barre', frets: [-1, 1, 3, 3, 3, 1], barre: { fret: 1, fromStr: 1, toStr: 5 } },
+        { id: 'bb-m',     family: 'B/B♭',  name: 'B♭m',     rootPc: 10, cat: 'minor', tag: '5-Str Barre', frets: [-1, 1, 3, 3, 2, 1], barre: { fret: 1, fromStr: 1, toStr: 5 } },
+        { id: 'bb-m7',    family: 'B/B♭',  name: 'B♭m7',    rootPc: 10, cat: 'm7',    tag: '5-Str Barre', frets: [-1, 1, 3, 1, 2, 1], barre: { fret: 1, fromStr: 1, toStr: 5 } },
+        { id: 'bb-maj7',  family: 'B/B♭',  name: 'B♭maj7',  rootPc: 10, cat: 'maj7',  tag: '5-Str Barre', frets: [-1, 1, 3, 2, 3, 1], barre: { fret: 1, fromStr: 1, toStr: 5 } },
+
+        // --- C FAMILY ---
+        { id: 'c-maj',    family: 'C',     name: 'C',       rootPc: 0,  cat: 'major', tag: 'Open',        frets: [-1, 3, 2, 0, 1, 0] },
+        { id: 'c-sus2',   family: 'C',     name: 'Csus2',   rootPc: 0,  cat: 'sus',   tag: 'Open',        frets: [-1, 3, 0, 0, 3, 3] },
+        { id: 'c-sus4',   family: 'C',     name: 'Csus4',   rootPc: 0,  cat: 'sus',   tag: 'Open',        frets: [-1, 3, 3, 0, 1, 1] },
+        { id: 'c-7',      family: 'C',     name: 'C7',      rootPc: 0,  cat: 'dom',   tag: 'Open',        frets: [-1, 3, 2, 3, 1, 0] },
+        { id: 'c-maj7',   family: 'C',     name: 'Cmaj7',   rootPc: 0,  cat: 'maj7',  tag: 'Open',        frets: [-1, 3, 2, 0, 0, 0] },
+        { id: 'c-slash-b',family: 'C',     name: 'C/B',     rootPc: 0,  cat: 'other', tag: 'Slash',       frets: [-1, 2, 0, 0, 1, 0] },
+        { id: 'c-addg',   family: 'C',     name: 'C (add G)',rootPc: 0, cat: 'major', tag: 'Open',        frets: [-1, 3, 2, 0, 1, 3] },
+        { id: 'c-add9',   family: 'C',     name: 'Cadd9',   rootPc: 0,  cat: 'sus',   tag: 'Open',        frets: [-1, 3, 2, 0, 3, 3] },
+        { id: 'c-m',      family: 'C',     name: 'Cm',      rootPc: 0,  cat: 'minor', tag: '5-Str Barre', frets: [-1, 3, 5, 5, 4, 3], barre: { fret: 3, fromStr: 1, toStr: 5 } },
+        { id: 'c-m7',     family: 'C',     name: 'Cm7',     rootPc: 0,  cat: 'm7',    tag: '5-Str Barre', frets: [-1, 3, 5, 3, 4, 3], barre: { fret: 3, fromStr: 1, toStr: 5 } },
+        { id: 'cs-m',     family: 'C',     name: 'C#m',     rootPc: 1,  cat: 'minor', tag: '5-Str Barre', frets: [-1, 4, 6, 6, 5, 4], barre: { fret: 4, fromStr: 1, toStr: 5 } },
+        { id: 'cs-m7',    family: 'C',     name: 'C#m7',    rootPc: 1,  cat: 'm7',    tag: '5-Str Barre', frets: [-1, 4, 6, 4, 5, 4], barre: { fret: 4, fromStr: 1, toStr: 5 } },
+
+        // --- D FAMILY ---
+        { id: 'd-maj',    family: 'D',     name: 'D',       rootPc: 2,  cat: 'major', tag: 'Open',  frets: [-1, -1, 0, 2, 3, 2] },
+        { id: 'd-sus2',   family: 'D',     name: 'Dsus2',   rootPc: 2,  cat: 'sus',   tag: 'Open',  frets: [-1, -1, 0, 2, 3, 0] },
+        { id: 'd-sus4',   family: 'D',     name: 'Dsus4',   rootPc: 2,  cat: 'sus',   tag: 'Open',  frets: [-1, -1, 0, 2, 3, 3] },
+        { id: 'd-6',      family: 'D',     name: 'D6',      rootPc: 2,  cat: 'other', tag: 'Open',  frets: [-1, -1, 0, 2, 0, 2] },
+        { id: 'd-7',      family: 'D',     name: 'D7',      rootPc: 2,  cat: 'dom',   tag: 'Open',  frets: [-1, -1, 0, 2, 1, 2] },
+        { id: 'd-7sus4',  family: 'D',     name: 'D7sus4',  rootPc: 2,  cat: 'sus',   tag: 'Open',  frets: [-1, -1, 0, 2, 1, 3] },
+        { id: 'd-maj7',   family: 'D',     name: 'Dmaj7',   rootPc: 2,  cat: 'maj7',  tag: 'Open',  frets: [-1, -1, 0, 2, 2, 2] },
+        { id: 'd-9',      family: 'D',     name: 'D9',      rootPc: 2,  cat: 'dom',   tag: 'Open',  frets: [-1, -1, 0, 2, 1, 0] },
+        { id: 'd-maj9',   family: 'D',     name: 'Dmaj9',   rootPc: 2,  cat: 'maj7',  tag: 'Open',  frets: [-1, -1, 0, 2, 2, 0] },
+        { id: 'd-11',     family: 'D',     name: 'D11',     rootPc: 2,  cat: 'dom',   tag: 'Open',  frets: [-1, -1, 0, 0, 1, 0] },
+        { id: 'd-slash-fs',family:'D',     name: 'D/F#',    rootPc: 2,  cat: 'other', tag: 'Slash', frets: [2, 0, 0, 2, 3, 2] },
+        { id: 'd-m',      family: 'D',     name: 'Dm',      rootPc: 2,  cat: 'minor', tag: 'Open',  frets: [-1, -1, 0, 2, 3, 1] },
+        { id: 'd-m6',     family: 'D',     name: 'Dm6',     rootPc: 2,  cat: 'other', tag: 'Open',  frets: [-1, -1, 0, 2, 0, 1] },
+        { id: 'd-m7',     family: 'D',     name: 'Dm7',     rootPc: 2,  cat: 'm7',    tag: 'Open',  frets: [-1, -1, 0, 2, 1, 1] },
+        { id: 'd-dim7',   family: 'D',     name: 'D°7',     rootPc: 2,  cat: 'other', tag: 'Dim',   frets: [-1, -1, 0, 1, 0, 1] },
+        { id: 'ds-dim7',  family: 'D',     name: 'D#°7',    rootPc: 3,  cat: 'other', tag: 'Dim',   frets: [-1, -1, 1, 2, 1, 2] },
+
+        // --- E FAMILY ---
+        { id: 'e-maj',    family: 'E',     name: 'E',       rootPc: 4,  cat: 'major', tag: 'Open',  frets: [0, 2, 2, 1, 0, 0] },
+        { id: 'e-sus4',   family: 'E',     name: 'Esus4',   rootPc: 4,  cat: 'sus',   tag: 'Open',  frets: [0, 2, 2, 2, 0, 0] },
+        { id: 'e-6',      family: 'E',     name: 'E6',      rootPc: 4,  cat: 'other', tag: 'Open',  frets: [0, 2, 2, 1, 2, 0] },
+        { id: 'e-7',      family: 'E',     name: 'E7',      rootPc: 4,  cat: 'dom',   tag: 'Open',  frets: [0, 2, 0, 1, 0, 0] },
+        { id: 'e-7-alt',  family: 'E',     name: 'E7 (Alt)',rootPc: 4,  cat: 'dom',   tag: 'Open',  frets: [0, 2, 2, 1, 3, 0] },
+        { id: 'e-7sus4',  family: 'E',     name: 'E7sus4',  rootPc: 4,  cat: 'sus',   tag: 'Open',  frets: [0, 2, 0, 2, 0, 0] },
+        { id: 'e-maj7',   family: 'E',     name: 'Emaj7',   rootPc: 4,  cat: 'maj7',  tag: 'Open',  frets: [0, 2, 1, 1, 0, 0] },
+        { id: 'e-m',      family: 'E',     name: 'Em',      rootPc: 4,  cat: 'minor', tag: 'Open',  frets: [0, 2, 2, 0, 0, 0] },
+        { id: 'e-msus4',  family: 'E',     name: 'Emsus4',  rootPc: 4,  cat: 'sus',   tag: 'Open',  frets: [0, 2, 4, 0, 0, 0] },
+        { id: 'e-m7',     family: 'E',     name: 'Em7',     rootPc: 4,  cat: 'm7',    tag: 'Open',  frets: [0, 2, 0, 0, 0, 0] },
+        { id: 'e-m7-alt', family: 'E',     name: 'Em7 (4-Fing)', rootPc: 4, cat: 'm7',    tag: 'Open', frets: [0, 2, 2, 0, 3, 0] },
+        { id: 'e-m7-b',   family: 'E',     name: 'Em7/B',   rootPc: 4,  cat: 'other', tag: 'Slash', frets: [-1, 2, 0, 0, 3, 0] },
+        { id: 'e-m9',     family: 'E',     name: 'Em9',     rootPc: 4,  cat: 'minor', tag: 'Open',  frets: [0, 2, 0, 0, 0, 2] },
+
+        // --- F / F# FAMILY (5-string E-shape versions omitting only one string) ---
+        { id: 'f-maj',    family: 'F/F#',  name: 'F',       rootPc: 5,  cat: 'major', tag: '5-Str E-Shape', frets: [1, 3, 3, 2, 1, -1], barre: { fret: 1, fromStr: 0, toStr: 4 } },
+        { id: 'f-sus2',   family: 'F/F#',  name: 'Fsus2',   rootPc: 5,  cat: 'sus',   tag: '5-Str E-Shape', frets: [1, 3, 3, 0, 1, -1] },
+        { id: 'f-maj7',   family: 'F/F#',  name: 'Fmaj7',   rootPc: 5,  cat: 'maj7',  tag: '5-Str Voicing', frets: [1, -1, 2, 2, 1, 0] },
+        { id: 'f-7',      family: 'F/F#',  name: 'F7',      rootPc: 5,  cat: 'dom',   tag: '5-Str E-Shape', frets: [1, 3, 1, 2, 1, -1], barre: { fret: 1, fromStr: 0, toStr: 4 } },
+        { id: 'f-m',      family: 'F/F#',  name: 'Fm',      rootPc: 5,  cat: 'minor', tag: '5-Str E-Shape', frets: [1, 3, 3, 1, 1, -1], barre: { fret: 1, fromStr: 0, toStr: 4 } },
+        { id: 'f-m7',     family: 'F/F#',  name: 'Fm7',     rootPc: 5,  cat: 'm7',    tag: '5-Str E-Shape', frets: [1, 3, 1, 1, 1, -1], barre: { fret: 1, fromStr: 0, toStr: 4 } },
+        { id: 'fs-maj',   family: 'F/F#',  name: 'F#',      rootPc: 6,  cat: 'major', tag: '5-Str E-Shape', frets: [2, 4, 4, 3, 2, -1], barre: { fret: 2, fromStr: 0, toStr: 4 } },
+        { id: 'fs-m',     family: 'F/F#',  name: 'F#m',     rootPc: 6,  cat: 'minor', tag: '5-Str E-Shape', frets: [2, 4, 4, 2, 2, -1], barre: { fret: 2, fromStr: 0, toStr: 4 } },
+        { id: 'fs-m7',    family: 'F/F#',  name: 'F#m7',    rootPc: 6,  cat: 'm7',    tag: '5-Str E-Shape', frets: [2, 4, 2, 2, 2, -1], barre: { fret: 2, fromStr: 0, toStr: 4 } },
+
+        // --- G FAMILY ---
+        { id: 'g-maj',    family: 'G',     name: 'G',       rootPc: 7,  cat: 'major', tag: 'Open',          frets: [3, 2, 0, 0, 0, 3] },
+        { id: 'g-maj-4',  family: 'G',     name: 'G (4-Fing)', rootPc: 7, cat: 'major', tag: 'Open',        frets: [3, 2, 0, 0, 3, 3] },
+        { id: 'g-sus2',   family: 'G',     name: 'Gsus2',   rootPc: 7,  cat: 'sus',   tag: 'Open',          frets: [3, 0, 0, 0, 3, 3] },
+        { id: 'g-sus4',   family: 'G',     name: 'Gsus4',   rootPc: 7,  cat: 'sus',   tag: 'Open',          frets: [3, -1, 0, 0, 1, 3] },
+        { id: 'g-add9',   family: 'G',     name: 'Gadd9',   rootPc: 7,  cat: 'sus',   tag: 'Open',          frets: [3, 2, 0, 2, 0, 3] },
+        { id: 'g-6',      family: 'G',     name: 'G6',      rootPc: 7,  cat: 'other', tag: 'Open',          frets: [3, 2, 0, 0, 0, 0] },
+        { id: 'g-7',      family: 'G',     name: 'G7',      rootPc: 7,  cat: 'dom',   tag: 'Open',          frets: [3, 2, 0, 0, 0, 1] },
+        { id: 'g-maj7',   family: 'G',     name: 'Gmaj7',   rootPc: 7,  cat: 'maj7',  tag: 'Open',          frets: [3, 2, 0, 0, 0, 2] },
+        { id: 'g-slash-fs',family:'G',     name: 'G/F#',    rootPc: 7,  cat: 'other', tag: 'Slash',         frets: [2, 0, 0, 0, 0, 3] },
+        { id: 'g-m',      family: 'G',     name: 'Gm',      rootPc: 7,  cat: 'minor', tag: '5-Str E-Shape', frets: [3, 5, 5, 3, 3, -1], barre: { fret: 3, fromStr: 0, toStr: 4 } },
+        { id: 'g-m7',     family: 'G',     name: 'Gm7',     rootPc: 7,  cat: 'm7',    tag: '5-Str E-Shape', frets: [3, 5, 3, 3, 3, -1], barre: { fret: 3, fromStr: 0, toStr: 4 } }
+      ];
+
+      const DICT_FAMILIES = ['all', 'A', 'B/B♭', 'C', 'D', 'E', 'F/F#', 'G'];
+
+      function formatFretTab(frets) {
+        return frets.map((f) => (f < 0 ? 'X' : String(f))).join(' ');
+      }
+
+      function renderDictPills() {
+        const container = document.getElementById('dict-family-pills');
+        container.innerHTML = '';
+        DICT_FAMILIES.forEach((fam) => {
+          const isActive = state.dictFamily === fam;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = fam === 'all' ? 'All Keys' : fam;
+          btn.className = isActive
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-sm transition-all'
+            : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+          btn.addEventListener('click', () => {
+            state.dictFamily = fam;
+            renderDictAll();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderDictGrid() {
+        const container = document.getElementById('dict-groups-container');
+        container.innerHTML = '';
+        const statusEl = document.getElementById('dict-strum-status');
+        const q = state.dictSearch.trim().toLowerCase();
+
+        const filtered = CHORD_DICTIONARY.filter((ch) => {
+          if (state.dictFamily !== 'all' && ch.family !== state.dictFamily) return false;
+          if (state.dictQuality !== 'all' && ch.cat !== state.dictQuality) return false;
+          if (q) {
+            const normName = ch.name.toLowerCase().replace(/♭/g, 'b').replace(/°/g, 'dim');
+            const rawName = ch.name.toLowerCase();
+            if (!normName.includes(q) && !rawName.includes(q) && !ch.tag.toLowerCase().includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500';
+          empty.textContent = 'No chords match your current filter. Try clearing the search box or switching to All Keys.';
+          container.appendChild(empty);
+          return;
+        }
+
+        // Group filtered chords by family
+        const familiesOrder = ['A', 'B/B♭', 'C', 'D', 'E', 'F/F#', 'G'];
+        familiesOrder.forEach((fam) => {
+          const items = filtered.filter((c) => c.family === fam);
+          if (items.length === 0) return;
+
+          const section = document.createElement('div');
+          section.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3';
+
+          const hdr = document.createElement('div');
+          hdr.className = 'flex items-center justify-between border-b border-slate-100 pb-2';
+          const title = document.createElement('h3');
+          title.className = 'text-base font-extrabold text-slate-900';
+          title.textContent = `${fam} Chords`;
+          const count = document.createElement('span');
+          count.className = 'text-xs font-semibold text-slate-400';
+          count.textContent = `${items.length} chord${items.length === 1 ? '' : 's'}`;
+          hdr.appendChild(title);
+          hdr.appendChild(count);
+          section.appendChild(hdr);
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3';
+
+          items.forEach((ch) => {
+            const isActive = state.dictActiveChordId === ch.id;
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = isActive
+              ? 'rounded-2xl border-2 border-amber-500 bg-amber-50/70 p-2.5 flex flex-col items-center gap-1 shadow-sm transition-all text-center'
+              : 'rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-amber-50/40 hover:border-amber-300 p-2.5 flex flex-col items-center gap-1 transition-all text-center';
+
+            const topRow = document.createElement('div');
+            topRow.className = 'w-full flex items-center justify-between gap-1 px-0.5';
+            const nameEl = document.createElement('span');
+            nameEl.className = 'text-sm sm:text-base font-extrabold text-slate-900 truncate';
+            nameEl.textContent = ch.name;
+            const tagEl = document.createElement('span');
+            tagEl.className = ch.tag.includes('5-Str')
+              ? 'px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0'
+              : 'px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-white text-slate-500 border border-slate-200 shrink-0';
+            tagEl.textContent = ch.tag;
+            topRow.appendChild(nameEl);
+            topRow.appendChild(tagEl);
+
+            const svg = buildChordDiagramSvg(ch.frets, ch.rootPc, ch.barre || null);
+
+            card.appendChild(topRow);
+            card.appendChild(svg);
+
+            card.addEventListener('click', () => {
+              state.dictActiveChordId = ch.id;
+              strumGuitarVoicing(ch.frets, 1.75);
+              statusEl.textContent = `Strummed ${ch.name} (${formatFretTab(ch.frets)})`;
+              renderDictGrid();
+            });
+
+            grid.appendChild(card);
+          });
+
+          section.appendChild(grid);
+          container.appendChild(section);
+        });
+      }
+
+      function renderDictAll() {
+        renderDictPills();
+        renderDictGrid();
+      }
+
+      // ==========================================
       // 8. EVENT LISTENERS & WIRING
       // ==========================================
       function switchTab(tabName) {
@@ -3439,7 +3757,8 @@
           { name: 'key',    btn: document.getElementById('tab-key'),    panel: document.getElementById('panel-key') },
           { name: 'tuner',  btn: document.getElementById('tab-tuner'),  panel: document.getElementById('panel-tuner') },
           { name: 'cof',    btn: document.getElementById('tab-cof'),    panel: document.getElementById('panel-cof') },
-          { name: 'scales', btn: document.getElementById('tab-scales'), panel: document.getElementById('panel-scales') }
+          { name: 'scales', btn: document.getElementById('tab-scales'), panel: document.getElementById('panel-scales') },
+          { name: 'dict',   btn: document.getElementById('tab-dict'),   panel: document.getElementById('panel-dict') }
         ];
 
         const activeCls = ['bg-white', 'text-slate-900', 'shadow-sm'];
@@ -3463,6 +3782,7 @@
         if (tabName === 'tuner') renderTunerAll();
         if (tabName === 'cof') renderCofAll();
         if (tabName === 'scales') renderScalesAll();
+        if (tabName === 'dict') renderDictAll();
       }
 
       document.getElementById('tab-quiz').addEventListener('click', () => switchTab('quiz'));
@@ -3470,6 +3790,18 @@
       document.getElementById('tab-tuner').addEventListener('click', () => switchTab('tuner'));
       document.getElementById('tab-cof').addEventListener('click', () => switchTab('cof'));
       document.getElementById('tab-scales').addEventListener('click', () => switchTab('scales'));
+      document.getElementById('tab-dict').addEventListener('click', () => switchTab('dict'));
+
+      // Chord Dictionary event listeners
+      document.getElementById('dict-quality-select').addEventListener('change', (e) => {
+        state.dictQuality = e.target.value;
+        renderDictGrid();
+      });
+
+      document.getElementById('dict-search-input').addEventListener('input', (e) => {
+        state.dictSearch = e.target.value;
+        renderDictGrid();
+      });
 
       // Scales & Chords event listeners
       document.getElementById('scales-key-select').addEventListener('change', (e) => {
@@ -3780,6 +4112,7 @@
       renderTunerAll();
       renderCofAll();
       renderScalesAll();
+      renderDictAll();
     })();
   </script>
 </body>
