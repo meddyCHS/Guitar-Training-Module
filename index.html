@@ -802,7 +802,8 @@
               <option value="dom">Dominant (7, 9, 11)</option>
               <option value="maj7">Major 7th / 9th</option>
               <option value="sus">Suspended &amp; Add</option>
-              <option value="other">6th, Dim &amp; Slash</option>
+              <option value="dim">Diminished (° / °7)</option>
+              <option value="other">6th &amp; Slash</option>
             </select>
 
             <input
@@ -3538,6 +3539,8 @@
         { id: 'a-m',      family: 'A',     name: 'Am',      rootPc: 9,  cat: 'minor', tag: 'Open', frets: [-1, 0, 2, 2, 1, 0] },
         { id: 'a-m7',     family: 'A',     name: 'Am7',     rootPc: 9,  cat: 'm7',    tag: 'Open', frets: [-1, 0, 2, 0, 1, 0] },
         { id: 'a-m6',     family: 'A',     name: 'Am6',     rootPc: 9,  cat: 'other', tag: 'Open', frets: [-1, 0, 2, 2, 1, 2] },
+        { id: 'a-dim',    family: 'A',     name: 'Adim',    rootPc: 9,  cat: 'dim',   tag: 'Dim',  frets: [-1, 0, 1, 2, 1, -1] },
+        { id: 'a-dim7',   family: 'A',     name: 'A°7',     rootPc: 9,  cat: 'dim',   tag: 'Dim',  frets: [-1, 0, 1, 2, 1, 2] },
 
         // --- B / Bb FAMILY (5-string A-shape barres for barre chords) ---
         { id: 'b-maj',    family: 'B/B♭',  name: 'B',       rootPc: 11, cat: 'major', tag: '5-Str Barre', frets: [-1, 2, 4, 4, 4, 2], barre: { fret: 2, fromStr: 1, toStr: 5 } },
@@ -3548,6 +3551,10 @@
         { id: 'bb-m',     family: 'B/B♭',  name: 'B♭m',     rootPc: 10, cat: 'minor', tag: '5-Str Barre', frets: [-1, 1, 3, 3, 2, 1], barre: { fret: 1, fromStr: 1, toStr: 5 } },
         { id: 'bb-m7',    family: 'B/B♭',  name: 'B♭m7',    rootPc: 10, cat: 'm7',    tag: '5-Str Barre', frets: [-1, 1, 3, 1, 2, 1], barre: { fret: 1, fromStr: 1, toStr: 5 } },
         { id: 'bb-maj7',  family: 'B/B♭',  name: 'B♭maj7',  rootPc: 10, cat: 'maj7',  tag: '5-Str Barre', frets: [-1, 1, 3, 2, 3, 1], barre: { fret: 1, fromStr: 1, toStr: 5 } },
+        { id: 'b-dim',    family: 'B/B♭',  name: 'Bdim',    rootPc: 11, cat: 'dim',   tag: 'Dim',         frets: [-1, 2, 3, 4, 3, -1] },
+        { id: 'b-dim7',   family: 'B/B♭',  name: 'B°7',     rootPc: 11, cat: 'dim',   tag: 'Dim',         frets: [-1, 2, 3, 1, 3, -1] },
+        { id: 'bb-dim',   family: 'B/B♭',  name: 'B♭dim',   rootPc: 10, cat: 'dim',   tag: 'Dim',         frets: [-1, 1, 2, 3, 2, -1] },
+        { id: 'bb-dim7',  family: 'B/B♭',  name: 'B♭°7',    rootPc: 10, cat: 'dim',   tag: 'Dim',         frets: [-1, 1, 2, 0, 2, -1] },
 
         // --- C FAMILY ---
         { id: 'c-maj',    family: 'C',     name: 'C',       rootPc: 0,  cat: 'major', tag: 'Open',        frets: [-1, 3, 2, 0, 1, 0] },
@@ -3562,6 +3569,9 @@
         { id: 'c-m7',     family: 'C',     name: 'Cm7',     rootPc: 0,  cat: 'm7',    tag: '5-Str Barre', frets: [-1, 3, 5, 3, 4, 3], barre: { fret: 3, fromStr: 1, toStr: 5 } },
         { id: 'cs-m',     family: 'C',     name: 'C#m',     rootPc: 1,  cat: 'minor', tag: '5-Str Barre', frets: [-1, 4, 6, 6, 5, 4], barre: { fret: 4, fromStr: 1, toStr: 5 } },
         { id: 'cs-m7',    family: 'C',     name: 'C#m7',    rootPc: 1,  cat: 'm7',    tag: '5-Str Barre', frets: [-1, 4, 6, 4, 5, 4], barre: { fret: 4, fromStr: 1, toStr: 5 } },
+        { id: 'c-dim',    family: 'C',     name: 'Cdim',    rootPc: 0,  cat: 'dim',   tag: 'Dim',         frets: [-1, 3, 4, 5, 4, -1] },
+        { id: 'c-dim7',   family: 'C',     name: 'C°7',     rootPc: 0,  cat: 'dim',   tag: 'Dim',         frets: [-1, 3, 4, 2, 4, -1] },
+        { id: 'cs-dim7',  family: 'C',     name: 'C#°7',    rootPc: 1,  cat: 'dim',   tag: 'Dim',         frets: [-1, 4, 5, 3, 5, -1] },
 
         // --- D FAMILY ---
         { id: 'd-maj',    family: 'D',     name: 'D',       rootPc: 2,  cat: 'major', tag: 'Open',  frets: [-1, -1, 0, 2, 3, 2] },
@@ -3578,8 +3588,9 @@
         { id: 'd-m',      family: 'D',     name: 'Dm',      rootPc: 2,  cat: 'minor', tag: 'Open',  frets: [-1, -1, 0, 2, 3, 1] },
         { id: 'd-m6',     family: 'D',     name: 'Dm6',     rootPc: 2,  cat: 'other', tag: 'Open',  frets: [-1, -1, 0, 2, 0, 1] },
         { id: 'd-m7',     family: 'D',     name: 'Dm7',     rootPc: 2,  cat: 'm7',    tag: 'Open',  frets: [-1, -1, 0, 2, 1, 1] },
-        { id: 'd-dim7',   family: 'D',     name: 'D°7',     rootPc: 2,  cat: 'other', tag: 'Dim',   frets: [-1, -1, 0, 1, 0, 1] },
-        { id: 'ds-dim7',  family: 'D',     name: 'D#°7',    rootPc: 3,  cat: 'other', tag: 'Dim',   frets: [-1, -1, 1, 2, 1, 2] },
+        { id: 'd-dim',    family: 'D',     name: 'Ddim',    rootPc: 2,  cat: 'dim',   tag: 'Dim',   frets: [-1, -1, 0, 1, 3, 1] },
+        { id: 'd-dim7',   family: 'D',     name: 'D°7',     rootPc: 2,  cat: 'dim',   tag: 'Dim',   frets: [-1, -1, 0, 1, 0, 1] },
+        { id: 'ds-dim7',  family: 'D',     name: 'D#°7',    rootPc: 3,  cat: 'dim',   tag: 'Dim',   frets: [-1, -1, 1, 2, 1, 2] },
 
         // --- E FAMILY ---
         { id: 'e-maj',    family: 'E',     name: 'E',       rootPc: 4,  cat: 'major', tag: 'Open',  frets: [0, 2, 2, 1, 0, 0] },
@@ -3595,6 +3606,8 @@
         { id: 'e-m7-alt', family: 'E',     name: 'Em7 (4-Fing)', rootPc: 4, cat: 'm7',    tag: 'Open', frets: [0, 2, 2, 0, 3, 0] },
         { id: 'e-m7-b',   family: 'E',     name: 'Em7/B',   rootPc: 4,  cat: 'other', tag: 'Slash', frets: [-1, 2, 0, 0, 3, 0] },
         { id: 'e-m9',     family: 'E',     name: 'Em9',     rootPc: 4,  cat: 'minor', tag: 'Open',  frets: [0, 2, 0, 0, 0, 2] },
+        { id: 'e-dim',    family: 'E',     name: 'Edim',    rootPc: 4,  cat: 'dim',   tag: 'Dim',   frets: [-1, -1, 2, 3, 5, 3] },
+        { id: 'e-dim7',   family: 'E',     name: 'E°7',     rootPc: 4,  cat: 'dim',   tag: 'Dim',   frets: [0, 1, 2, 0, 2, 0] },
 
         // --- F / F# FAMILY (5-string E-shape versions omitting only one string) ---
         { id: 'f-maj',    family: 'F/F#',  name: 'F',       rootPc: 5,  cat: 'major', tag: '5-Str E-Shape', frets: [1, 3, 3, 2, 1, -1], barre: { fret: 1, fromStr: 0, toStr: 4 } },
@@ -3606,6 +3619,10 @@
         { id: 'fs-maj',   family: 'F/F#',  name: 'F#',      rootPc: 6,  cat: 'major', tag: '5-Str E-Shape', frets: [2, 4, 4, 3, 2, -1], barre: { fret: 2, fromStr: 0, toStr: 4 } },
         { id: 'fs-m',     family: 'F/F#',  name: 'F#m',     rootPc: 6,  cat: 'minor', tag: '5-Str E-Shape', frets: [2, 4, 4, 2, 2, -1], barre: { fret: 2, fromStr: 0, toStr: 4 } },
         { id: 'fs-m7',    family: 'F/F#',  name: 'F#m7',    rootPc: 6,  cat: 'm7',    tag: '5-Str E-Shape', frets: [2, 4, 2, 2, 2, -1], barre: { fret: 2, fromStr: 0, toStr: 4 } },
+        { id: 'f-dim',    family: 'F/F#',  name: 'Fdim',    rootPc: 5,  cat: 'dim',   tag: 'Dim',           frets: [1, 2, 3, 1, -1, -1] },
+        { id: 'f-dim7',   family: 'F/F#',  name: 'F°7',     rootPc: 5,  cat: 'dim',   tag: 'Dim',           frets: [1, 2, 0, 1, 0, -1] },
+        { id: 'fs-dim',   family: 'F/F#',  name: 'F#dim',   rootPc: 6,  cat: 'dim',   tag: 'Dim',           frets: [2, 3, 4, 2, -1, -1] },
+        { id: 'fs-dim7',  family: 'F/F#',  name: 'F#°7',    rootPc: 6,  cat: 'dim',   tag: 'Dim',           frets: [2, -1, 1, 2, 1, -1] },
 
         // --- G FAMILY ---
         { id: 'g-maj',    family: 'G',     name: 'G',       rootPc: 7,  cat: 'major', tag: 'Open',          frets: [3, 2, 0, 0, 0, 3] },
@@ -3618,7 +3635,9 @@
         { id: 'g-maj7',   family: 'G',     name: 'Gmaj7',   rootPc: 7,  cat: 'maj7',  tag: 'Open',          frets: [3, 2, 0, 0, 0, 2] },
         { id: 'g-slash-fs',family:'G',     name: 'G/F#',    rootPc: 7,  cat: 'other', tag: 'Slash',         frets: [2, 0, 0, 0, 0, 3] },
         { id: 'g-m',      family: 'G',     name: 'Gm',      rootPc: 7,  cat: 'minor', tag: '5-Str E-Shape', frets: [3, 5, 5, 3, 3, -1], barre: { fret: 3, fromStr: 0, toStr: 4 } },
-        { id: 'g-m7',     family: 'G',     name: 'Gm7',     rootPc: 7,  cat: 'm7',    tag: '5-Str E-Shape', frets: [3, 5, 3, 3, 3, -1], barre: { fret: 3, fromStr: 0, toStr: 4 } }
+        { id: 'g-m7',     family: 'G',     name: 'Gm7',     rootPc: 7,  cat: 'm7',    tag: '5-Str E-Shape', frets: [3, 5, 3, 3, 3, -1], barre: { fret: 3, fromStr: 0, toStr: 4 } },
+        { id: 'g-dim',    family: 'G',     name: 'Gdim',    rootPc: 7,  cat: 'dim',   tag: 'Dim',           frets: [3, 4, 5, 3, -1, -1] },
+        { id: 'g-dim7',   family: 'G',     name: 'G°7',     rootPc: 7,  cat: 'dim',   tag: 'Dim',           frets: [3, -1, 2, 3, 2, -1] }
       ];
 
       const DICT_FAMILIES = ['all', 'A', 'B/B♭', 'C', 'D', 'E', 'F/F#', 'G'];
