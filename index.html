@@ -75,8 +75,9 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap lg:flex-nowrap">
-        <nav class="inline-flex flex-wrap lg:flex-nowrap bg-slate-200/80 p-1 rounded-xl" role="tablist" aria-label="Module views">
+      <div class="flex items-start gap-2 flex-wrap lg:flex-nowrap">
+        <div class="flex flex-col items-start gap-2">
+          <nav class="inline-flex flex-wrap lg:flex-nowrap bg-slate-200/80 p-1 rounded-xl" role="tablist" aria-label="Module views">
           <button
             id="tab-dict"
             type="button"
@@ -138,6 +139,20 @@
             Answer Key
           </button>
         </nav>
+
+        <nav class="inline-flex flex-wrap lg:flex-nowrap bg-slate-200/80 p-1 rounded-xl" role="tablist" aria-label="Lesson modules">
+          <button
+            id="tab-lesson1"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-lesson1"
+            class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Lesson 1
+          </button>
+        </nav>
+        </div>
 
         <button
           id="btn-sound"
@@ -820,6 +835,57 @@
       <!-- Chord Dictionary Groups Container -->
       <div id="dict-groups-container" class="space-y-5"></div>
     </section>
+
+    <!-- LESSON 1 PANEL (with Sub-Tabs) -->
+    <section id="panel-lesson1" role="tabpanel" aria-labelledby="tab-lesson1" class="hidden mt-5 space-y-5">
+      <!-- Lesson 1 Header & Sub-Tab Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Lesson 1</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Structured chord shapes with fingerings, fret positions, and audio playback.</p>
+          </div>
+          <nav class="inline-flex flex-wrap bg-slate-100 p-1 rounded-xl border border-slate-200/80 self-start sm:self-auto" role="tablist" aria-label="Lesson 1 sub-tabs">
+            <button
+              id="subtab-l1-chords"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="subpanel-l1-chords"
+              class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm"
+            >
+              Lesson 1 Chords
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1: LESSON 1 CHORDS -->
+      <div id="subpanel-l1-chords" role="tabpanel" aria-labelledby="subtab-l1-chords" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Lesson 1 Chords</h3>
+              <p class="text-xs sm:text-sm text-slate-500">All 42 foundational chord shapes with string names/numbers, fret numbers, numbered finger dots, and fingering notes. Click any chord to strum.</p>
+            </div>
+            <span id="l1-strum-status" class="text-xs font-semibold text-amber-700 shrink-0">Click any chord card to hear it</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+            <div id="l1-key-pills" class="flex flex-wrap items-center gap-1.5"></div>
+            <input
+              id="l1-search-input"
+              type="text"
+              placeholder="Search (e.g. Am, B7, F, Barre)"
+              aria-label="Search Lesson 1 chords"
+              class="w-full sm:w-56 px-3 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+          </div>
+        </div>
+
+        <div id="l1-chords-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5"></div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -1219,7 +1285,12 @@
         dictFamily: 'all',
         dictQuality: 'all',
         dictSearch: '',
-        dictActiveChordId: null
+        dictActiveChordId: null,
+        // Lesson 1 state
+        lesson1SubTab: 'chords',
+        l1KeyFilter: 'all',
+        l1Search: '',
+        l1ActiveChordId: null
       };
 
       // Common guitar tunings: midis ordered String 6 (Low) -> String 1 (High)
@@ -3761,6 +3832,356 @@
       }
 
       // ==========================================
+      // 7B. LESSON 1 CHORDS DATA & DIAGRAM RENDERER
+      // ==========================================
+      const LESSON1_CHORDS = [
+        // Row 1: A family
+        { id: 'l1-a-prim',  key: 'A', name: 'A',      frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 2, 3, 4, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X", note: 'Primary Fingering' },
+        { id: 'l1-a-alt',   key: 'A', name: 'A',      frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X", note: 'Alternate Fingering' },
+        { id: 'l1-a7',      key: 'A', name: 'A7',     frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-am',      key: 'A', name: 'Am',     frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-am7',     key: 'A', name: 'Am7',    frets: [-1, 0, 2, 0, 1, 0], fingers: [0, 0, 2, 0, 1, 0], baseFret: 1, legend: '1 = Index • 2 = Middle', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-amaj7',   key: 'A', name: 'Amaj7',  frets: [-1, 0, 2, 1, 2, 0], fingers: [0, 0, 2, 1, 3, 0], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-asus2',   key: 'A', name: 'Asus2',  frets: [-1, 0, 2, 2, 0, 0], fingers: [0, 0, 2, 3, 0, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+
+        // Row 2: Asus4, B family, C family
+        { id: 'l1-asus4',   key: 'A', name: 'Asus4',  frets: [-1, 0, 2, 2, 3, 0], fingers: [0, 0, 2, 3, 4, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-b',       key: 'B', name: 'B',      frets: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1], baseFret: 1, barre: { fret: 2, fromStr: 1, toStr: 5, finger: 1 }, legend: '1 = Index • 2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-b7',      key: 'B', name: 'B7',     frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-bm',      key: 'B', name: 'Bm',     frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1], baseFret: 1, barre: { fret: 2, fromStr: 1, toStr: 5, finger: 1 }, legend: '1 = Index • 2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-c',       key: 'C', name: 'C',      frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-cm',      key: 'C', name: 'Cm',     frets: [-1, 3, 5, 5, 4, 3], fingers: [0, 1, 3, 4, 2, 1], baseFret: 3, barre: { fret: 3, fromStr: 1, toStr: 5, finger: 1 }, legend: '1 = Index • 2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-cmaj7',   key: 'C', name: 'Cmaj7',  frets: [-1, 3, 2, 0, 0, 0], fingers: [0, 3, 2, 0, 0, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+
+        // Row 3: D family, E (Alternate)
+        { id: 'l1-d',       key: 'D', name: 'D',      frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-d7',      key: 'D', name: 'D7',     frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-dm',      key: 'D', name: 'Dm',     frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-dmaj7',   key: 'D', name: 'Dmaj7',  frets: [-1, -1, 0, 2, 2, 2], fingers: [0, 0, 0, 1, 1, 1], baseFret: 1, barre: { fret: 2, fromStr: 3, toStr: 5, finger: 1 }, legend: '1 = Index', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-dsus2',   key: 'D', name: 'Dsus2',  frets: [-1, -1, 0, 2, 3, 0], fingers: [0, 0, 0, 1, 3, 0], baseFret: 1, legend: '1 = Index • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-dsus4',   key: 'D', name: 'Dsus4',  frets: [-1, -1, 0, 2, 3, 3], fingers: [0, 0, 0, 1, 3, 4], baseFret: 1, legend: '1 = Index • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-e-alt',   key: 'E', name: 'E',      frets: [0, 2, 2, 1, 0, 0],  fingers: [0, 3, 4, 2, 0, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X", note: 'Alternate Fingering - Foundation for Barre Chords' },
+
+        // Row 4: E family
+        { id: 'l1-e-prim',  key: 'E', name: 'E',      frets: [0, 2, 2, 1, 0, 0],  fingers: [0, 2, 3, 1, 0, 0], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X", note: 'Primary Fingering' },
+        { id: 'l1-e7',      key: 'E', name: 'E7',     frets: [0, 2, 0, 1, 0, 0],  fingers: [0, 2, 0, 1, 0, 0], baseFret: 1, legend: '1 = Index • 2 = Middle', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-em-prim', key: 'E', name: 'Em',     frets: [0, 2, 2, 0, 0, 0],  fingers: [0, 2, 3, 0, 0, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X", note: 'Primary Fingering' },
+        { id: 'l1-em-alt',  key: 'E', name: 'Em',     frets: [0, 2, 2, 0, 0, 0],  fingers: [0, 1, 2, 0, 0, 0], baseFret: 1, legend: '1 = Index • 2 = Middle', clarifier: "Open: O | Don't play: X", note: 'Alternate Fingering' },
+        { id: 'l1-em7',     key: 'E', name: 'Em7',    frets: [0, 2, 0, 0, 0, 0],  fingers: [0, 2, 0, 0, 0, 0], baseFret: 1, legend: '2 = Middle', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-emaj7',   key: 'E', name: 'Emaj7',  frets: [0, 2, 1, 1, 0, 0],  fingers: [0, 3, 1, 2, 0, 0], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-esus4',   key: 'E', name: 'Esus4',  frets: [0, 2, 2, 2, 0, 0],  fingers: [0, 2, 3, 4, 0, 0], baseFret: 1, legend: '2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+
+        // Row 5: F family
+        { id: 'l1-f-4str',  key: 'F', name: 'F',      frets: [-1, -1, 3, 2, 1, 1], fingers: [0, 0, 3, 2, 1, 1], baseFret: 1, barre: { fret: 1, fromStr: 4, toStr: 5, finger: 1 }, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X", note: '4-str Fingering' },
+        { id: 'l1-f-5str',  key: 'F', name: 'F',      frets: [-1, 3, 3, 2, 1, 1],  fingers: [0, 3, 4, 2, 1, 1], baseFret: 1, barre: { fret: 1, fromStr: 4, toStr: 5, finger: 1 }, legend: '1 = Index • 2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X", note: '5-str Fingering' },
+        { id: 'l1-f-full',  key: 'F', name: 'F',      frets: [1, 3, 3, 2, 1, 1],   fingers: [1, 3, 4, 2, 1, 1], baseFret: 1, barre: { fret: 1, fromStr: 0, toStr: 5, finger: 1 }, legend: '1 = Index • 2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X", note: 'Full Barre Chord' },
+        { id: 'l1-f7',      key: 'F', name: 'F7',     frets: [1, 3, 1, 2, 1, 1],   fingers: [1, 3, 1, 2, 1, 1], baseFret: 1, barre: { fret: 1, fromStr: 0, toStr: 5, finger: 1 }, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-fm-4str', key: 'F', name: 'Fm',     frets: [-1, -1, 3, 1, 1, 1], fingers: [0, 0, 3, 1, 1, 1], baseFret: 1, barre: { fret: 1, fromStr: 3, toStr: 5, finger: 1 }, legend: '1 = Index • 3 = Ring', clarifier: "Open: O | Don't play: X", note: '4-str Fingering' },
+        { id: 'l1-fm-5str', key: 'F', name: 'Fm',     frets: [-1, 3, 3, 1, 1, 1],  fingers: [0, 3, 4, 1, 1, 1], baseFret: 1, barre: { fret: 1, fromStr: 3, toStr: 5, finger: 1 }, legend: '1 = Index • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X", note: '5-str Fingering' },
+        { id: 'l1-fm-full', key: 'F', name: 'Fm',     frets: [1, 3, 3, 1, 1, 1],   fingers: [1, 3, 4, 1, 1, 1], baseFret: 1, barre: { fret: 1, fromStr: 0, toStr: 5, finger: 1 }, legend: '1 = Index • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X", note: 'Full Barre Chord' },
+
+        // Row 6: G family
+        { id: 'l1-g-prim',  key: 'G', name: 'G',      frets: [3, 2, 0, 0, 0, 3],   fingers: [3, 2, 0, 0, 0, 4], baseFret: 1, legend: '2 = Middle • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X", note: 'Primary Fingering' },
+        { id: 'l1-g-alt',   key: 'G', name: 'G',      frets: [3, 2, 0, 0, 0, 3],   fingers: [2, 1, 0, 0, 0, 3], baseFret: 1, legend: '1 = Index • 2 = Middle • 3 = Ring', clarifier: "Open: O | Don't play: X", note: 'Alternate Fingering' },
+        { id: 'l1-g7',      key: 'G', name: 'G7',     frets: [3, -1, 0, 0, 0, 1],  fingers: [3, 0, 0, 0, 0, 1], baseFret: 1, legend: '1 = Index • 3 = Ring', clarifier: 'Open: O | Muted: X' },
+        { id: 'l1-gm',      key: 'G', name: 'Gm',     frets: [3, 5, 5, 3, 3, 3],   fingers: [1, 3, 4, 1, 1, 1], baseFret: 3, barre: { fret: 3, fromStr: 0, toStr: 5, finger: 1 }, legend: '1 = Index • 3 = Ring • 4 = Pinky', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-gm7',     key: 'G', name: 'Gm7',    frets: [3, 5, 3, 3, 3, 3],   fingers: [1, 3, 1, 1, 1, 1], baseFret: 3, barre: { fret: 3, fromStr: 0, toStr: 5, finger: 1 }, legend: '1 = Index • 3 = Ring', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-gmaj7',   key: 'G', name: 'Gmaj7',  frets: [3, -1, 0, 0, 0, 2],  fingers: [2, 0, 0, 0, 0, 1], baseFret: 1, legend: '1 = Index • 2 = Middle', clarifier: "Open: O | Don't play: X" },
+        { id: 'l1-gsus2',   key: 'G', name: 'Gsus2',  frets: [3, -1, 0, 0, 3, 3],  fingers: [2, 0, 0, 0, 3, 4], baseFret: 1, legend: '2 = Middle • 3 = Ring • 4 = Pinky', clarifier: 'Open: O | Muted: X' }
+      ];
+
+      const LESSON1_KEYS = ['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
+      function buildLessonChordSvg(ch) {
+        const svg = createSvgEl('svg', {
+          viewBox: '0 0 184 198',
+          class: 'w-full max-w-[184px] h-auto mx-auto block select-none'
+        });
+
+        const baseFret = ch.baseFret || 1;
+        const left = 34;
+        const top = 56;
+        const width = 128;
+        const height = 132;
+        const numFrets = 4;
+        const strGap = width / 5;
+        const fretGap = height / numFrets;
+        const strNames = ['E', 'A', 'D', 'G', 'B', 'E'];
+        const strNums = ['6', '5', '4', '3', '2', '1'];
+
+        // String names (E A D G B E) & string numbers (6 5 4 3 2 1)
+        for (let s = 0; s < 6; s++) {
+          const x = left + s * strGap;
+          const nameTxt = createSvgEl('text', {
+            x,
+            y: 13,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: '#0f172a',
+            'font-size': '11.5',
+            'font-weight': '800'
+          });
+          nameTxt.textContent = strNames[s];
+          svg.appendChild(nameTxt);
+
+          const numTxt = createSvgEl('text', {
+            x,
+            y: 27,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: '#64748b',
+            'font-size': '9.5',
+            'font-weight': '600'
+          });
+          numTxt.textContent = strNums[s];
+          svg.appendChild(numTxt);
+        }
+
+        // Open (O) / Muted (X) markers above top fret line
+        for (let s = 0; s < 6; s++) {
+          const x = left + s * strGap;
+          const fVal = ch.frets[s];
+          if (fVal < 0) {
+            const xTxt = createSvgEl('text', {
+              x,
+              y: top - 13,
+              'text-anchor': 'middle',
+              'dominant-baseline': 'central',
+              fill: '#334155',
+              'font-size': '11.5',
+              'font-weight': '700'
+            });
+            xTxt.textContent = '×';
+            svg.appendChild(xTxt);
+          } else if (fVal === 0) {
+            svg.appendChild(createSvgEl('circle', {
+              cx: x,
+              cy: top - 13,
+              r: 4.5,
+              fill: 'none',
+              stroke: '#334155',
+              'stroke-width': '1.6'
+            }));
+          }
+        }
+
+        // Nut (bold dark bar ONLY when chord is near the nut, baseFret === 1)
+        if (baseFret === 1) {
+          svg.appendChild(createSvgEl('rect', {
+            x: left - 1,
+            y: top - 4.5,
+            width: width + 2,
+            height: 5.5,
+            rx: 1,
+            fill: '#0f172a'
+          }));
+        }
+
+        // Horizontal fret lines + left-side fret numbers (1..4 or 3..6)
+        for (let r = 0; r <= numFrets; r++) {
+          const y = top + r * fretGap;
+          svg.appendChild(createSvgEl('line', {
+            x1: left,
+            y1: y,
+            x2: left + width,
+            y2: y,
+            stroke: r === 0 ? '#475569' : '#94a3b8',
+            'stroke-width': r === 0 ? '1.6' : '1.3'
+          }));
+        }
+
+        for (let r = 0; r < numFrets; r++) {
+          const cy = top + (r + 0.5) * fretGap;
+          const fretLbl = createSvgEl('text', {
+            x: left - 14,
+            y: cy,
+            'text-anchor': 'end',
+            'dominant-baseline': 'central',
+            fill: '#475569',
+            'font-size': '10.5',
+            'font-weight': '600'
+          });
+          fretLbl.textContent = String(baseFret + r);
+          svg.appendChild(fretLbl);
+        }
+
+        // Vertical string lines
+        for (let s = 0; s < 6; s++) {
+          const x = left + s * strGap;
+          svg.appendChild(createSvgEl('line', {
+            x1: x,
+            y1: top,
+            x2: x,
+            y2: top + height,
+            stroke: '#475569',
+            'stroke-width': (1.7 - s * 0.1).toFixed(2)
+          }));
+        }
+
+        // Barre bar (blue rounded bar with centered white finger number)
+        if (ch.barre && ch.barre.fret >= baseFret && ch.barre.fret < baseFret + numFrets) {
+          const relFret = ch.barre.fret - baseFret + 1;
+          const cy = top + (relFret - 0.5) * fretGap;
+          const x1 = left + ch.barre.fromStr * strGap - 8;
+          const x2 = left + ch.barre.toStr * strGap + 8;
+          svg.appendChild(createSvgEl('rect', {
+            x: x1,
+            y: cy - 8.5,
+            width: x2 - x1,
+            height: 17,
+            rx: 8.5,
+            fill: '#1e78b4'
+          }));
+          const bTxt = createSvgEl('text', {
+            x: (x1 + x2) / 2,
+            y: cy + 0.5,
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: '#ffffff',
+            'font-size': '10.5',
+            'font-weight': '800'
+          });
+          bTxt.textContent = String(ch.barre.finger || 1);
+          svg.appendChild(bTxt);
+        }
+
+        // Individual finger dots (blue circles with centered white finger numbers)
+        for (let s = 0; s < 6; s++) {
+          const fVal = ch.frets[s];
+          if (fVal <= 0) continue;
+          const onBarre = ch.barre && fVal === ch.barre.fret && s >= ch.barre.fromStr && s <= ch.barre.toStr;
+          if (onBarre) continue;
+
+          const relFret = fVal - baseFret + 1;
+          if (relFret < 1 || relFret > numFrets) continue;
+
+          const x = left + s * strGap;
+          const cy = top + (relFret - 0.5) * fretGap;
+
+          svg.appendChild(createSvgEl('circle', {
+            cx: x,
+            cy,
+            r: 9,
+            fill: '#1e78b4'
+          }));
+
+          const fingerNum = ch.fingers && ch.fingers[s] ? ch.fingers[s] : '';
+          if (fingerNum) {
+            const fTxt = createSvgEl('text', {
+              x,
+              y: cy + 0.5,
+              'text-anchor': 'middle',
+              'dominant-baseline': 'central',
+              fill: '#ffffff',
+              'font-size': '10.5',
+              'font-weight': '800'
+            });
+            fTxt.textContent = String(fingerNum);
+            svg.appendChild(fTxt);
+          }
+        }
+
+        return svg;
+      }
+
+      function renderLesson1Pills() {
+        const container = document.getElementById('l1-key-pills');
+        container.innerHTML = '';
+        LESSON1_KEYS.forEach((k) => {
+          const isActive = state.l1KeyFilter === k;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = k === 'all' ? `All (${LESSON1_CHORDS.length})` : k;
+          btn.className = isActive
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-sm transition-all'
+            : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+          btn.addEventListener('click', () => {
+            state.l1KeyFilter = k;
+            renderLesson1All();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderLesson1Chords() {
+        const grid = document.getElementById('l1-chords-grid');
+        const statusEl = document.getElementById('l1-strum-status');
+        grid.innerHTML = '';
+        const q = state.l1Search.trim().toLowerCase();
+
+        const filtered = LESSON1_CHORDS.filter((ch) => {
+          if (state.l1KeyFilter !== 'all' && ch.key !== state.l1KeyFilter) return false;
+          if (q) {
+            const hay = `${ch.name} ${ch.note || ''} ${ch.legend}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500';
+          empty.textContent = 'No Lesson 1 chords match your filter. Try clearing the search box or choosing All.';
+          grid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((ch) => {
+          const isActive = state.l1ActiveChordId === ch.id;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = isActive
+            ? 'rounded-2xl border-2 border-amber-500 bg-amber-50/50 p-3 flex flex-col items-center shadow-sm transition-all text-center'
+            : 'rounded-2xl border border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/20 p-3 flex flex-col items-center shadow-sm transition-all text-center';
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'text-xl font-extrabold text-slate-900 tracking-tight leading-tight mb-0.5';
+          titleEl.textContent = ch.name;
+          card.appendChild(titleEl);
+
+          const svg = buildLessonChordSvg(ch);
+          card.appendChild(svg);
+
+          const meta = document.createElement('div');
+          meta.className = 'mt-1.5 pt-1.5 border-t border-slate-100 w-full space-y-0.5 text-center';
+
+          const legEl = document.createElement('p');
+          legEl.className = 'text-[10.5px] font-medium text-slate-700 leading-snug';
+          legEl.textContent = ch.legend;
+          meta.appendChild(legEl);
+
+          const clarEl = document.createElement('p');
+          clarEl.className = 'text-[10px] text-slate-500 leading-snug';
+          clarEl.textContent = ch.clarifier;
+          meta.appendChild(clarEl);
+
+          if (ch.note) {
+            const noteEl = document.createElement('p');
+            noteEl.className = 'text-[10.5px] font-semibold text-slate-600 leading-snug pt-0.5';
+            noteEl.textContent = ch.note;
+            meta.appendChild(noteEl);
+          }
+
+          card.appendChild(meta);
+
+          card.addEventListener('click', () => {
+            state.l1ActiveChordId = ch.id;
+            strumGuitarVoicing(ch.frets, 1.75);
+            const suffix = ch.note ? ` — ${ch.note}` : '';
+            statusEl.textContent = `Strummed ${ch.name}${suffix} (${formatFretTab(ch.frets)})`;
+            renderLesson1Chords();
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderLesson1All() {
+        renderLesson1Pills();
+        renderLesson1Chords();
+      }
+
+      // ==========================================
       // 8. EVENT LISTENERS & WIRING
       // ==========================================
       function switchTab(tabName) {
@@ -3776,8 +4197,9 @@
           { name: 'key',    btn: document.getElementById('tab-key'),    panel: document.getElementById('panel-key') },
           { name: 'tuner',  btn: document.getElementById('tab-tuner'),  panel: document.getElementById('panel-tuner') },
           { name: 'cof',    btn: document.getElementById('tab-cof'),    panel: document.getElementById('panel-cof') },
-          { name: 'scales', btn: document.getElementById('tab-scales'), panel: document.getElementById('panel-scales') },
-          { name: 'dict',   btn: document.getElementById('tab-dict'),   panel: document.getElementById('panel-dict') }
+          { name: 'scales',  btn: document.getElementById('tab-scales'),  panel: document.getElementById('panel-scales') },
+          { name: 'dict',    btn: document.getElementById('tab-dict'),    panel: document.getElementById('panel-dict') },
+          { name: 'lesson1', btn: document.getElementById('tab-lesson1'), panel: document.getElementById('panel-lesson1') }
         ];
 
         const activeCls = ['bg-white', 'text-slate-900', 'shadow-sm'];
@@ -3802,6 +4224,30 @@
         if (tabName === 'cof') renderCofAll();
         if (tabName === 'scales') renderScalesAll();
         if (tabName === 'dict') renderDictAll();
+        if (tabName === 'lesson1') renderLesson1All();
+      }
+
+      function switchLesson1SubTab(subName) {
+        state.lesson1SubTab = subName;
+        const subTabs = [
+          { name: 'chords', btn: document.getElementById('subtab-l1-chords'), panel: document.getElementById('subpanel-l1-chords') }
+        ];
+        const activeCls = ['bg-white', 'text-slate-900', 'shadow-sm'];
+        const inactiveCls = ['text-slate-600', 'hover:text-slate-900'];
+        subTabs.forEach((st) => {
+          const isSel = st.name === subName;
+          st.btn.setAttribute('aria-selected', String(isSel));
+          if (isSel) {
+            st.btn.classList.add(...activeCls);
+            st.btn.classList.remove(...inactiveCls);
+            st.panel.classList.remove('hidden');
+          } else {
+            st.btn.classList.remove(...activeCls);
+            st.btn.classList.add(...inactiveCls);
+            st.panel.classList.add('hidden');
+          }
+        });
+        if (subName === 'chords') renderLesson1All();
       }
 
       document.getElementById('tab-quiz').addEventListener('click', () => switchTab('quiz'));
@@ -3810,6 +4256,13 @@
       document.getElementById('tab-cof').addEventListener('click', () => switchTab('cof'));
       document.getElementById('tab-scales').addEventListener('click', () => switchTab('scales'));
       document.getElementById('tab-dict').addEventListener('click', () => switchTab('dict'));
+      document.getElementById('tab-lesson1').addEventListener('click', () => switchTab('lesson1'));
+      document.getElementById('subtab-l1-chords').addEventListener('click', () => switchLesson1SubTab('chords'));
+
+      document.getElementById('l1-search-input').addEventListener('input', (e) => {
+        state.l1Search = e.target.value;
+        renderLesson1Chords();
+      });
 
       // Chord Dictionary event listeners
       document.getElementById('dict-quality-select').addEventListener('change', (e) => {
