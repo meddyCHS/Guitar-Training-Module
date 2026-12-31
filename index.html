@@ -215,7 +215,206 @@
     html.dark #l1-barre-fretboard text[fill="#334155"] {
       fill: #cbd5e1 !important;
     }
-    html.dark #cof-svg text[fill="#475569"],
+    html.dark #cof-svg text[fill="#475569"] {
+      fill: #94a3b8 !important;
+    }
+    .theory-chapter-overlay,
+    #ch1-chromatic-overlay,
+    #ch2-interval-overlay,
+    #ch3-scales-overlay,
+    #ch4-intervals-overlay,
+    #ch5-keys-overlay,
+    #ch6-rhythm-overlay,
+    #ch7-caged-overlay {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 1.5rem);
+      max-width: 56rem;
+      z-index: 40;
+    }
+    .theory-chapter-overlay.hidden,
+    #ch1-chromatic-overlay.hidden,
+    #ch2-interval-overlay.hidden,
+    #ch3-scales-overlay.hidden,
+    #ch4-intervals-overlay.hidden,
+    #ch5-keys-overlay.hidden,
+    #ch6-rhythm-overlay.hidden,
+    #ch7-caged-overlay.hidden {
+      display: none;
+    }
+    html.dark .theory-chapter-overlay,
+    html.dark #ch3-scales-overlay,
+    html.dark #ch4-intervals-overlay {
+      background-color: rgba(30, 41, 59, 0.96) !important;
+      border-color: rgba(245, 158, 11, 0.45) !important;
+    }
+    html.dark .theory-chapter-overlay .bg-slate-50,
+    html.dark #ch3-scales-overlay .bg-slate-50,
+    html.dark #ch4-intervals-overlay .bg-slate-50 {
+      background-color: #0f172a !important;
+    }
+    #theory-page-0.ch-overlay-open,
+    #theory-page-1.ch-overlay-open,
+    #theory-page-4.ch-overlay-open,
+    #theory-page-5.ch-overlay-open,
+    #theory-page-6.ch-overlay-open {
+      padding-bottom: 14rem;
+    }
+    .ch1-halfstep-cell {
+      background-color: #ffe4e6;
+      color: #9f1239;
+    }
+    html.dark .ch1-halfstep-cell {
+      background-color: rgba(244, 63, 94, 0.22) !important;
+      color: #fda4af !important;
+    }
+    .theory-chapter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .theory-chapter-btn.bg-amber-600 .theory-ch-num {
+      background-color: rgba(255, 255, 255, 0.22) !important;
+      border-color: rgba(255, 255, 255, 0.42) !important;
+      color: #ffffff !important;
+    }
+    html.dark .theory-chapter-btn:not(.bg-amber-600) .theory-ch-num {
+      background-color: #1e293b !important;
+      border-color: #475569 !important;
+      color: #e2e8f0 !important;
+    }
+    .ch6-beat-active {
+      background-color: #f59e0b !important;
+      color: #ffffff !important;
+    }
+    #theory-page-2.ch3-overlay-open {
+      padding-bottom: 13rem;
+    }
+    #theory-page-2.ch3-overlay-open .ch3-scale-example {
+      cursor: pointer;
+      border: 1px solid #f59e0b;
+      background-color: #fffbeb;
+      color: #92400e;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    #theory-page-2.ch3-overlay-open .ch3-scale-example:hover {
+      background-color: #fef3c7;
+      border-color: #d97706;
+      box-shadow: 0 1px 3px rgba(217, 119, 6, 0.25);
+    }
+    #theory-page-2.ch3-overlay-open .ch3-scale-example.ch3-scale-active {
+      background-color: #f59e0b;
+      border-color: #b45309;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
+    html.dark #theory-page-2.ch3-overlay-open .ch3-scale-example {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      color: #fcd34d !important;
+    }
+    html.dark #theory-page-2.ch3-overlay-open .ch3-scale-example:hover {
+      background-color: rgba(245, 158, 11, 0.28) !important;
+      border-color: #fbbf24 !important;
+    }
+    html.dark #theory-page-2.ch3-overlay-open .ch3-scale-example.ch3-scale-active {
+      background-color: #d97706 !important;
+      border-color: #fbbf24 !important;
+      color: #ffffff !important;
+    }
+    .ch3-step-w {
+      background-color: #e0f2fe;
+      color: #075985;
+    }
+    .ch3-step-h {
+      background-color: #ffe4e6;
+      color: #9f1239;
+    }
+    .ch3-step-wh {
+      background-color: #ede9fe;
+      color: #5b21b6;
+    }
+    html.dark .ch3-step-w {
+      background-color: rgba(14, 165, 233, 0.2) !important;
+      color: #7dd3fc !important;
+    }
+    html.dark .ch3-step-h {
+      background-color: rgba(244, 63, 94, 0.22) !important;
+      color: #fda4af !important;
+    }
+    html.dark .ch3-step-wh {
+      background-color: rgba(139, 92, 246, 0.24) !important;
+      color: #c4b5fd !important;
+    }
+    #theory-page-3.ch4-overlay-open {
+      padding-bottom: 14rem;
+    }
+    #theory-page-3.ch4-overlay-open .ch4-chord-example {
+      cursor: pointer;
+      border: 1px solid #f59e0b;
+      background-color: #fffbeb;
+      color: #92400e;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+    }
+    #theory-page-3.ch4-overlay-open .ch4-chord-example:hover {
+      background-color: #fef3c7;
+      border-color: #d97706;
+      box-shadow: 0 1px 3px rgba(217, 119, 6, 0.25);
+    }
+    #theory-page-3.ch4-overlay-open .ch4-chord-example.ch4-chord-active {
+      background-color: #f59e0b;
+      border-color: #b45309;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    }
+    html.dark #theory-page-3.ch4-overlay-open .ch4-chord-example {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      color: #fcd34d !important;
+    }
+    html.dark #theory-page-3.ch4-overlay-open .ch4-chord-example:hover {
+      background-color: rgba(245, 158, 11, 0.28) !important;
+      border-color: #fbbf24 !important;
+    }
+    html.dark #theory-page-3.ch4-overlay-open .ch4-chord-example.ch4-chord-active {
+      background-color: #d97706 !important;
+      border-color: #fbbf24 !important;
+      color: #ffffff !important;
+    }
+    .ch4-stack-m3 {
+      background-color: #e0f2fe;
+      color: #075985;
+    }
+    .ch4-stack-M3 {
+      background-color: #ede9fe;
+      color: #5b21b6;
+    }
+    .ch4-stack-other {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+    html.dark .ch4-stack-m3 {
+      background-color: rgba(14, 165, 233, 0.2) !important;
+      color: #7dd3fc !important;
+    }
+    html.dark .ch4-stack-M3 {
+      background-color: rgba(139, 92, 246, 0.22) !important;
+      color: #c4b5fd !important;
+    }
+    html.dark .ch4-stack-other {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+      color: #fcd34d !important;
+    }
+    html.dark #metronome-drawer .bg-slate-50 {
+      background-color: #0f172a !important;
+    }
+    html.dark #btn-metronome-toggle[data-running="true"] {
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      background-color: rgba(217, 119, 6, 0.16) !important;
+      color: #fcd34d !important;
+    }
     html.dark #cof-svg text[fill="#64748b"] {
       fill: #cbd5e1 !important;
     }
@@ -239,7 +438,19 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button
+            id="btn-metronome-toggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0"
+            title="Open global metronome"
+            aria-expanded="false"
+            aria-controls="metronome-drawer"
+          >
+            <span id="metro-header-dot" class="w-2 h-2 rounded-full bg-slate-300 transition-transform duration-75" aria-hidden="true"></span>
+            <span id="metro-header-label" class="tabular-nums">Metronome</span>
+          </button>
+
           <button
             id="btn-theme"
             type="button"
@@ -378,6 +589,124 @@
         </div>
       </div>
     </header>
+
+    <!-- GLOBAL METRONOME DRAWER (Persistent across all tabs) -->
+    <section id="metronome-drawer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4" aria-label="Global metronome">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button
+            id="metro-play-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
+          >
+            <span id="metro-play-icon" aria-hidden="true">▶</span>
+            <span id="metro-play-label">Start</span>
+          </button>
+
+          <button
+            id="metro-tap-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+            title="Click repeatedly to set tempo by tapping"
+          >
+            Tap Tempo
+          </button>
+
+          <div class="flex items-center gap-1.5 pl-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Beat</span>
+            <span id="metro-count-readout" class="text-sm font-extrabold text-slate-900 tabular-nums min-w-[2.25rem]">—</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="metro-beat-dots" class="flex items-center flex-wrap gap-1.5" aria-live="off"></div>
+          <button
+            id="metro-close-btn"
+            type="button"
+            class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            title="Hide metronome panel (keeps playing if active)"
+            aria-label="Hide metronome panel"
+          >
+            Hide
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 pt-2 border-t border-slate-100 items-end">
+        <!-- Tempo Slider + Stepper -->
+        <div class="md:col-span-5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="metro-bpm-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">Tempo (BPM)</label>
+            <div class="flex items-center gap-1">
+              <button id="metro-bpm-dec" type="button" class="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-bold leading-none transition-colors" aria-label="Decrease BPM">−</button>
+              <input id="metro-bpm-input" type="number" min="30" max="240" value="90" class="w-16 h-7 text-center text-sm font-bold text-slate-900 rounded-lg border border-slate-200 bg-slate-50 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500" aria-label="Tempo in beats per minute" />
+              <button id="metro-bpm-inc" type="button" class="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-bold leading-none transition-colors" aria-label="Increase BPM">+</button>
+            </div>
+          </div>
+          <input id="metro-bpm-slider" type="range" min="30" max="240" value="90" class="w-full accent-amber-600 cursor-pointer" />
+          <div class="relative h-3.5 text-[10px] font-medium text-slate-400 tabular-nums select-none" aria-hidden="true">
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 0 / 210);">30</span>
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 30 / 210);">60</span>
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 60 / 210);">90</span>
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 90 / 210);">120</span>
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 120 / 210);">150</span>
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 150 / 210);">180</span>
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 180 / 210);">210</span>
+            <span class="absolute -translate-x-1/2" style="left: calc(8px + (100% - 16px) * 210 / 210);">240</span>
+          </div>
+        </div>
+
+        <!-- Time Signature -->
+        <div class="md:col-span-2 space-y-1.5">
+          <label for="metro-meter" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Meter</label>
+          <select id="metro-meter" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="4/4" selected>4/4</option>
+            <option value="3/4">3/4</option>
+            <option value="2/4">2/4</option>
+            <option value="6/8">6/8 (3+3)</option>
+            <option value="12/8">12/8 (3×4)</option>
+            <option value="5/4">5/4 (3+2)</option>
+            <option value="7/8">7/8 (2+2+3)</option>
+          </select>
+        </div>
+
+        <!-- Subdivision -->
+        <div class="md:col-span-2 space-y-1.5">
+          <label for="metro-subdiv" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Subdivision</label>
+          <select id="metro-subdiv" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="1" selected>Quarter / Beat</option>
+            <option value="2">Eighths (1 &amp;)</option>
+            <option value="3">Triplets (1-tr-l)</option>
+            <option value="4">16ths (1 e &amp; a)</option>
+          </select>
+        </div>
+
+        <!-- Sound + Accent + Volume -->
+        <div class="md:col-span-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="metro-sound" class="text-xs font-bold uppercase tracking-wider text-slate-500">Sound</label>
+            <div class="flex items-center gap-2.5">
+              <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 cursor-pointer select-none" title="Stronger accent on beat 1">
+                <input id="metro-accent" type="checkbox" checked class="accent-amber-600 rounded" />
+                Beat 1
+              </label>
+              <label id="metro-sec-accent-wrap" class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 cursor-pointer select-none" title="Lighter accent on secondary / mid-bar pulses (e.g., beat 3 in 4/4, beat 4 in 6/8)">
+                <input id="metro-sec-accent" type="checkbox" checked class="accent-sky-600 rounded" />
+                Mid-bar
+              </label>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="metro-sound" class="flex-1 h-9 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="wood" selected>Woodblock</option>
+              <option value="tick">Soft Tick</option>
+              <option value="beep">Digital Beep</option>
+            </select>
+            <input id="metro-volume" type="range" min="0" max="100" value="70" class="w-20 accent-amber-600 cursor-pointer" title="Metronome volume" aria-label="Metronome volume" />
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- TAB 1: QUIZ PANEL -->
     <main id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" class="hidden mt-5 space-y-5">
@@ -875,7 +1204,63 @@
       </div>
 
       <!-- Paginated Circle of Fifths Guide Box -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+            <!-- CHORD PROGRESSION & KEY ANALYZER -->
+      <div id="cof-prog-analyzer" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Chord Progression &amp; Key Analyzer</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Type a progression or add chords directly from the wheel above to identify matching keys, Roman numerals, next-chord ideas, scales, and capo shapes.</p>
+          </div>
+          <div class="inline-flex items-center gap-1.5 flex-wrap">
+            <button
+              id="cof-prog-wheel-mode-btn"
+              type="button"
+              aria-pressed="false"
+              class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"
+              title="When enabled, clicking wedges on the Circle of Fifths appends chords to your progression"
+            >
+              Wheel Click: Select Key
+            </button>
+            <button
+              id="cof-prog-backspace-btn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"
+            >
+              ⌫ Backspace
+            </button>
+            <button
+              id="cof-prog-clear-btn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="space-y-1.5">
+          <label for="cof-prog-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Enter Chord Progression</label>
+          <input
+            id="cof-prog-input"
+            type="text"
+            placeholder="e.g. G D Em C  or  C - E7 - Am - F  or  Bb F Gm Eb"
+            autocomplete="off"
+            spellcheck="false"
+            class="w-full h-10 px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+          <p class="text-[11px] text-slate-500">Separate chords with spaces, commas, or dashes. Supports triads, 7ths, <code class="px-1 rounded bg-slate-100">sus2/4</code>, <code class="px-1 rounded bg-slate-100">dim/°</code>, <code class="px-1 rounded bg-slate-100">aug/+</code>, and slash chords like <code class="px-1 rounded bg-slate-100">G/B</code>.</p>
+        </div>
+
+        <!-- Dynamic Analysis Output -->
+        <div id="cof-prog-results" class="space-y-4">
+          <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 text-xs sm:text-sm text-slate-500 text-center">
+            Enter 2 or more chords above (or switch <strong>Wheel Click</strong> to <strong>Add Chord</strong> and click wedges on the Circle of Fifths) to analyze its key, Roman numerals, next-chord ideas, and capo transpositions.
+          </div>
+        </div>
+      </div>
+
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <span id="cof-guide-kicker" class="text-xs font-bold uppercase tracking-wider text-amber-700">Guide · Page 1 of 6</span>
@@ -1247,6 +1632,19 @@
           </p>
         </div>
       </details>
+
+      <!-- Compact Semitone / Interval Reference Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Intervals from Root</h3>
+          <span id="ident-interval-strip-label" class="text-xs font-medium text-slate-500">Build a chord to highlight its intervals</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-center border-collapse text-xs tabular-nums min-w-[520px]" aria-label="Intervals by semitone distance from root">
+            <tbody id="ident-interval-strip-body"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- LESSON 1 PANEL (with Sub-Tabs) -->
@@ -1428,20 +1826,24 @@
 
         <!-- 7 Chapter Pills -->
         <div class="flex flex-wrap gap-2" role="tablist" aria-label="Theory chapters">
-          <button type="button" data-theory-page="0" class="theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-amber-600 text-white border-amber-600 shadow-sm">1. The 12 Notes</button>
-          <button type="button" data-theory-page="1" class="theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">2. Intervals</button>
-          <button type="button" data-theory-page="2" class="theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">3. Scales</button>
-          <button type="button" data-theory-page="3" class="theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">4. Chords</button>
-          <button type="button" data-theory-page="4" class="theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">5. Musical Keys</button>
-          <button type="button" data-theory-page="5" class="theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">6. Rhythm &amp; Strumming</button>
-          <button type="button" data-theory-page="6" class="theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">7. CAGED &amp; Triads</button>
+          <button type="button" data-theory-page="0" class="theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-amber-600 text-white border-amber-600 shadow-sm"><code class="theory-ch-num px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold leading-none">1</code><span>The 12 Notes</span></button>
+          <button type="button" data-theory-page="1" class="theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"><code class="theory-ch-num px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold leading-none">2</code><span>Intervals</span></button>
+          <button type="button" data-theory-page="2" class="theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"><code class="theory-ch-num px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold leading-none">3</code><span>Scales</span></button>
+          <button type="button" data-theory-page="3" class="theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"><code class="theory-ch-num px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold leading-none">4</code><span>Chords</span></button>
+          <button type="button" data-theory-page="4" class="theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"><code class="theory-ch-num px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold leading-none">5</code><span>Musical Keys</span></button>
+          <button type="button" data-theory-page="5" class="theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"><code class="theory-ch-num px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold leading-none">6</code><span>Rhythm &amp; Strumming</span></button>
+          <button type="button" data-theory-page="6" class="theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"><code class="theory-ch-num px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold leading-none">7</code><span>CAGED &amp; Triads</span></button>
         </div>
       </div>
 
       <!-- CHAPTER 1: THE 12 NOTES -->
       <article id="theory-page-0" class="theory-page-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-sm leading-relaxed text-slate-700">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-xl font-extrabold text-slate-900">1. The 12 Notes</h3>
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">The 12 Notes</h3>
+          <button id="ch1-overlay-toggle-btn" type="button" aria-pressed="false" aria-controls="ch1-chromatic-overlay" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-colors shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span id="ch1-overlay-toggle-label">Show 12-Fret Chromatic Overlay</span>
+          </button>
         </div>
 
         <p>Western music divides the pitch spectrum into <strong class="text-slate-900">12 equally spaced pitches</strong>, known collectively as the <strong class="text-slate-900">chromatic scale</strong>. Every melody, scale, and chord is built by selecting a subset of these 12 notes.</p>
@@ -1541,8 +1943,12 @@
 
       <!-- CHAPTER 2: INTERVALS -->
       <article id="theory-page-1" class="theory-page-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-sm leading-relaxed text-slate-700">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-xl font-extrabold text-slate-900">2. Intervals</h3>
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">Intervals</h3>
+          <button id="ch2-overlay-toggle-btn" type="button" aria-pressed="false" aria-controls="ch2-interval-overlay" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-colors shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span id="ch2-overlay-toggle-label">Show Interval &amp; Inversion Overlay</span>
+          </button>
         </div>
 
         <p>An <strong class="text-slate-900">interval</strong> is the measured distance between two pitches. Intervals are the raw material of music theory: scales are patterns of intervals, and chords are stacks of intervals.</p>
@@ -1803,13 +2209,27 @@
             </div>
             <figcaption class="text-xs text-slate-600 text-center"><strong>Figure 2:</strong> How the B-string tuning shift widens octave shapes by 1 fret (from +2 to +3 frets) and aligns a Major 3rd vertically on the same fret between the G and B strings.</figcaption>
           </figure>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-700">
+            <strong class="text-slate-900">Note on strings 2 → 1 (B → e):</strong> Strings <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">2 → 1</code> are not shown separately above because they are tuned a perfect 4th apart—just like strings <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">6 → 5</code> (E → A)—so intervals between them share the exact same relative fret shapes (as do <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">5 → 4</code> and <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">4 → 3</code>; only the <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">3 → 2</code> G-to-B pair shifts).
+          </div>
         </div>
       </article>
 
       <!-- CHAPTER 3: SCALES -->
       <article id="theory-page-2" class="theory-page-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-sm leading-relaxed text-slate-700">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-xl font-extrabold text-slate-900">3. Scales</h3>
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">Scales</h3>
+          <button
+            id="ch3-overlay-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            aria-controls="ch3-scales-overlay"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-colors shadow-sm"
+          >
+            <span id="ch3-overlay-toggle-dot" class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span id="ch3-overlay-toggle-label">Show Scale Formula &amp; Degree Overlay</span>
+          </button>
         </div>
 
         <p>A <strong class="text-slate-900">scale</strong> is an ordered subset of notes drawn from the 12-note chromatic pool, arranged from lowest to highest according to a specific pattern of whole (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs font-bold">W</code>) and half (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs font-bold">H</code>) steps.</p>
@@ -1844,8 +2264,8 @@
           <ul class="list-disc pl-5 space-y-1.5">
             <li><strong class="text-slate-900">Step Formula:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold">W – W – H – W – W – W – H</code></li>
             <li><strong class="text-slate-900">Intervals from Root:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold">1 – 2 – 3 – 4 – 5 – 6 – 7</code></li>
-            <li><strong class="text-slate-900">Example (C Major):</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold">C – D – E – F – G – A – B</code> (no sharps or flats)</li>
-            <li><strong class="text-slate-900">Example (G Major):</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold">G – A – B – C – D – E – F#</code> (the <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">F#</code> preserves the final <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">W–H</code> step pattern)</li>
+            <li><strong class="text-slate-900">Example (C Major):</strong> <code class="ch3-scale-example px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold" data-ch3-root="0" data-ch3-scale="major" data-ch3-flats="false">C – D – E – F – G – A – B</code> (no sharps or flats)</li>
+            <li><strong class="text-slate-900">Example (G Major):</strong> <code class="ch3-scale-example px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold" data-ch3-root="7" data-ch3-scale="major" data-ch3-flats="false">G – A – B – C – D – E – F#</code> (the <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">F#</code> preserves the final <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">W–H</code> step pattern)</li>
           </ul>
         </div>
 
@@ -1858,7 +2278,7 @@
               <ul class="list-[circle] pl-5 mt-1 space-y-1">
                 <li><strong class="text-slate-900">Step Formula:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">W – H – W – W – H – W – W</code></li>
                 <li><strong class="text-slate-900">Intervals from Root:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">1 – 2 – ♭3 – 4 – 5 – ♭6 – ♭7</code></li>
-                <li><strong class="text-slate-900">Example (A Natural Minor):</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">A – B – C – D – E – F – G</code></li>
+                <li><strong class="text-slate-900">Example (A Natural Minor):</strong> <code class="ch3-scale-example px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs" data-ch3-root="9" data-ch3-scale="natural_minor" data-ch3-flats="false">A – B – C – D – E – F – G</code></li>
                 <li><strong class="text-slate-900">Character:</strong> Shares the exact same notes as its relative major scale, starting on the 6th degree. Because <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">♭7</code> is a whole step below the tonic, it has a softer, less urgent resolution than major.</li>
               </ul>
             </li>
@@ -1866,7 +2286,7 @@
               <strong class="text-slate-900">Harmonic Minor</strong>
               <ul class="list-[circle] pl-5 mt-1 space-y-1">
                 <li><strong class="text-slate-900">Intervals from Root:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">1 – 2 – ♭3 – 4 – 5 – ♭6 – 7</code> (raises the 7th degree by a half step)</li>
-                <li><strong class="text-slate-900">Example (A Harmonic Minor):</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">A – B – C – D – E – F – G#</code></li>
+                <li><strong class="text-slate-900">Example (A Harmonic Minor):</strong> <code class="ch3-scale-example px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs" data-ch3-root="9" data-ch3-scale="harmonic_minor" data-ch3-flats="false">A – B – C – D – E – F – G#</code></li>
                 <li><strong class="text-slate-900">Why It Exists:</strong> Raising the 7th creates a true <strong class="text-slate-900">leading tone</strong> (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">G# → A</code>), allowing the key to have a Major V chord (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">E</code> instead of <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">Em</code>) that pulls strongly back to the minor tonic (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">Am</code>). The side effect is an exotic-sounding 3-semitone leap (augmented 2nd) between <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">♭6</code> and <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">7</code>.</li>
               </ul>
             </li>
@@ -1874,7 +2294,7 @@
               <strong class="text-slate-900">Melodic Minor</strong>
               <ul class="list-[circle] pl-5 mt-1 space-y-1">
                 <li><strong class="text-slate-900">Intervals from Root:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">1 – 2 – ♭3 – 4 – 5 – 6 – 7</code> (raises both 6th and 7th)</li>
-                <li><strong class="text-slate-900">Example (A Melodic Minor):</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">A – B – C – D – E – F# – G#</code></li>
+                <li><strong class="text-slate-900">Example (A Melodic Minor):</strong> <code class="ch3-scale-example px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs" data-ch3-root="9" data-ch3-scale="melodic_minor" data-ch3-flats="false">A – B – C – D – E – F# – G#</code></li>
                 <li><strong class="text-slate-900">Why It Exists:</strong> Raising the 6th eliminates the awkward augmented 2nd leap when writing smooth ascending melodies. In classical theory, it reverts to natural minor when descending; in jazz and modern theory, it is typically treated as the ascending form in both directions.</li>
               </ul>
             </li>
@@ -1885,8 +2305,8 @@
           <h4 class="text-base font-bold text-slate-900">Pentatonic Scales</h4>
           <p>Pentatonic ("five-note") scales strip a 7-note scale down to its five most consonant notes by removing the two notes that form a tritone:</p>
           <ul class="list-disc pl-5 space-y-1">
-            <li><strong class="text-slate-900">Major Pentatonic</strong> (<code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">1 – 2 – 3 – 5 – 6</code>): Major scale minus the 4th and 7th.</li>
-            <li><strong class="text-slate-900">Minor Pentatonic</strong> (<code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">1 – ♭3 – 4 – 5 – ♭7</code>): Natural minor scale minus the 2nd and ♭6th.</li>
+            <li><strong class="text-slate-900">Major Pentatonic</strong> (<code class="ch3-scale-example px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs" data-ch3-root="0" data-ch3-scale="major_pent" data-ch3-flats="false">1 – 2 – 3 – 5 – 6</code>): Major scale minus the 4th and 7th.</li>
+            <li><strong class="text-slate-900">Minor Pentatonic</strong> (<code class="ch3-scale-example px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs" data-ch3-root="9" data-ch3-scale="minor_pent" data-ch3-flats="false">1 – ♭3 – 4 – 5 – ♭7</code>): Natural minor scale minus the 2nd and ♭6th.</li>
           </ul>
           <p>Because there are no half steps or tritones, pentatonic scales rarely clash with underlying chords, which is why they dominate rock, blues, folk, and pop melodies.</p>
         </div>
@@ -1975,15 +2395,25 @@
 
       <!-- CHAPTER 4: CHORDS -->
       <article id="theory-page-3" class="theory-page-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-sm leading-relaxed text-slate-700">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-xl font-extrabold text-slate-900">4. Chords</h3>
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">Chords</h3>
+          <button
+            id="ch4-overlay-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            aria-controls="ch4-intervals-overlay"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-colors shadow-sm"
+          >
+            <span id="ch4-overlay-toggle-dot" class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span id="ch4-overlay-toggle-label">Show Intervals from Root Overlay</span>
+          </button>
         </div>
 
         <p>A <strong class="text-slate-900">chord</strong> is three or more distinct pitches sounded simultaneously. (Two notes played together—like a root and 5th "power chord"—are technically a <strong class="text-slate-900">dyad</strong>.)</p>
 
         <div class="space-y-2">
           <h4 class="text-base font-bold text-slate-900">Tertian Harmony (Stacking 3rds)</h4>
-          <p>Standard chords are built by stacking <strong class="text-slate-900">3rds</strong>—selecting a root note from a scale, skipping the next scale note to grab the 3rd, and skipping another to grab the 5th.</p>
+          <p>Standard chords are built by stacking <strong class="text-slate-900">3rds</strong>—selecting a root note from a scale, skipping the next scale note to grab the 3rd, and skipping another to grab the 5th. "Stacking 3rds" measures note-to-note rather than back to the root: the 5th sits a 3rd above the 3rd—for example, in C major, C to E is a 3rd and E to G is another 3rd—and continuing the pattern adds the 7th, 9th, and beyond.</p>
         </div>
 
         <div class="space-y-3">
@@ -2004,34 +2434,34 @@
               <tbody class="divide-y divide-slate-200">
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Major</td>
-                  <td class="py-2 px-3 text-center"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">C</code></td>
+                  <td class="py-2 px-3 text-center"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="maj" data-ch4-flats="false">C</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – 5</code></td>
                   <td class="py-2 px-3">M3 + m3 (P5 outer)</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E – G</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="maj" data-ch4-flats="false">C – E – G</code></td>
                   <td class="py-2 px-3">Bright, stable, resolved</td>
                 </tr>
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Minor</td>
-                  <td class="py-2 px-3 text-center"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">Cm</code></td>
+                  <td class="py-2 px-3 text-center"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="min" data-ch4-flats="true">Cm</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – ♭3 – 5</code></td>
                   <td class="py-2 px-3">m3 + M3 (P5 outer)</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E♭ – G</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="min" data-ch4-flats="true">C – E♭ – G</code></td>
                   <td class="py-2 px-3">Darker, somber, stable</td>
                 </tr>
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Diminished</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">C° / Cdim</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="dim" data-ch4-flats="true">C° / Cdim</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – ♭3 – ♭5</code></td>
                   <td class="py-2 px-3">m3 + m3 (d5 outer)</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E♭ – G♭</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="dim" data-ch4-flats="true">C – E♭ – G♭</code></td>
                   <td class="py-2 px-3">Tense, tight; contains a tritone</td>
                 </tr>
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Augmented</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">C+ / Caug</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="aug" data-ch4-flats="false">C+ / Caug</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – #5</code></td>
                   <td class="py-2 px-3">M3 + M3 (A5 outer)</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E – G#</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="aug" data-ch4-flats="false">C – E – G#</code></td>
                   <td class="py-2 px-3">Unsettled, dreamy, floating</td>
                 </tr>
               </tbody>
@@ -2060,37 +2490,37 @@
               <tbody class="divide-y divide-slate-200">
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Major 7th</td>
-                  <td class="py-2 px-3 text-center"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">Cmaj7</code></td>
+                  <td class="py-2 px-3 text-center"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="maj7" data-ch4-flats="false">Cmaj7</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – 5 – 7</code></td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E – G – B</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="maj7" data-ch4-flats="false">C – E – G – B</code></td>
                   <td class="py-2 px-3">Warm, jazzy, stable tonic sound</td>
                 </tr>
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Dominant 7th</td>
-                  <td class="py-2 px-3 text-center"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">C7</code></td>
+                  <td class="py-2 px-3 text-center"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="dom7" data-ch4-flats="true">C7</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – 5 – ♭7</code></td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E – G – B♭</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="dom7" data-ch4-flats="true">C – E – G – B♭</code></td>
                   <td class="py-2 px-3">Strong pull to resolve; contains a tritone between <code class="px-1 rounded bg-slate-100 text-xs">3</code> and <code class="px-1 rounded bg-slate-100 text-xs">♭7</code></td>
                 </tr>
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Minor 7th</td>
-                  <td class="py-2 px-3 text-center"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">Cm7</code></td>
+                  <td class="py-2 px-3 text-center"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="min7" data-ch4-flats="true">Cm7</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – ♭3 – 5 – ♭7</code></td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E♭ – G – B♭</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="min7" data-ch4-flats="true">C – E♭ – G – B♭</code></td>
                   <td class="py-2 px-3">Smooth, mellow minor sound</td>
                 </tr>
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Half-Diminished</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">Cm7♭5 / Cø7</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="m7b5" data-ch4-flats="true">Cm7♭5 / Cø7</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – ♭3 – ♭5 – ♭7</code></td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E♭ – G♭ – B♭</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="m7b5" data-ch4-flats="true">C – E♭ – G♭ – B♭</code></td>
                   <td class="py-2 px-3">Dark tension; common <code class="px-1 rounded bg-slate-100 text-xs">ii</code> chord in minor keys</td>
                 </tr>
                 <tr>
                   <td class="py-2 px-3 font-bold text-slate-900">Fully Diminished</td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs">C°7 / Cdim7</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 font-semibold text-xs" data-ch4-chord="dim7" data-ch4-flats="true">C°7 / Cdim7</code></td>
                   <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">1 – ♭3 – ♭5 – ♭♭7</code></td>
-                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">C – E♭ – G♭ – B♭♭(A)</code></td>
+                  <td class="py-2 px-3 text-center whitespace-nowrap"><code class="ch4-chord-example px-1.5 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="dim7" data-ch4-flats="true">C – E♭ – G♭ – B♭♭(A)</code></td>
                   <td class="py-2 px-3">Symmetrical stack of minor 3rds; dramatic passing chord</td>
                 </tr>
               </tbody>
@@ -2101,12 +2531,12 @@
         <div class="space-y-2.5">
           <h4 class="text-base font-bold text-slate-900">Suspended and Extended Chords</h4>
           <ul class="list-disc pl-5 space-y-2">
-            <li><strong class="text-slate-900">Suspended (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">sus2</code> and <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">sus4</code>):</strong> Replace the 3rd with either the 2nd (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 2 – 5</code>) or the 4th (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 4 – 5</code>). Removing the 3rd strips away major/minor identity, creating open tension that wants to resolve back to the 3rd.</li>
+            <li><strong class="text-slate-900">Suspended (<code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="sus2" data-ch4-flats="false">sus2</code> and <code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="sus4" data-ch4-flats="false">sus4</code>):</strong> Replace the 3rd with either the 2nd (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 2 – 5</code>) or the 4th (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 4 – 5</code>). Removing the 3rd strips away major/minor identity, creating open tension that wants to resolve back to the 3rd.</li>
             <li>
               <strong class="text-slate-900">Add Chords vs. Extended Chords:</strong>
               <ul class="list-[circle] pl-5 mt-1 space-y-1">
-                <li><code class="px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold">Cadd9</code> (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – 5 – 9</code>) adds the 9th directly to a plain triad (no 7th).</li>
-                <li><code class="px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold">C9</code> (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – 5 – ♭7 – 9</code>) assumes the 7th is included underneath the 9th. The same rule applies to <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">11</code> and <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">13</code> chords.</li>
+                <li><code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold" data-ch4-chord="add9" data-ch4-flats="false">Cadd9</code> (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – 5 – 9</code>) adds the 9th directly to a plain triad (no 7th).</li>
+                <li><code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold" data-ch4-chord="dom9" data-ch4-flats="true">C9</code> (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">1 – 3 – 5 – ♭7 – 9</code>) assumes the 7th is included underneath the 9th. The same rule applies to <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">11</code> and <code class="px-1 py-0.5 rounded bg-slate-100 text-xs">13</code> chords.</li>
               </ul>
             </li>
           </ul>
@@ -2116,9 +2546,9 @@
           <h4 class="text-base font-bold text-slate-900">Chord Inversions and Slash Chords</h4>
           <p>A chord is still the same chord regardless of which note is in the bass, though changing the bass note alters its stability and voice leading:</p>
           <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong class="text-slate-900">Root Position:</strong> Root is the lowest note (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">C – E – G</code>). Maximum stability.</li>
-            <li><strong class="text-slate-900">1st Inversion:</strong> 3rd is the lowest note (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">E – G – C</code>), written as a slash chord: <code class="px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold">C/E</code>. Lighter, smoother.</li>
-            <li><strong class="text-slate-900">2nd Inversion:</strong> 5th is the lowest note (<code class="px-1 py-0.5 rounded bg-slate-100 text-xs">G – C – E</code>), written as <code class="px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold">C/G</code>. Unstable; often used as a passing chord or before a cadence.</li>
+            <li><strong class="text-slate-900">Root Position:</strong> Root is the lowest note (<code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="maj" data-ch4-flats="false">C – E – G</code>). Maximum stability.</li>
+            <li><strong class="text-slate-900">1st Inversion:</strong> 3rd is the lowest note (<code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="maj" data-ch4-flats="false">E – G – C</code>), written as a slash chord: <code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold" data-ch4-chord="maj" data-ch4-flats="false">C/E</code>. Lighter, smoother.</li>
+            <li><strong class="text-slate-900">2nd Inversion:</strong> 5th is the lowest note (<code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs" data-ch4-chord="maj" data-ch4-flats="false">G – C – E</code>), written as <code class="ch4-chord-example px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold" data-ch4-chord="maj" data-ch4-flats="false">C/G</code>. Unstable; often used as a passing chord or before a cadence.</li>
             <li><strong class="text-slate-900">3rd Inversion (7th chords only):</strong> 7th is the lowest note (e.g., <code class="px-1 py-0.5 rounded bg-slate-100 text-xs font-semibold">G7/F</code>), creating a strong downward pull in the bassline.</li>
           </ul>
         </div>
@@ -2136,8 +2566,12 @@
 
       <!-- CHAPTER 5: MUSICAL KEYS -->
       <article id="theory-page-4" class="theory-page-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-sm leading-relaxed text-slate-700">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-xl font-extrabold text-slate-900">5. Musical Keys</h3>
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">Musical Keys</h3>
+          <button id="ch5-overlay-toggle-btn" type="button" aria-pressed="false" aria-controls="ch5-keys-overlay" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-colors shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span id="ch5-overlay-toggle-label">Show Diatonic Key &amp; Capo Overlay</span>
+          </button>
         </div>
 
         <p>A <strong class="text-slate-900">musical key</strong> is a system of harmonic gravity organized around a single home pitch (the <strong class="text-slate-900">tonic</strong>) and a specific major or minor scale.</p>
@@ -2290,8 +2724,12 @@
 
       <!-- CHAPTER 6: RHYTHM, METER & STRUMMING -->
       <article id="theory-page-5" class="theory-page-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-sm leading-relaxed text-slate-700">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-xl font-extrabold text-slate-900">6. Rhythm, Meter &amp; Strumming</h3>
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">Rhythm, Meter &amp; Strumming</h3>
+          <button id="ch6-overlay-toggle-btn" type="button" aria-pressed="false" aria-controls="ch6-rhythm-overlay" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-colors shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span id="ch6-overlay-toggle-label">Show Strum &amp; Subdivision Overlay</span>
+          </button>
         </div>
 
         <p>Pitch tells you <em>which</em> notes to play; rhythm tells you <em>when</em> and <em>how long</em> to play them. On guitar, rhythm is the difference between a series of disconnected chords and a recognizable groove. Mastering time signatures, beat subdivisions, and steady right-hand mechanics lets you lock in with a metronome, a drummer, or a vocal melody in any genre.</p>
@@ -2721,8 +3159,12 @@
 
       <!-- CHAPTER 7: THE CAGED SYSTEM & CLOSED TRIADS -->
       <article id="theory-page-6" class="theory-page-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 text-sm leading-relaxed text-slate-700">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-xl font-extrabold text-slate-900">7. The CAGED System &amp; Closed Triads</h3>
+        <div class="border-b border-slate-200 pb-3 flex items-center justify-between gap-3 flex-wrap">
+          <h3 class="text-xl font-extrabold text-slate-900">The CAGED System &amp; Closed Triads</h3>
+          <button id="ch7-overlay-toggle-btn" type="button" aria-pressed="false" aria-controls="ch7-caged-overlay" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-colors shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span id="ch7-overlay-toggle-label">Show CAGED &amp; Triad Zone Overlay</span>
+          </button>
         </div>
 
         <p>In Chapters 4 and 5, you learned how chords are built from scale intervals and how diatonic chords belong to a key. On guitar, however, knowing a chord's formula is only half the battle—you also need a reliable map to find any chord anywhere on the neck. The <strong class="text-slate-900">CAGED System</strong> and <strong class="text-slate-900">Closed Triads</strong> solve that problem together: CAGED organizes the entire fretboard into five interlocking chord zones, while Closed Triads distill those zones into nimble, three-string voicings for smooth voice leading and crisp accompaniment.</p>
@@ -3191,6 +3633,264 @@
       </div>
     </section>
   </div>
+
+
+  <!-- CHAPTER 4 FLOATING BOTTOM OVERLAY: INTERVALS FROM ROOT -->
+  <!-- CHAPTER 1 FIXED BOTTOM OVERLAY: CHROMATIC 12-FRET STRIP -->
+  <aside
+    id="ch1-chromatic-overlay"
+    class="theory-chapter-overlay hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-4xl z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300 shadow-2xl p-3.5 sm:p-4 space-y-2.5"
+    aria-label="Chromatic 12-Fret Strip overlay"
+  >
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">12-Fret Chromatic Strip</span>
+        <select id="ch1-ov-string" aria-label="Overlay guitar string" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0" selected>Chromatic (C → C)</option>
+          <option value="4">String 6 (Low E)</option>
+          <option value="9">String 5 (A)</option>
+          <option value="2">String 4 (D)</option>
+          <option value="7">String 3 (G)</option>
+          <option value="11">String 2 (B)</option>
+          <option value="4e">String 1 (High e)</option>
+        </select>
+        <button id="ch1-ov-acc-btn" type="button" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors" title="Toggle sharps or flats"># / ♭: Sharps</button>
+      </div>
+      <button id="ch1-ov-close-btn" type="button" class="h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors" aria-label="Hide Chromatic overlay">Hide ✕</button>
+    </div>
+    <div id="ch1-ov-summary" class="text-[11px] font-medium text-slate-500"></div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <table class="w-full border-collapse text-center text-xs">
+        <tbody id="ch1-ov-tbody"></tbody>
+      </table>
+    </div>
+  </aside>
+
+  <!-- CHAPTER 2 FIXED BOTTOM OVERLAY: INTERVAL DISTANCE & INVERSION CALCULATOR -->
+  <aside
+    id="ch2-interval-overlay"
+    class="theory-chapter-overlay hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-4xl z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300 shadow-2xl p-3.5 sm:p-4 space-y-2.5"
+    aria-label="Interval Distance and Inversion Calculator overlay"
+  >
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Interval &amp; Inversion</span>
+        <select id="ch2-ov-from" aria-label="Starting note" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0" selected>From: C</option><option value="1">From: C#/D♭</option><option value="2">From: D</option><option value="3">From: D#/E♭</option><option value="4">From: E</option><option value="5">From: F</option><option value="6">From: F#/G♭</option><option value="7">From: G</option><option value="8">From: G#/A♭</option><option value="9">From: A</option><option value="10">From: A#/B♭</option><option value="11">From: B</option>
+        </select>
+        <select id="ch2-ov-to" aria-label="Target note" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0">To: C</option><option value="1">To: C#/D♭</option><option value="2">To: D</option><option value="3">To: D#/E♭</option><option value="4" selected>To: E</option><option value="5">To: F</option><option value="6">To: F#/G♭</option><option value="7">To: G</option><option value="8">To: G#/A♭</option><option value="9">To: A</option><option value="10">To: A#/B♭</option><option value="11">To: B</option>
+        </select>
+        <select id="ch2-ov-semi" aria-label="Semitone distance" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0">0 st (P1)</option><option value="1">1 st (m2)</option><option value="2">2 st (M2)</option><option value="3">3 st (m3)</option><option value="4" selected>4 st (M3)</option><option value="5">5 st (P4)</option><option value="6">6 st (TT)</option><option value="7">7 st (P5)</option><option value="8">8 st (m6)</option><option value="9">9 st (M6)</option><option value="10">10 st (m7)</option><option value="11">11 st (M7)</option><option value="12">12 st (P8)</option>
+        </select>
+        <button id="ch2-ov-acc-btn" type="button" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"># / ♭: Sharps</button>
+      </div>
+      <button id="ch2-ov-close-btn" type="button" class="h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors" aria-label="Hide Interval overlay">Hide ✕</button>
+    </div>
+    <div id="ch2-ov-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+  </aside>
+
+  <!-- CHAPTER 5 FIXED BOTTOM OVERLAY: DIATONIC KEY & CAPO STRIP -->
+  <aside
+    id="ch5-keys-overlay"
+    class="theory-chapter-overlay hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-4xl z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300 shadow-2xl p-3.5 sm:p-4 space-y-2.5"
+    aria-label="Diatonic Key and Capo Strip overlay"
+  >
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Diatonic Key &amp; Capo</span>
+        <select id="ch5-ov-key" aria-label="Overlay musical key" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0" selected>C</option><option value="7">G</option><option value="2">D</option><option value="9">A</option><option value="4">E</option><option value="11">B</option><option value="6">F# / G♭</option><option value="1">D♭</option><option value="8">A♭</option><option value="3">E♭</option><option value="10">B♭</option><option value="5">F</option>
+        </select>
+        <select id="ch5-ov-mode" aria-label="Overlay key mode" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="major" selected>Major Key</option>
+          <option value="minor">Natural Minor Key</option>
+        </select>
+        <select id="ch5-ov-capo" aria-label="Overlay capo fret" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0" selected>Capo: None (0)</option>
+          <option value="1">Capo: Fret 1</option>
+          <option value="2">Capo: Fret 2</option>
+          <option value="3">Capo: Fret 3</option>
+          <option value="4">Capo: Fret 4</option>
+          <option value="5">Capo: Fret 5</option>
+          <option value="6">Capo: Fret 6</option>
+          <option value="7">Capo: Fret 7</option>
+        </select>
+      </div>
+      <button id="ch5-ov-close-btn" type="button" class="h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors" aria-label="Hide Diatonic Key overlay">Hide ✕</button>
+    </div>
+    <div id="ch5-ov-summary" class="text-[11px] font-medium text-slate-500"></div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <table class="w-full border-collapse text-center text-xs">
+        <tbody id="ch5-ov-tbody"></tbody>
+      </table>
+    </div>
+  </aside>
+
+  <!-- CHAPTER 6 FIXED BOTTOM OVERLAY: STRUM & SUBDIVISION GRID -->
+  <aside
+    id="ch6-rhythm-overlay"
+    class="theory-chapter-overlay hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-4xl z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300 shadow-2xl p-3.5 sm:p-4 space-y-2.5"
+    aria-label="Strum and Subdivision Grid overlay"
+  >
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Strum &amp; Subdivision Grid</span>
+        <select id="ch6-ov-preset" aria-label="Overlay rhythm preset" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <optgroup label="Chapter 6 Strumming Patterns">
+            <option value="island" selected>4/4 Pop / Folk "Island"</option>
+            <option value="backbeat">4/4 Backbeat Chuck</option>
+            <option value="rock16">4/4 16th-Note Rock/Pop</option>
+            <option value="waltz">3/4 Acoustic Waltz</option>
+            <option value="boomchick">2/4 Country Boom-Chick</option>
+            <option value="ballad68">6/8 Compound Ballad</option>
+            <option value="blues128">12/8 Slow Blues / Soul</option>
+            <option value="five4">5/4 Quintuple Groove (3+2)</option>
+          </optgroup>
+          <optgroup label="Raw Meter Grids">
+            <option value="m_44">4/4 Straight Eighths</option>
+            <option value="m_34">3/4 Straight Eighths</option>
+            <option value="m_24">2/4 Straight Eighths</option>
+            <option value="m_68">6/8 Compound Duple</option>
+            <option value="m_128">12/8 Compound Quadruple</option>
+            <option value="m_54">5/4 Asymmetric (3+2)</option>
+            <option value="m_78">7/8 Asymmetric (2+2+3)</option>
+          </optgroup>
+        </select>
+        <button id="ch6-ov-sync-btn" type="button" class="h-7 px-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-900 transition-colors" title="Sync metronome meter with this pattern">Sync Metronome Meter</button>
+      </div>
+      <button id="ch6-ov-close-btn" type="button" class="h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors" aria-label="Hide Strum Grid overlay">Hide ✕</button>
+    </div>
+    <div id="ch6-ov-summary" class="text-[11px] font-medium text-slate-500"></div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <table class="w-full border-collapse text-center text-xs">
+        <tbody id="ch6-ov-tbody"></tbody>
+      </table>
+    </div>
+  </aside>
+
+  <!-- CHAPTER 7 FIXED BOTTOM OVERLAY: CAGED & TRIAD ZONE FINDER -->
+  <aside
+    id="ch7-caged-overlay"
+    class="theory-chapter-overlay hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-4xl z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300 shadow-2xl p-3.5 sm:p-4 space-y-2.5"
+    aria-label="CAGED and Closed Triad Zone Finder overlay"
+  >
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">CAGED &amp; Triad Zones</span>
+        <select id="ch7-ov-key" aria-label="Overlay CAGED key" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0" selected>Key: C</option><option value="1">Key: C#/D♭</option><option value="2">Key: D</option><option value="3">Key: E♭</option><option value="4">Key: E</option><option value="5">Key: F</option><option value="6">Key: F#/G♭</option><option value="7">Key: G</option><option value="8">Key: A♭</option><option value="9">Key: A</option><option value="10">Key: B♭</option><option value="11">Key: B</option>
+        </select>
+        <select id="ch7-ov-qual" aria-label="Overlay CAGED quality" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="maj" selected>Major</option>
+          <option value="min">Minor</option>
+        </select>
+        <select id="ch7-ov-strings" aria-label="Closed triad string set" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="321" selected>Triads: Strings 3–2–1 (G–B–e)</option>
+          <option value="432">Triads: Strings 4–3–2 (D–G–B)</option>
+        </select>
+      </div>
+      <button id="ch7-ov-close-btn" type="button" class="h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors" aria-label="Hide CAGED overlay">Hide ✕</button>
+    </div>
+    <div id="ch7-ov-content" class="space-y-2"></div>
+  </aside>
+
+  <!-- CHAPTER 3 FIXED BOTTOM OVERLAY: SCALE FORMULA & DEGREE STRIP -->
+  <aside
+    id="ch3-scales-overlay"
+    class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-4xl z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300 shadow-2xl p-3.5 sm:p-4 space-y-2.5"
+    aria-label="Scale Formula and Degree Strip overlay"
+  >
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Scale Formula &amp; Degrees</span>
+        <select id="ch3-ov-root" aria-label="Overlay scale key" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0" selected>Key: C</option>
+          <option value="1">Key: C# / D♭</option>
+          <option value="2">Key: D</option>
+          <option value="3">Key: D# / E♭</option>
+          <option value="4">Key: E</option>
+          <option value="5">Key: F</option>
+          <option value="6">Key: F# / G♭</option>
+          <option value="7">Key: G</option>
+          <option value="8">Key: G# / A♭</option>
+          <option value="9">Key: A</option>
+          <option value="10">Key: A# / B♭</option>
+          <option value="11">Key: B</option>
+        </select>
+        <select id="ch3-ov-scale" aria-label="Overlay scale type" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="major" selected>Major (Ionian)</option>
+          <option value="natural_minor">Natural Minor (Aeolian)</option>
+          <option value="harmonic_minor">Harmonic Minor</option>
+          <option value="melodic_minor">Melodic Minor</option>
+          <option value="major_pent">Major Pentatonic</option>
+          <option value="minor_pent">Minor Pentatonic</option>
+          <option value="blues">Blues Scale</option>
+        </select>
+        <button id="ch3-ov-acc-btn" type="button" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors" title="Toggle sharps or flats"># / ♭: Sharps</button>
+      </div>
+      <button id="ch3-ov-close-btn" type="button" class="h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors" aria-label="Hide Scale Formula overlay">Hide ✕</button>
+    </div>
+    <div id="ch3-ov-summary" class="text-[11px] font-medium text-slate-500"></div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <table class="w-full border-collapse text-center text-xs">
+        <tbody id="ch3-ov-tbody"></tbody>
+      </table>
+    </div>
+  </aside>
+
+  <aside
+    id="ch4-intervals-overlay"
+    class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-4xl z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-300 shadow-2xl p-3.5 sm:p-4 space-y-2.5"
+    aria-label="Intervals from Root reference overlay"
+  >
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Intervals from Root</span>
+        <select id="ch4-ov-root" aria-label="Overlay root note" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="0" selected>Root: C</option>
+          <option value="1">Root: C# / D♭</option>
+          <option value="2">Root: D</option>
+          <option value="3">Root: D# / E♭</option>
+          <option value="4">Root: E</option>
+          <option value="5">Root: F</option>
+          <option value="6">Root: F# / G♭</option>
+          <option value="7">Root: G</option>
+          <option value="8">Root: G# / A♭</option>
+          <option value="9">Root: A</option>
+          <option value="10">Root: A# / B♭</option>
+          <option value="11">Root: B</option>
+        </select>
+        <select id="ch4-ov-chord" aria-label="Overlay chord formula" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="none">Chromatic (All Notes)</option>
+          <option value="maj" selected>Major Triad (1–3–5)</option>
+          <option value="min">Minor Triad (1–♭3–5)</option>
+          <option value="dim">Diminished (1–♭3–♭5)</option>
+          <option value="aug">Augmented (1–3–#5)</option>
+          <option value="maj7">Major 7th (1–3–5–7)</option>
+          <option value="dom7">Dominant 7th (1–3–5–♭7)</option>
+          <option value="min7">Minor 7th (1–♭3–5–♭7)</option>
+          <option value="m7b5">Half-Dim m7♭5 (1–♭3–♭5–♭7)</option>
+          <option value="dim7">Diminished 7th (1–♭3–♭5–♭♭7)</option>
+          <option value="sus2">Sus2 (1–2–5)</option>
+          <option value="sus4">Sus4 (1–4–5)</option>
+          <option value="add9">Add9 (1–3–5–9)</option>
+          <option value="dom9">Dominant 9th (1–3–5–♭7–9)</option>
+        </select>
+        <button id="ch4-ov-acc-btn" type="button" class="h-7 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors" title="Toggle sharps or flats"># / ♭: Sharps</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="ch4-ov-summary" class="text-[11px] font-semibold text-slate-500 hidden sm:inline"></span>
+        <button id="ch4-ov-close-btn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors" aria-label="Hide Intervals from Root overlay">Hide ✕</button>
+      </div>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-center border-collapse text-xs tabular-nums min-w-[520px]" aria-label="Chapter 4 Intervals from Root reference">
+        <tbody id="ch4-ov-tbody"></tbody>
+      </table>
+    </div>
+  </aside>
 
   <script>
     (() => {
@@ -5093,6 +5793,10 @@
           }
 
           majorG.addEventListener('click', () => {
+            if (typeof cofProgState !== 'undefined' && cofProgState.wheelAddMode) {
+              appendCofProgChord(k.major.split('/')[0]);
+              return;
+            }
             clearCofProgression();
             state.cofSelectedIdx = i;
             state.cofMode = 'major';
@@ -5170,6 +5874,10 @@
           }
 
           minorG.addEventListener('click', () => {
+            if (typeof cofProgState !== 'undefined' && cofProgState.wheelAddMode) {
+              appendCofProgChord(k.minor.split('/')[0]);
+              return;
+            }
             clearCofProgression();
             state.cofSelectedIdx = i;
             state.cofMode = 'minor';
@@ -7731,6 +8439,98 @@
 
         renderIdentFretboard(activeMatch);
         renderIdentTheoryPanel(activeMatch);
+        renderIdentIntervalStrip(activeMatch, sounded);
+      }
+
+      const IDENT_SEMITONE_SHORTHAND = [
+        'R', 'm2', 'M2', 'm3', 'M3', 'P4', 'TT', 'P5', 'm6', 'M6', 'm7', 'M7', 'P8'
+      ];
+
+      function renderIdentIntervalStrip(activeMatch, sounded) {
+        const tbody = document.getElementById('ident-interval-strip-body');
+        const label = document.getElementById('ident-interval-strip-label');
+        if (!tbody) return;
+
+        const activeSemitones = new Set();
+        if (activeMatch && typeof activeMatch.rootPc === 'number') {
+          activeSemitones.add(0);
+          (activeMatch.intervals || []).forEach((iv) => {
+            const mod = ((iv % 12) + 12) % 12;
+            activeSemitones.add(mod);
+          });
+          // Highlight P8 (12) if a note actually appears an octave or more above the lowest root in the voicing
+          if (sounded && sounded.length) {
+            const rootMidis = sounded.filter((n) => n.pc === activeMatch.rootPc).map((n) => n.midi);
+            if (rootMidis.length >= 2 && (Math.max(...rootMidis) - Math.min(...rootMidis)) >= 12) {
+              activeSemitones.add(12);
+            }
+          }
+          if (label) {
+            const rootName = identNoteName(activeMatch.rootPc);
+            const activeNames = [...activeSemitones].sort((a, b) => a - b).map((s) => IDENT_SEMITONE_SHORTHAND[s]);
+            label.textContent = `${rootName}: ${activeNames.join(' · ')}`;
+          }
+        } else if (label) {
+          label.textContent = 'Build a chord to highlight its intervals';
+        }
+
+        const topRow = document.createElement('tr');
+        topRow.className = 'border-b border-slate-200';
+        const topHdr = document.createElement('th');
+        topHdr.scope = 'row';
+        topHdr.className = 'py-2 px-3 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        topHdr.textContent = 'Semitones';
+        topRow.appendChild(topHdr);
+
+        const botRow = document.createElement('tr');
+        botRow.className = 'border-b border-slate-200';
+        const botHdr = document.createElement('th');
+        botHdr.scope = 'row';
+        botHdr.className = 'py-2 px-3 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        botHdr.textContent = 'Interval';
+        botRow.appendChild(botHdr);
+
+        const noteRow = document.createElement('tr');
+        const noteHdr = document.createElement('th');
+        noteHdr.scope = 'row';
+        noteHdr.className = 'py-2 px-3 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        noteHdr.textContent = 'Note';
+        noteRow.appendChild(noteHdr);
+
+        const hasRoot = activeMatch && typeof activeMatch.rootPc === 'number';
+
+        for (let s = 0; s <= 12; s++) {
+          const isRoot = activeMatch && s === 0;
+          const isActive = activeMatch && s !== 0 && activeSemitones.has(s);
+
+          const cellCls = isRoot
+            ? 'bg-amber-100 text-amber-900 font-extrabold'
+            : isActive
+              ? 'bg-emerald-50 text-emerald-800 font-bold'
+              : activeMatch
+                ? 'text-slate-400'
+                : 'text-slate-700 font-medium';
+
+          const tdTop = document.createElement('td');
+          tdTop.className = `py-2 px-2 border-r last:border-r-0 border-slate-200 transition-colors ${cellCls}`;
+          tdTop.textContent = String(s);
+          topRow.appendChild(tdTop);
+
+          const tdBot = document.createElement('td');
+          tdBot.className = `py-2 px-2 border-r last:border-r-0 border-slate-200 transition-colors ${cellCls}`;
+          tdBot.textContent = IDENT_SEMITONE_SHORTHAND[s];
+          botRow.appendChild(tdBot);
+
+          const tdNote = document.createElement('td');
+          tdNote.className = `py-2 px-2 border-r last:border-r-0 border-slate-200 transition-colors ${cellCls}`;
+          tdNote.textContent = hasRoot ? identNoteName((activeMatch.rootPc + s) % 12) : '—';
+          noteRow.appendChild(tdNote);
+        }
+
+        tbody.innerHTML = '';
+        tbody.appendChild(topRow);
+        tbody.appendChild(botRow);
+        tbody.appendChild(noteRow);
       }
 
       // ==========================================
@@ -7743,6 +8543,7 @@
           clearScalesPlayback();
         }
         state.activeTab = tabName;
+        if (typeof syncAllTheoryOverlays === 'function') syncAllTheoryOverlays();
 
         const tabs = [
           { name: 'quiz',   btn: document.getElementById('tab-quiz'),   panel: document.getElementById('panel-quiz') },
@@ -7857,8 +8658,8 @@
           const p = parseInt(btn.getAttribute('data-theory-page'), 10);
           const active = p === idx;
           btn.className = active
-            ? 'theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-amber-600 text-white border-amber-600 shadow-sm'
-            : 'theory-chapter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+            ? 'theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-amber-600 text-white border-amber-600 shadow-sm'
+            : 'theory-chapter-btn inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
         });
 
         const label = `Chapter ${idx + 1} of ${total}`;
@@ -7873,6 +8674,7 @@
           const panel = document.getElementById('panel-theory');
           if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+        if (typeof syncAllTheoryOverlays === 'function') syncAllTheoryOverlays();
       }
 
       document.querySelectorAll('.theory-chapter-btn').forEach((btn) => {
@@ -8361,6 +9163,1903 @@
       renderCofAll();
       renderScalesAll();
       renderDictAll();
+
+      // ==========================================
+      // GLOBAL METRONOME (Web Audio Lookahead)
+      // ==========================================
+      const METER_CONFIG = {
+        '4/4':  { beats: 4, secondary: [2],       unit: 'quarter' }, // beat indices 0-based
+        '3/4':  { beats: 3, secondary: [],        unit: 'quarter' },
+        '2/4':  { beats: 2, secondary: [],        unit: 'quarter' },
+        '6/8':  { beats: 6, secondary: [3],       unit: 'eighth'  },
+        '12/8': { beats: 12, secondary: [3,6,9],  unit: 'eighth'  },
+        '5/4':  { beats: 5, secondary: [3],       unit: 'quarter' },
+        '7/8':  { beats: 7, secondary: [2, 4],    unit: 'eighth'  },
+      };
+
+      const metroState = {
+        bpm: 90,
+        meter: '4/4',
+        subdiv: 1,
+        sound: 'wood',
+        accent: true,
+        secondaryAccent: true,
+        volume: 0.7,
+        isPlaying: false,
+        currentBeat: 0,
+        currentSub: 0,
+        nextNoteTime: 0,
+        timerId: null,
+        tapTimes: [],
+        open: false,
+      };
+
+      try {
+        const savedMetro = JSON.parse(localStorage.getItem('fretboard_studio_metro') || 'null');
+        if (savedMetro && typeof savedMetro === 'object') {
+          if (savedMetro.bpm >= 30 && savedMetro.bpm <= 240) metroState.bpm = Math.round(savedMetro.bpm);
+          // Always start in 4/4 by default instead of restoring an odd meter from prior sessions
+          if ([1, 2, 3, 4].includes(savedMetro.subdiv)) metroState.subdiv = savedMetro.subdiv;
+          if (['wood', 'tick', 'beep'].includes(savedMetro.sound)) metroState.sound = savedMetro.sound;
+          if (typeof savedMetro.accent === 'boolean') metroState.accent = savedMetro.accent;
+          if (typeof savedMetro.secondaryAccent === 'boolean') metroState.secondaryAccent = savedMetro.secondaryAccent;
+          if (typeof savedMetro.volume === 'number' && savedMetro.volume >= 0 && savedMetro.volume <= 1) metroState.volume = savedMetro.volume;
+        }
+      } catch (e) {}
+
+      function saveMetroPrefs() {
+        try {
+          localStorage.setItem('fretboard_studio_metro', JSON.stringify({
+            bpm: metroState.bpm,
+            meter: metroState.meter,
+            subdiv: metroState.subdiv,
+            sound: metroState.sound,
+            accent: metroState.accent,
+            secondaryAccent: metroState.secondaryAccent,
+            volume: metroState.volume,
+          }));
+        } catch (e) {}
+      }
+
+      const metroDrawerEl = document.getElementById('metronome-drawer');
+      const metroToggleBtn = document.getElementById('btn-metronome-toggle');
+      const metroHeaderDot = document.getElementById('metro-header-dot');
+      const metroHeaderLabel = document.getElementById('metro-header-label');
+      const metroPlayBtn = document.getElementById('metro-play-btn');
+      const metroPlayIcon = document.getElementById('metro-play-icon');
+      const metroPlayLabel = document.getElementById('metro-play-label');
+      const metroTapBtn = document.getElementById('metro-tap-btn');
+      const metroCloseBtn = document.getElementById('metro-close-btn');
+      const metroBpmSlider = document.getElementById('metro-bpm-slider');
+      const metroBpmInput = document.getElementById('metro-bpm-input');
+      const metroBpmDec = document.getElementById('metro-bpm-dec');
+      const metroBpmInc = document.getElementById('metro-bpm-inc');
+      const metroMeterSel = document.getElementById('metro-meter');
+      const metroSubdivSel = document.getElementById('metro-subdiv');
+      const metroSoundSel = document.getElementById('metro-sound');
+      const metroAccentChk = document.getElementById('metro-accent');
+      const metroSecAccentChk = document.getElementById('metro-sec-accent');
+      const metroSecAccentWrap = document.getElementById('metro-sec-accent-wrap');
+      const metroVolSlider = document.getElementById('metro-volume');
+      const metroDotsEl = document.getElementById('metro-beat-dots');
+      const metroCountEl = document.getElementById('metro-count-readout');
+
+      function ensureMetroAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function renderMetroDots() {
+        const cfg = METER_CONFIG[metroState.meter] || METER_CONFIG['4/4'];
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < cfg.beats; i++) {
+          const dot = document.createElement('span');
+          const isSec = metroState.secondaryAccent && cfg.secondary.includes(i);
+          dot.className = 'metro-dot w-3 h-3 rounded-full border transition-transform duration-75 ' +
+            (i === 0
+              ? 'bg-amber-100 border-amber-400'
+              : isSec
+                ? 'bg-sky-100 border-sky-400'
+                : 'bg-slate-100 border-slate-300');
+          dot.dataset.beat = String(i);
+          dot.title = `Beat ${i + 1}`;
+          frag.appendChild(dot);
+        }
+        metroDotsEl.innerHTML = '';
+        metroDotsEl.appendChild(frag);
+      }
+
+      function updateMetroHeader() {
+        metroToggleBtn.setAttribute('data-running', metroState.isPlaying ? 'true' : 'false');
+        metroToggleBtn.setAttribute('aria-expanded', metroState.open ? 'true' : 'false');
+        metroHeaderLabel.textContent = metroState.isPlaying ? `${metroState.bpm} BPM` : 'Metronome';
+        if (!metroState.isPlaying) {
+          metroHeaderDot.className = 'w-2 h-2 rounded-full bg-slate-300 transition-transform duration-75';
+          metroHeaderDot.style.transform = 'scale(1)';
+        }
+        metroPlayIcon.textContent = metroState.isPlaying ? '⏹' : '▶';
+        metroPlayLabel.textContent = metroState.isPlaying ? 'Stop' : 'Start';
+        metroPlayBtn.className = metroState.isPlaying
+          ? 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors whitespace-nowrap'
+          : 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition-colors whitespace-nowrap';
+      }
+
+      function setMetroBpm(val) {
+        const clamped = Math.max(30, Math.min(240, Math.round(Number(val) || 90)));
+        metroState.bpm = clamped;
+        metroBpmSlider.value = String(clamped);
+        metroBpmInput.value = String(clamped);
+        updateMetroHeader();
+        saveMetroPrefs();
+      }
+
+      function syncMetroControls() {
+        metroBpmSlider.value = String(metroState.bpm);
+        metroBpmInput.value = String(metroState.bpm);
+        metroMeterSel.value = metroState.meter;
+        metroSubdivSel.value = String(metroState.subdiv);
+        metroSoundSel.value = metroState.sound;
+        metroAccentChk.checked = metroState.accent;
+        metroSecAccentChk.checked = metroState.secondaryAccent;
+        metroVolSlider.value = String(Math.round(metroState.volume * 100));
+        // Disable extra subdivision for eighth-note compound/odd meters so timing stays intuitive
+        const cfg = METER_CONFIG[metroState.meter] || METER_CONFIG['4/4'];
+        if (cfg.unit === 'eighth') {
+          metroSubdivSel.value = '1';
+          metroState.subdiv = 1;
+          metroSubdivSel.disabled = true;
+        } else {
+          metroSubdivSel.disabled = false;
+        }
+        const hasSec = cfg.secondary.length > 0;
+        metroSecAccentChk.disabled = !hasSec;
+        metroSecAccentWrap.classList.toggle('opacity-40', !hasSec);
+        metroSecAccentWrap.classList.toggle('cursor-not-allowed', !hasSec);
+        renderMetroDots();
+        updateMetroHeader();
+      }
+
+      function getSubdivLabel(beatIdx, subIdx, subdiv) {
+        const b = beatIdx + 1;
+        if (subdiv === 1 || subIdx === 0) return String(b);
+        if (subdiv === 2) return `${b} &`;
+        if (subdiv === 3) return subIdx === 1 ? `${b} trip` : `${b} let`;
+        if (subdiv === 4) return `${b} ${['', 'e', '&', 'a'][subIdx]}`;
+        return String(b);
+      }
+
+      function flashMetroBeat(beatIdx, subIdx, isDownbeat, isSecondary, subdiv) {
+        if (typeof syncCh6OverlayBeat === 'function') syncCh6OverlayBeat(beatIdx, subIdx, subdiv);
+        const dots = metroDotsEl.querySelectorAll('.metro-dot');
+        const cfg = METER_CONFIG[metroState.meter] || METER_CONFIG['4/4'];
+        dots.forEach((d, idx) => {
+          const sec = metroState.secondaryAccent && cfg.secondary.includes(idx);
+          if (idx === beatIdx && subIdx === 0) {
+            d.className = 'metro-dot w-3 h-3 rounded-full border transition-transform duration-75 ' +
+              (idx === 0
+                ? 'bg-amber-500 border-amber-600'
+                : sec
+                  ? 'bg-sky-500 border-sky-600'
+                  : 'bg-emerald-500 border-emerald-600');
+            d.style.transform = 'scale(1.35)';
+          } else {
+            d.className = 'metro-dot w-3 h-3 rounded-full border transition-transform duration-75 ' +
+              (idx === 0
+                ? 'bg-amber-100 border-amber-400'
+                : sec
+                  ? 'bg-sky-100 border-sky-400'
+                  : 'bg-slate-100 border-slate-300');
+            d.style.transform = 'scale(1)';
+          }
+        });
+        metroCountEl.textContent = getSubdivLabel(beatIdx, subIdx, subdiv);
+        if (subIdx === 0) {
+          metroHeaderDot.className = 'w-2 h-2 rounded-full transition-transform duration-75 ' +
+            (isDownbeat ? 'bg-amber-500' : isSecondary ? 'bg-sky-500' : 'bg-emerald-500');
+          metroHeaderDot.style.transform = 'scale(1.35)';
+          setTimeout(() => {
+            if (metroState.isPlaying) metroHeaderDot.style.transform = 'scale(1)';
+          }, 90);
+        }
+      }
+
+      function scheduleMetroClick(time, tier) {
+        // tier: 'accent' | 'secondary' | 'beat' | 'sub'
+        const ctx = audioCtx;
+        if (!ctx || metroState.volume <= 0) return;
+
+        const baseGain = metroState.volume * (tier === 'accent' ? 0.45 : tier === 'secondary' ? 0.3 : tier === 'beat' ? 0.22 : 0.1);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        if (metroState.sound === 'wood') {
+          osc.type = 'triangle';
+          const freq = tier === 'accent' ? 1150 : tier === 'secondary' ? 900 : tier === 'beat' ? 760 : 540;
+          osc.frequency.setValueAtTime(freq, time);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.55, time + 0.035);
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(baseGain, time + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.048);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(time);
+          osc.stop(time + 0.055);
+        } else if (metroState.sound === 'tick') {
+          osc.type = 'sine';
+          const freq = tier === 'accent' ? 1500 : tier === 'secondary' ? 1150 : tier === 'beat' ? 950 : 680;
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(baseGain * 0.85, time + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.028);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(time);
+          osc.stop(time + 0.035);
+        } else {
+          osc.type = 'square';
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2200, time);
+          const freq = tier === 'accent' ? 880 : tier === 'secondary' ? 660 : tier === 'beat' ? 520 : 400;
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(baseGain * 0.55, time + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(time);
+          osc.stop(time + 0.06);
+        }
+      }
+
+      function advanceMetroNote() {
+        const cfg = METER_CONFIG[metroState.meter] || METER_CONFIG['4/4'];
+        const beatSec = cfg.unit === 'eighth' ? (60.0 / metroState.bpm) * 0.5 : (60.0 / metroState.bpm);
+        const stepSec = beatSec / metroState.subdiv;
+        metroState.nextNoteTime += stepSec;
+
+        metroState.currentSub += 1;
+        if (metroState.currentSub >= metroState.subdiv) {
+          metroState.currentSub = 0;
+          metroState.currentBeat = (metroState.currentBeat + 1) % cfg.beats;
+        }
+      }
+
+      function metroScheduler() {
+        if (!metroState.isPlaying) return;
+        const ctx = ensureMetroAudioCtx();
+        if (!ctx) return;
+        const lookaheadSec = 0.1;
+        const cfg = METER_CONFIG[metroState.meter] || METER_CONFIG['4/4'];
+
+        while (metroState.nextNoteTime < ctx.currentTime + lookaheadSec) {
+          const b = metroState.currentBeat;
+          const s = metroState.currentSub;
+          const isDown = b === 0 && s === 0;
+          const isSec = metroState.secondaryAccent && cfg.secondary.includes(b) && s === 0;
+          const tier = s !== 0 ? 'sub' : (isDown && metroState.accent) ? 'accent' : isSec ? 'secondary' : 'beat';
+
+          scheduleMetroClick(metroState.nextNoteTime, tier);
+
+          const delayMs = Math.max(0, (metroState.nextNoteTime - ctx.currentTime) * 1000);
+          const snapBeat = b;
+          const snapSub = s;
+          const snapSubdiv = metroState.subdiv;
+          setTimeout(() => {
+            if (metroState.isPlaying) flashMetroBeat(snapBeat, snapSub, isDown, isSec, snapSubdiv);
+          }, delayMs);
+
+          advanceMetroNote();
+        }
+        metroState.timerId = setTimeout(metroScheduler, 25);
+      }
+
+      function startMetronome() {
+        const ctx = ensureMetroAudioCtx();
+        if (!ctx) return;
+        if (metroState.timerId) clearTimeout(metroState.timerId);
+        metroState.isPlaying = true;
+        metroState.currentBeat = 0;
+        metroState.currentSub = 0;
+        metroState.nextNoteTime = ctx.currentTime + 0.04;
+        updateMetroHeader();
+        metroScheduler();
+      }
+
+      function stopMetronome() {
+        metroState.isPlaying = false;
+        if (metroState.timerId) {
+          clearTimeout(metroState.timerId);
+          metroState.timerId = null;
+        }
+        metroCountEl.textContent = '—';
+        renderMetroDots();
+        updateMetroHeader();
+      }
+
+      metroToggleBtn.addEventListener('click', () => {
+        metroState.open = !metroState.open;
+        metroDrawerEl.classList.toggle('hidden', !metroState.open);
+        updateMetroHeader();
+      });
+      metroCloseBtn.addEventListener('click', () => {
+        metroState.open = false;
+        metroDrawerEl.classList.add('hidden');
+        updateMetroHeader();
+      });
+      metroPlayBtn.addEventListener('click', () => {
+        if (metroState.isPlaying) stopMetronome();
+        else startMetronome();
+      });
+      metroBpmSlider.addEventListener('input', (e) => setMetroBpm(e.target.value));
+      metroBpmInput.addEventListener('change', (e) => setMetroBpm(e.target.value));
+      metroBpmDec.addEventListener('click', () => setMetroBpm(metroState.bpm - 1));
+      metroBpmInc.addEventListener('click', () => setMetroBpm(metroState.bpm + 1));
+
+      metroTapBtn.addEventListener('click', () => {
+        const now = performance.now();
+        if (metroState.tapTimes.length && now - metroState.tapTimes[metroState.tapTimes.length - 1] > 2200) {
+          metroState.tapTimes = [];
+        }
+        metroState.tapTimes.push(now);
+        if (metroState.tapTimes.length > 5) metroState.tapTimes.shift();
+        if (metroState.tapTimes.length >= 2) {
+          let sum = 0;
+          for (let i = 1; i < metroState.tapTimes.length; i++) {
+            sum += metroState.tapTimes[i] - metroState.tapTimes[i - 1];
+          }
+          const avgMs = sum / (metroState.tapTimes.length - 1);
+          if (avgMs > 0) setMetroBpm(60000 / avgMs);
+        }
+      });
+
+      metroMeterSel.addEventListener('change', (e) => {
+        metroState.meter = METER_CONFIG[e.target.value] ? e.target.value : '4/4';
+        metroState.currentBeat = 0;
+        metroState.currentSub = 0;
+        syncMetroControls();
+        saveMetroPrefs();
+      });
+      metroSubdivSel.addEventListener('change', (e) => {
+        metroState.subdiv = parseInt(e.target.value, 10) || 1;
+        metroState.currentSub = 0;
+        saveMetroPrefs();
+      });
+      metroSoundSel.addEventListener('change', (e) => {
+        metroState.sound = e.target.value;
+        saveMetroPrefs();
+      });
+      metroAccentChk.addEventListener('change', (e) => {
+        metroState.accent = e.target.checked;
+        saveMetroPrefs();
+      });
+      metroSecAccentChk.addEventListener('change', (e) => {
+        metroState.secondaryAccent = e.target.checked;
+        renderMetroDots();
+        saveMetroPrefs();
+      });
+      metroVolSlider.addEventListener('input', (e) => {
+        metroState.volume = Math.max(0, Math.min(1, Number(e.target.value) / 100));
+        saveMetroPrefs();
+      });
+
+      syncMetroControls();
+
+
+      // ==========================================
+      // CHAPTER 4 FLOATING INTERVALS OVERLAY
+      // ==========================================
+      // ================================================================
+      // CIRCLE OF FIFTHS: CHORD PROGRESSION & KEY ANALYZER
+      // ================================================================
+      const PROG_SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const PROG_FLATS  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+      const PROG_NOTE_MAP = {
+        'C': 0, 'B#': 0, 'C#': 1, 'DB': 1, 'D': 2, 'D#': 3, 'EB': 3,
+        'E': 4, 'FB': 4, 'F': 5, 'E#': 5, 'F#': 6, 'GB': 6, 'G': 7,
+        'G#': 8, 'AB': 8, 'A': 9, 'A#': 10, 'BB': 10, 'B': 11, 'CB': 11
+      };
+      // Map pitch class -> Circle of Fifths index (0=C, 1=G, 2=D, 3=A, 4=E, 5=B, 6=F#/Gb, 7=Db, 8=Ab, 9=Eb, 10=Bb, 11=F)
+      const PC_TO_COF_MAJ = { 0: 0, 7: 1, 2: 2, 9: 3, 4: 4, 11: 5, 6: 6, 1: 7, 8: 8, 3: 9, 10: 10, 5: 11 };
+      const PROG_FLAT_MAJ_KEYS = new Set([5, 10, 3, 8, 1, 6]); // F, Bb, Eb, Ab, Db, Gb
+
+      const cofProgState = {
+        wheelAddMode: false,
+        selectedKeyId: null, // e.g., "7-major" or "4-minor"
+        transposeSemi: 0,
+        capoFret: 0,
+      };
+
+      const cofProgInput = document.getElementById('cof-prog-input');
+      const cofProgResults = document.getElementById('cof-prog-results');
+      const cofProgWheelBtn = document.getElementById('cof-prog-wheel-mode-btn');
+      const cofProgBackBtn = document.getElementById('cof-prog-backspace-btn');
+      const cofProgClearBtn = document.getElementById('cof-prog-clear-btn');
+
+      function parseCofProgChord(raw) {
+        const clean = raw.trim().replace(/♭/g, 'b').replace(/♯/g, '#');
+        if (!clean) return null;
+        const m = clean.match(/^([A-Ga-g])([#b]?)(.*?)(?:\/([A-Ga-g][#b]?))?$/);
+        if (!m) return null;
+        const rootKey = (m[1].toUpperCase() + (m[2] || '')).toUpperCase();
+        const rootPc = PROG_NOTE_MAP[rootKey];
+        if (rootPc === undefined) return null;
+        const rawSuffix = (m[3] || '').trim();
+        const bassRaw = m[4] ? (m[4][0].toUpperCase() + (m[4][1] || '')) : null;
+        const bassPc = bassRaw ? PROG_NOTE_MAP[bassRaw.toUpperCase()] : null;
+
+        const sl = rawSuffix.toLowerCase();
+        let family = 'maj';
+        let isDom7 = false;
+        let isMaj7 = false;
+        let isMin7 = false;
+        if (sl.includes('m7b5') || sl.includes('ø')) {
+          family = 'dim';
+        } else if (sl.includes('dim') || sl.includes('°')) {
+          family = 'dim';
+        } else if (sl.includes('aug') || sl.includes('+')) {
+          family = 'aug';
+        } else if (sl.startsWith('sus')) {
+          family = 'sus';
+        } else if ((sl.startsWith('m') && !sl.startsWith('maj')) || sl.startsWith('-')) {
+          family = 'min';
+          if (sl.includes('7')) isMin7 = true;
+        } else {
+          family = 'maj';
+          if (sl.includes('maj7') || sl.includes('Δ')) isMaj7 = true;
+          else if (sl.includes('7') || sl.includes('9') || sl.includes('13')) isDom7 = true;
+        }
+        const dispRoot = m[1].toUpperCase() + (m[2] === 'b' ? '♭' : (m[2] || ''));
+        const dispBass = bassRaw ? '/' + bassRaw[0].toUpperCase() + (bassRaw[1] === 'b' ? '♭' : (bassRaw[1] || '')) : '';
+        return {
+          raw: dispRoot + rawSuffix.replace(/b/g, '♭') + dispBass,
+          rootPc,
+          suffix: rawSuffix,
+          family,
+          isDom7,
+          isMaj7,
+          isMin7,
+          bassPc,
+        };
+      }
+
+      function parseCofProgressionText(text) {
+        const tokens = text
+          .replace(/[|,–—→]+/g, ' ')
+          .replace(/\s+-\s+/g, ' ')
+          .split(/\s+/)
+          .filter(Boolean);
+        return tokens.map(parseCofProgChord).filter(Boolean);
+      }
+
+      function classifyChordInKey(chord, keyPc, mode) {
+        const diff = (chord.rootPc - keyPc + 12) % 12;
+        if (mode === 'major') {
+          const diatonic = {
+            0:  { roman: 'I',    exp: 'maj', fn: 'Tonic' },
+            2:  { roman: 'ii',   exp: 'min', fn: 'Subdominant' },
+            4:  { roman: 'iii',  exp: 'min', fn: 'Tonic' },
+            5:  { roman: 'IV',   exp: 'maj', fn: 'Subdominant' },
+            7:  { roman: 'V',    exp: 'maj', fn: 'Dominant' },
+            9:  { roman: 'vi',   exp: 'min', fn: 'Tonic' },
+            11: { roman: 'vii°', exp: 'dim', fn: 'Dominant' },
+          };
+          const d = diatonic[diff];
+          if (d && (chord.family === d.exp || (chord.family === 'sus' && (d.exp === 'maj' || d.exp === 'min')))) {
+            const suf = chord.isDom7 && diff === 7 ? '7' : chord.isMaj7 && (diff === 0 || diff === 5) ? 'maj7' : chord.isMin7 && d.exp === 'min' ? '7' : '';
+            return { status: 'diatonic', roman: d.roman + suf, badge: null, score: 10, degreeDiff: diff };
+          }
+          // Secondary dominants in Major
+          if (chord.family === 'maj') {
+            const secDoms = { 2: 'V/V', 4: 'V/vi', 9: 'V/ii', 11: 'V/iii', 0: 'V/IV' };
+            if (secDoms[diff] && (diff !== 0 || chord.isDom7)) {
+              return { status: 'secondary', roman: secDoms[diff].replace('V/', chord.isDom7 ? 'V7/' : 'V/'), badge: 'Sec. Dom', score: 3.5, degreeDiff: diff };
+            }
+          }
+          // Borrowed chords from parallel minor
+          const borrowed = {
+            '5-min':  { roman: 'iv',   badge: 'Borrowed' },
+            '10-maj': { roman: '♭VII', badge: 'Borrowed' },
+            '8-maj':  { roman: '♭VI',  badge: 'Borrowed' },
+            '3-maj':  { roman: '♭III', badge: 'Borrowed' },
+            '2-dim':  { roman: 'ii°',  badge: 'Borrowed' },
+          };
+          const b = borrowed[`${diff}-${chord.family}`];
+          if (b) return { status: 'borrowed', roman: b.roman, badge: b.badge, score: 2.5, degreeDiff: diff };
+          return { status: 'outside', roman: '?', badge: 'Outside', score: -2, degreeDiff: diff };
+        } else {
+          // Natural Minor (+ Harmonic Minor V / V7)
+          const diatonic = {
+            0:  { roman: 'i',   exp: 'min', fn: 'Tonic' },
+            2:  { roman: 'ii°', exp: 'dim', fn: 'Subdominant' },
+            3:  { roman: 'III', exp: 'maj', fn: 'Tonic' },
+            5:  { roman: 'iv',  exp: 'min', fn: 'Subdominant' },
+            7:  { roman: 'v',   exp: 'min', fn: 'Dominant' },
+            8:  { roman: 'VI',  exp: 'maj', fn: 'Subdominant' },
+            10: { roman: 'VII', exp: 'maj', fn: 'Dominant' },
+          };
+          const d = diatonic[diff];
+          if (d && (chord.family === d.exp || (chord.family === 'sus' && (d.exp === 'maj' || d.exp === 'min')))) {
+            return { status: 'diatonic', roman: d.roman, badge: null, score: 10, degreeDiff: diff };
+          }
+          if (diff === 7 && chord.family === 'maj') {
+            return { status: 'harmonic', roman: chord.isDom7 ? 'V7' : 'V', badge: 'Harm. Min', score: 9.2, degreeDiff: diff };
+          }
+          if (diff === 5 && chord.family === 'maj') {
+            return { status: 'borrowed', roman: 'IV', badge: 'Dorian', score: 3, degreeDiff: diff };
+          }
+          if (diff === 0 && chord.family === 'maj') {
+            return { status: 'borrowed', roman: 'I', badge: 'Picardy / Parallel', score: 2.5, degreeDiff: diff };
+          }
+          if (diff === 2 && chord.family === 'maj') {
+            return { status: 'secondary', roman: chord.isDom7 ? 'V7/V' : 'V/V', badge: 'Sec. Dom', score: 3, degreeDiff: diff };
+          }
+          if (diff === 1 && chord.family === 'maj') {
+            return { status: 'borrowed', roman: '♭II', badge: 'Neapolitan', score: 2, degreeDiff: diff };
+          }
+          return { status: 'outside', roman: '?', badge: 'Outside', score: -2, degreeDiff: diff };
+        }
+      }
+
+      function analyzeCofProgression(chords) {
+        const candidates = [];
+        for (let keyPc = 0; keyPc < 12; keyPc++) {
+          for (const mode of ['major', 'minor']) {
+            const relMajPc = mode === 'minor' ? (keyPc + 3) % 12 : keyPc;
+            const useFlats = PROG_FLAT_MAJ_KEYS.has(relMajPc);
+            const arr = useFlats ? PROG_FLATS : PROG_SHARPS;
+            const label = `${arr[keyPc]} ${mode === 'major' ? 'Major' : 'Minor'}`;
+            const cofIdx = PC_TO_COF_MAJ[relMajPc];
+
+            const analyses = chords.map((ch) => classifyChordInKey(ch, keyPc, mode));
+            let score = analyses.reduce((sum, a) => sum + a.score, 0);
+            const diatonicCount = analyses.filter((a) => a.status === 'diatonic' || a.status === 'harmonic').length;
+            const fitPct = Math.round((diatonicCount / chords.length) * 100);
+
+            // Tonal center heuristics
+            if (analyses[0].degreeDiff === 0 && analyses[0].status === 'diatonic') score += 3.5;
+            if (analyses[analyses.length - 1].degreeDiff === 0 && analyses[analyses.length - 1].status === 'diatonic') score += 2.5;
+            for (let i = 0; i < analyses.length - 1; i++) {
+              if (analyses[i].degreeDiff === 7 && (analyses[i].status === 'diatonic' || analyses[i].status === 'harmonic') &&
+                  analyses[i + 1].degreeDiff === 0 && analyses[i + 1].status === 'diatonic') {
+                score += 2.2;
+              }
+            }
+
+            candidates.push({
+              id: `${keyPc}-${mode}`,
+              keyPc,
+              mode,
+              relMajPc,
+              cofIdx,
+              useFlats,
+              label,
+              fitPct,
+              diatonicCount,
+              score,
+              analyses,
+            });
+          }
+        }
+        candidates.sort((a, b) => b.score - a.score || b.fitPct - a.fitPct);
+        return candidates.slice(0, 6);
+      }
+
+      function transposeCofProgChord(chord, semiDelta, useFlats) {
+        const arr = useFlats ? PROG_FLATS : PROG_SHARPS;
+        const newRoot = arr[(chord.rootPc + semiDelta + 120) % 12];
+        const newBass = chord.bassPc !== null ? '/' + arr[(chord.bassPc + semiDelta + 120) % 12] : '';
+        return newRoot + chord.suffix.replace(/b/g, '♭') + newBass;
+      }
+
+      function buildKeySuggestions(cand, chords) {
+        const arr = cand.useFlats ? PROG_FLATS : PROG_SHARPS;
+        const usedKeys = new Set(chords.map((c) => `${c.rootPc}-${c.family}`));
+        const groups = { tonic: [], subdominant: [], dominant: [] };
+
+        if (cand.mode === 'major') {
+          const defs = [
+            { diff: 0,  q: '',  fam: 'maj', rom: 'I',    g: 'tonic' },
+            { diff: 9,  q: 'm', fam: 'min', rom: 'vi',   g: 'tonic' },
+            { diff: 4,  q: 'm', fam: 'min', rom: 'iii',  g: 'tonic' },
+            { diff: 5,  q: '',  fam: 'maj', rom: 'IV',   g: 'subdominant' },
+            { diff: 2,  q: 'm', fam: 'min', rom: 'ii',   g: 'subdominant' },
+            { diff: 7,  q: '',  fam: 'maj', rom: 'V',    g: 'dominant' },
+            { diff: 11, q: '°', fam: 'dim', rom: 'vii°', g: 'dominant' },
+          ];
+          defs.forEach((d) => {
+            const pc = (cand.keyPc + d.diff) % 12;
+            if (!usedKeys.has(`${pc}-${d.fam}`)) {
+              groups[d.g].push({ name: `${arr[pc]}${d.q}`, roman: d.rom });
+            }
+          });
+        } else {
+          const defs = [
+            { diff: 0,  q: 'm', fam: 'min', rom: 'i',   g: 'tonic' },
+            { diff: 3,  q: '',  fam: 'maj', rom: 'III', g: 'tonic' },
+            { diff: 8,  q: '',  fam: 'maj', rom: 'VI',  g: 'tonic' },
+            { diff: 5,  q: 'm', fam: 'min', rom: 'iv',  g: 'subdominant' },
+            { diff: 2,  q: '°', fam: 'dim', rom: 'ii°', g: 'subdominant' },
+            { diff: 7,  q: 'm', fam: 'min', rom: 'v',   g: 'dominant' },
+            { diff: 10, q: '',  fam: 'maj', rom: 'VII', g: 'dominant' },
+          ];
+          defs.forEach((d) => {
+            const pc = (cand.keyPc + d.diff) % 12;
+            if (!usedKeys.has(`${pc}-${d.fam}`)) {
+              groups[d.g].push({ name: `${arr[pc]}${d.q}`, roman: d.rom });
+            }
+          });
+        }
+
+        // Classic guitar-friendly color / borrowed chords
+        const colorChords = cand.mode === 'major'
+          ? [
+              { name: `${arr[(cand.keyPc + 5) % 12]}m`,  tag: 'iv (Parallel Minor)' },
+              { name: `${arr[(cand.keyPc + 10) % 12]}`,  tag: '♭VII (Rock Borrowed)' },
+              { name: `${arr[(cand.keyPc + 4) % 12]}7`,  tag: 'V7/vi (Sec. Dom)' },
+              { name: `${arr[(cand.keyPc + 2) % 12]}7`,  tag: 'V7/V (Sec. Dom)' },
+            ]
+          : [
+              { name: `${arr[(cand.keyPc + 7) % 12]}7`,  tag: 'V7 (Harmonic Minor)' },
+              { name: `${arr[(cand.keyPc + 5) % 12]}`,   tag: 'IV (Dorian Lift)' },
+              { name: `${PROG_FLATS[(cand.keyPc + 1) % 12]}`, tag: '♭II (Phrygian Color)' },
+            ];
+
+        // Recommended soloing / melody scales
+        const rootN = arr[cand.keyPc];
+        const scales = [];
+        if (cand.mode === 'major') {
+          const relMinN = arr[(cand.keyPc + 9) % 12];
+          scales.push(`${rootN} Major Pentatonic`, `${rootN} Major (Ionian)`, `${relMinN} Minor Pentatonic (relative)`);
+          const hasFlat7 = cand.analyses.some((a) => a.roman === '♭VII' || (a.degreeDiff === 0 && a.status === 'secondary'));
+          if (hasFlat7) scales.push(`${rootN} Mixolydian (fits ♭7 color)`);
+        } else {
+          scales.push(`${rootN} Minor Pentatonic`, `${rootN} Blues`, `${rootN} Natural Minor (Aeolian)`);
+          if (cand.analyses.some((a) => a.status === 'harmonic')) scales.push(`${rootN} Harmonic Minor (fits V/V7)`);
+          if (cand.analyses.some((a) => a.badge === 'Dorian')) scales.push(`${rootN} Dorian (fits major IV)`);
+        }
+
+        return { groups, colorChords, scales };
+      }
+
+      function appendCofProgChord(chordStr) {
+        if (!cofProgInput) return;
+        const cur = cofProgInput.value.trim();
+        cofProgInput.value = cur ? `${cur} ${chordStr}` : chordStr;
+        renderCofProgAnalyzer();
+      }
+
+      function renderCofProgAnalyzer() {
+        if (!cofProgInput || !cofProgResults) return;
+        const chords = parseCofProgressionText(cofProgInput.value);
+        if (chords.length === 0) {
+          cofProgState.selectedKeyId = null;
+          cofProgResults.innerHTML = `
+            <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 text-xs sm:text-sm text-slate-500 text-center">
+              Enter 2 or more chords above (or switch <strong>Wheel Click</strong> to <strong>Add Chord</strong> and click wedges on the Circle of Fifths) to analyze its key, Roman numerals, next-chord ideas, and capo transpositions.
+            </div>`;
+          return;
+        }
+
+        const ranked = analyzeCofProgression(chords);
+        let activeCand = ranked.find((c) => c.id === cofProgState.selectedKeyId) || ranked[0];
+        cofProgState.selectedKeyId = activeCand.id;
+
+        const { groups, colorChords, scales } = buildKeySuggestions(activeCand, chords);
+
+        // Transposed & Capo progressions
+        const transKeyPc = (activeCand.keyPc + cofProgState.transposeSemi + 120) % 12;
+        const transRelMaj = activeCand.mode === 'minor' ? (transKeyPc + 3) % 12 : transKeyPc;
+        const transFlats = PROG_FLAT_MAJ_KEYS.has(transRelMaj);
+        const transposedList = chords.map((c) => transposeCofProgChord(c, cofProgState.transposeSemi, transFlats));
+
+        const capoKeyPc = (activeCand.keyPc - cofProgState.capoFret + 120) % 12;
+        const capoRelMaj = activeCand.mode === 'minor' ? (capoKeyPc + 3) % 12 : capoKeyPc;
+        const capoFlats = PROG_FLAT_MAJ_KEYS.has(capoRelMaj);
+        const capoList = chords.map((c) => transposeCofProgChord(c, -cofProgState.capoFret, capoFlats));
+        const capoKeyLabel = `${(capoFlats ? PROG_FLATS : PROG_SHARPS)[capoKeyPc]} ${activeCand.mode === 'major' ? 'Major' : 'Minor'} shapes`;
+
+        const renderGroupChips = (title, items, toneCls) => {
+          if (!items.length) return `<div class="text-[11px] text-slate-400 italic">All ${title.toLowerCase()} chords used</div>`;
+          return items.map((it) => `
+            <button type="button" data-prog-add="${it.name}" class="cof-prog-add-chip inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-semibold transition-colors ${toneCls}" title="Click to append ${it.name} to progression">
+              <span>${it.name}</span><span class="text-[10px] opacity-75">(${it.roman})</span>
+            </button>`).join('');
+        };
+
+        cofProgResults.innerHTML = `
+          <!-- 1. Ranked Key Matches -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Ranked Key Matches (click to sync Circle of Fifths)</span>
+              <span class="text-[11px] text-slate-500">${chords.length} chord${chords.length === 1 ? '' : 's'} parsed</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${ranked.map((c, idx) => {
+                const isSel = c.id === activeCand.id;
+                const cls = isSel
+                  ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50 hover:border-amber-300';
+                return `
+                  <button type="button" data-prog-key-id="${c.id}" class="cof-prog-key-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${cls}">
+                    <span>${idx === 0 ? '★ ' : ''}${c.label}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isSel ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-700'}">${c.fitPct}%</span>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 2. Roman Numeral Translation -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Roman Numerals in ${activeCand.label}</div>
+            <div class="flex flex-wrap gap-2">
+              ${chords.map((ch, idx) => {
+                const a = activeCand.analyses[idx];
+                const cardCls = a.status === 'diatonic'
+                  ? 'border-emerald-200 bg-emerald-50/60 text-emerald-900'
+                  : a.status === 'harmonic'
+                    ? 'border-sky-200 bg-sky-50/70 text-sky-900'
+                    : a.status === 'secondary' || a.status === 'borrowed'
+                      ? 'border-amber-300 bg-amber-50/80 text-amber-900'
+                      : 'border-rose-200 bg-rose-50/70 text-rose-900';
+                return `
+                  <div class="rounded-xl border px-3 py-2 text-center min-w-[4.5rem] ${cardCls}">
+                    <div class="text-sm font-extrabold">${ch.raw}</div>
+                    <div class="text-xs font-bold mt-0.5">${a.roman}</div>
+                    ${a.badge ? `<div class="text-[10px] font-semibold opacity-80 mt-0.5">${a.badge}</div>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 3. Next-Chord Suggestions & Soloing Scales -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <div class="lg:col-span-7 rounded-xl border border-slate-200 bg-slate-50/60 p-3 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Unused Diatonic Chords in ${activeCand.label} (click to add)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="space-y-1">
+                  <div class="text-[11px] font-bold text-emerald-800">Home (Tonic)</div>
+                  <div class="flex flex-wrap gap-1">${renderGroupChips('Tonic', groups.tonic, 'border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-900')}</div>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-[11px] font-bold text-sky-800">Movement (Subdom.)</div>
+                  <div class="flex flex-wrap gap-1">${renderGroupChips('Subdominant', groups.subdominant, 'border-sky-200 bg-white hover:bg-sky-50 text-sky-900')}</div>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-[11px] font-bold text-amber-800">Tension (Dominant)</div>
+                  <div class="flex flex-wrap gap-1">${renderGroupChips('Dominant', groups.dominant, 'border-amber-200 bg-white hover:bg-amber-50 text-amber-900')}</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-200 space-y-1">
+                <div class="text-[11px] font-bold text-indigo-800">Color / Borrowed Ideas</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${colorChords.map((cc) => `
+                    <button type="button" data-prog-add="${cc.name}" class="cof-prog-add-chip inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-indigo-200 bg-white hover:bg-indigo-50 text-xs font-semibold text-indigo-900 transition-colors">
+                      <span>${cc.name}</span><span class="text-[10px] opacity-75">${cc.tag}</span>
+                    </button>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-slate-50/60 p-3 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Recommended Soloing &amp; Melody Scales</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${scales.map((sc) => `<span class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800">${sc}</span>`).join('')}
+              </div>
+
+              <!-- 4. Transpose & Capo Converter -->
+              <div class="pt-2 border-t border-slate-200 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Transpose &amp; Capo</span>
+                  <div class="inline-flex items-center gap-1">
+                    <button id="cof-prog-trans-down" type="button" class="w-6 h-6 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700">−</button>
+                    <span class="px-1.5 text-xs font-bold tabular-nums text-slate-800">${cofProgState.transposeSemi > 0 ? '+' : ''}${cofProgState.transposeSemi} st</span>
+                    <button id="cof-prog-trans-up" type="button" class="w-6 h-6 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700">+</button>
+                    ${cofProgState.transposeSemi !== 0 ? '<button id="cof-prog-trans-apply" type="button" class="ml-1 px-2 h-6 rounded-md bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold">Apply</button>' : ''}
+                  </div>
+                </div>
+                ${cofProgState.transposeSemi !== 0 ? `<div class="rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-xs font-bold text-amber-900">Transposed: ${transposedList.join(' – ')}</div>` : ''}
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <label for="cof-prog-capo-sel" class="text-[11px] font-bold text-slate-600">Capo Converter:</label>
+                  <select id="cof-prog-capo-sel" class="h-7 px-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    ${[0,1,2,3,4,5,6,7].map((f) => `<option value="${f}" ${f === cofProgState.capoFret ? 'selected' : ''}>${f === 0 ? 'No Capo (0)' : 'Capo Fret ' + f}</option>`).join('')}
+                  </select>
+                </div>
+                <div id="cof-prog-capo-out" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700">
+                  ${cofProgState.capoFret > 0
+                    ? `<strong>Capo ${cofProgState.capoFret}</strong> (${capoKeyLabel}): <span class="font-extrabold text-indigo-800">${capoList.join(' – ')}</span>`
+                    : `Open position: <span class="font-bold text-slate-900">${chords.map((c) => c.raw).join(' – ')}</span>`}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Wire dynamic buttons inside results
+        cofProgResults.querySelectorAll('.cof-prog-key-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const kid = btn.dataset.progKeyId;
+            const chosen = ranked.find((r) => r.id === kid);
+            if (!chosen) return;
+            cofProgState.selectedKeyId = chosen.id;
+            state.cofSelectedIdx = chosen.cofIdx;
+            state.cofMode = chosen.mode;
+            renderCofAll();
+            renderCofProgAnalyzer();
+          });
+        });
+
+        cofProgResults.querySelectorAll('.cof-prog-add-chip').forEach((btn) => {
+          btn.addEventListener('click', () => appendCofProgChord(btn.dataset.progAdd));
+        });
+
+        const tDown = document.getElementById('cof-prog-trans-down');
+        const tUp = document.getElementById('cof-prog-trans-up');
+        const tApply = document.getElementById('cof-prog-trans-apply');
+        const cSel = document.getElementById('cof-prog-capo-sel');
+        if (tDown) tDown.addEventListener('click', () => { cofProgState.transposeSemi = Math.max(-11, cofProgState.transposeSemi - 1); renderCofProgAnalyzer(); });
+        if (tUp) tUp.addEventListener('click', () => { cofProgState.transposeSemi = Math.min(11, cofProgState.transposeSemi + 1); renderCofProgAnalyzer(); });
+        if (tApply) tApply.addEventListener('click', () => {
+          cofProgInput.value = transposedList.join(' ');
+          cofProgState.transposeSemi = 0;
+          cofProgState.selectedKeyId = null;
+          renderCofProgAnalyzer();
+        });
+        if (cSel) cSel.addEventListener('change', (e) => {
+          cofProgState.capoFret = parseInt(e.target.value, 10) || 0;
+          renderCofProgAnalyzer();
+        });
+      }
+
+      if (cofProgInput) cofProgInput.addEventListener('input', () => { cofProgState.selectedKeyId = null; renderCofProgAnalyzer(); });
+      if (cofProgWheelBtn) {
+        cofProgWheelBtn.addEventListener('click', () => {
+          cofProgState.wheelAddMode = !cofProgState.wheelAddMode;
+          cofProgWheelBtn.setAttribute('aria-pressed', String(cofProgState.wheelAddMode));
+          cofProgWheelBtn.textContent = cofProgState.wheelAddMode ? 'Wheel Click: Add Chord ✓' : 'Wheel Click: Select Key';
+          cofProgWheelBtn.className = cofProgState.wheelAddMode
+            ? 'px-2.5 py-1.5 rounded-xl border border-amber-500 bg-amber-600 text-white text-xs font-semibold transition-colors shadow-sm'
+            : 'px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors';
+        });
+      }
+      if (cofProgBackBtn) {
+        cofProgBackBtn.addEventListener('click', () => {
+          if (!cofProgInput) return;
+          const parts = cofProgInput.value.trim().split(/\s+/).filter(Boolean);
+          parts.pop();
+          cofProgInput.value = parts.join(' ');
+          cofProgState.selectedKeyId = null;
+          renderCofProgAnalyzer();
+        });
+      }
+      if (cofProgClearBtn) {
+        cofProgClearBtn.addEventListener('click', () => {
+          if (!cofProgInput) return;
+          cofProgInput.value = '';
+          cofProgState.selectedKeyId = null;
+          cofProgState.transposeSemi = 0;
+          cofProgState.capoFret = 0;
+          renderCofProgAnalyzer();
+        });
+      }
+
+      // ================================================================
+      // CHAPTER 1 OVERLAY: CHROMATIC 12-FRET STRIP
+      // ================================================================
+      const CH1_SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const CH1_FLATS  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+      const ch1OvState = { open: false, strVal: '0', useFlats: false };
+      const ch1PageEl = document.getElementById('theory-page-0');
+      const ch1OvEl = document.getElementById('ch1-chromatic-overlay');
+      const ch1ToggleBtn = document.getElementById('ch1-overlay-toggle-btn');
+      const ch1ToggleLbl = document.getElementById('ch1-overlay-toggle-label');
+      const ch1StrSel = document.getElementById('ch1-ov-string');
+      const ch1AccBtn = document.getElementById('ch1-ov-acc-btn');
+      const ch1CloseBtn = document.getElementById('ch1-ov-close-btn');
+      const ch1Summary = document.getElementById('ch1-ov-summary');
+      const ch1Tbody = document.getElementById('ch1-ov-tbody');
+
+      function syncCh1OverlayVisibility() {
+        const onCh1 = state.activeTab === 'theory' && state.theoryPage === 0;
+        const vis = ch1OvState.open && onCh1;
+        if (ch1OvEl) ch1OvEl.classList.toggle('hidden', !vis);
+        if (ch1PageEl) ch1PageEl.classList.toggle('ch-overlay-open', vis);
+        if (ch1ToggleBtn) ch1ToggleBtn.setAttribute('aria-pressed', String(ch1OvState.open));
+        if (ch1ToggleLbl) ch1ToggleLbl.textContent = ch1OvState.open ? 'Hide 12-Fret Chromatic Overlay' : 'Show 12-Fret Chromatic Overlay';
+      }
+
+      function renderCh1Overlay() {
+        if (!ch1Tbody) return;
+        const openPc = parseInt(ch1OvState.strVal, 10) || 0;
+        const arr = ch1OvState.useFlats ? CH1_FLATS : CH1_SHARPS;
+        if (ch1AccBtn) ch1AccBtn.textContent = ch1OvState.useFlats ? '# / ♭: Flats' : '# / ♭: Sharps';
+        const strLabel = ch1StrSel ? ch1StrSel.options[ch1StrSel.selectedIndex].text : 'Chromatic';
+        if (ch1Summary) ch1Summary.textContent = `${strLabel} • Fret 0 & 12 = Octave (amber) • Natural half steps E–F & B–C highlighted in rose`;
+
+        const fretRow = document.createElement('tr');
+        fretRow.className = 'border-b border-slate-200';
+        const fHdr = document.createElement('th');
+        fHdr.scope = 'row';
+        fHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        fHdr.textContent = ch1OvState.strVal === '0' ? 'Step' : 'Fret';
+        fretRow.appendChild(fHdr);
+
+        const noteRow = document.createElement('tr');
+        const nHdr = document.createElement('th');
+        nHdr.scope = 'row';
+        nHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        nHdr.textContent = 'Note';
+        noteRow.appendChild(nHdr);
+
+        for (let f = 0; f <= 12; f++) {
+          const pc = (openPc + f) % 12;
+          const isOct = f === 0 || f === 12;
+          const isNatHalf = pc === 4 || pc === 5 || pc === 11 || pc === 0; // E, F, B, C
+          const cls = isOct
+            ? 'bg-amber-100 text-amber-900 font-extrabold'
+            : isNatHalf
+              ? 'ch1-halfstep-cell font-bold'
+              : 'text-slate-700 font-medium';
+
+          const tdF = document.createElement('td');
+          tdF.className = `py-1.5 px-1.5 border-r last:border-r-0 border-slate-200 ${cls}`;
+          tdF.textContent = String(f);
+          fretRow.appendChild(tdF);
+
+          const tdN = document.createElement('td');
+          tdN.className = `py-1.5 px-1.5 border-r last:border-r-0 border-slate-200 ${cls}`;
+          tdN.textContent = arr[pc];
+          noteRow.appendChild(tdN);
+        }
+        ch1Tbody.innerHTML = '';
+        ch1Tbody.appendChild(fretRow);
+        ch1Tbody.appendChild(noteRow);
+      }
+
+      if (ch1ToggleBtn) ch1ToggleBtn.addEventListener('click', () => { ch1OvState.open = !ch1OvState.open; renderCh1Overlay(); syncCh1OverlayVisibility(); });
+      if (ch1CloseBtn) ch1CloseBtn.addEventListener('click', () => { ch1OvState.open = false; syncCh1OverlayVisibility(); });
+      if (ch1StrSel) ch1StrSel.addEventListener('change', (e) => { ch1OvState.strVal = e.target.value; renderCh1Overlay(); });
+      if (ch1AccBtn) ch1AccBtn.addEventListener('click', () => { ch1OvState.useFlats = !ch1OvState.useFlats; renderCh1Overlay(); });
+
+      // ================================================================
+      // CHAPTER 2 OVERLAY: INTERVAL DISTANCE & INVERSION CALCULATOR
+      // ================================================================
+      const CH2_IV_DATA = [
+        { name: 'Perfect Unison', short: 'P1', cat: 'Perfect Consonance', invSemi: 12, invShort: 'P8', invName: 'Perfect Octave' },
+        { name: 'Minor 2nd',      short: 'm2', cat: 'Sharp Dissonance',   invSemi: 11, invShort: 'M7', invName: 'Major 7th' },
+        { name: 'Major 2nd',      short: 'M2', cat: 'Mild Dissonance',    invSemi: 10, invShort: 'm7', invName: 'Minor 7th' },
+        { name: 'Minor 3rd',      short: 'm3', cat: 'Imperfect Consonance', invSemi: 9, invShort: 'M6', invName: 'Major 6th' },
+        { name: 'Major 3rd',      short: 'M3', cat: 'Imperfect Consonance', invSemi: 8, invShort: 'm6', invName: 'Minor 6th' },
+        { name: 'Perfect 4th',    short: 'P4', cat: 'Perfect Consonance', invSemi: 7,  invShort: 'P5', invName: 'Perfect 5th' },
+        { name: 'Tritone (d5/A4)',short: 'TT', cat: 'High Tension / Dissonance', invSemi: 6, invShort: 'TT', invName: 'Tritone (self-inverting)' },
+        { name: 'Perfect 5th',    short: 'P5', cat: 'Perfect Consonance', invSemi: 5,  invShort: 'P4', invName: 'Perfect 4th' },
+        { name: 'Minor 6th',      short: 'm6', cat: 'Imperfect Consonance', invSemi: 4, invShort: 'M3', invName: 'Major 3rd' },
+        { name: 'Major 6th',      short: 'M6', cat: 'Imperfect Consonance', invSemi: 3, invShort: 'm3', invName: 'Minor 3rd' },
+        { name: 'Minor 7th',      short: 'm7', cat: 'Mild Dissonance',    invSemi: 2,  invShort: 'M2', invName: 'Major 2nd' },
+        { name: 'Major 7th',      short: 'M7', cat: 'Sharp Dissonance',   invSemi: 1,  invShort: 'm2', invName: 'Minor 2nd' },
+        { name: 'Perfect Octave', short: 'P8', cat: 'Perfect Consonance', invSemi: 0,  invShort: 'P1', invName: 'Perfect Unison' },
+      ];
+      const ch2OvState = { open: false, fromPc: 0, semi: 4, useFlats: false };
+      const ch2PageEl = document.getElementById('theory-page-1');
+      const ch2OvEl = document.getElementById('ch2-interval-overlay');
+      const ch2ToggleBtn = document.getElementById('ch2-overlay-toggle-btn');
+      const ch2ToggleLbl = document.getElementById('ch2-overlay-toggle-label');
+      const ch2FromSel = document.getElementById('ch2-ov-from');
+      const ch2ToSel = document.getElementById('ch2-ov-to');
+      const ch2SemiSel = document.getElementById('ch2-ov-semi');
+      const ch2AccBtn = document.getElementById('ch2-ov-acc-btn');
+      const ch2CloseBtn = document.getElementById('ch2-ov-close-btn');
+      const ch2CardsEl = document.getElementById('ch2-ov-cards');
+
+      function syncCh2OverlayVisibility() {
+        const onCh2 = state.activeTab === 'theory' && state.theoryPage === 1;
+        const vis = ch2OvState.open && onCh2;
+        if (ch2OvEl) ch2OvEl.classList.toggle('hidden', !vis);
+        if (ch2PageEl) ch2PageEl.classList.toggle('ch-overlay-open', vis);
+        if (ch2ToggleBtn) ch2ToggleBtn.setAttribute('aria-pressed', String(ch2OvState.open));
+        if (ch2ToggleLbl) ch2ToggleLbl.textContent = ch2OvState.open ? 'Hide Interval & Inversion Overlay' : 'Show Interval & Inversion Overlay';
+      }
+
+      function renderCh2Overlay() {
+        if (!ch2CardsEl) return;
+        const arr = ch2OvState.useFlats ? CH1_FLATS : CH1_SHARPS;
+        const toPc = (ch2OvState.fromPc + ch2OvState.semi) % 12;
+        const fromN = arr[ch2OvState.fromPc];
+        const toN = arr[toPc];
+        const info = CH2_IV_DATA[ch2OvState.semi] || CH2_IV_DATA[0];
+        if (ch2AccBtn) ch2AccBtn.textContent = ch2OvState.useFlats ? '# / ♭: Flats' : '# / ♭: Sharps';
+        if (ch2FromSel) ch2FromSel.value = String(ch2OvState.fromPc);
+        if (ch2ToSel) ch2ToSel.value = String(toPc);
+        if (ch2SemiSel) ch2SemiSel.value = String(ch2OvState.semi);
+
+        const stepsTxt = ch2OvState.semi === 1 ? '1 half step' : (ch2OvState.semi % 2 === 0 ? `${ch2OvState.semi / 2} whole steps` : `${Math.floor(ch2OvState.semi / 2)}W + 1H`);
+        ch2CardsEl.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Interval (${fromN} → ${toN})</div>
+            <div class="text-sm font-extrabold text-amber-800 mt-0.5">${info.name} <span class="text-xs font-bold text-slate-500">(${info.short})</span></div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Distance</div>
+            <div class="text-sm font-extrabold text-slate-800 mt-0.5">${ch2OvState.semi} semitone${ch2OvState.semi === 1 ? '' : 's'}</div>
+            <div class="text-[11px] text-slate-500">${stepsTxt}</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Sound Category</div>
+            <div class="text-xs font-bold text-emerald-800 mt-1">${info.cat}</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Rule of 9 Inversion (${toN} → ${fromN})</div>
+            <div class="text-xs font-extrabold text-indigo-700 mt-0.5">${info.short} ↔ ${info.invShort} (${info.invSemi} st)</div>
+            <div class="text-[11px] text-slate-500">${info.invName}</div>
+          </div>
+        `;
+      }
+
+      if (ch2ToggleBtn) ch2ToggleBtn.addEventListener('click', () => { ch2OvState.open = !ch2OvState.open; renderCh2Overlay(); syncCh2OverlayVisibility(); });
+      if (ch2CloseBtn) ch2CloseBtn.addEventListener('click', () => { ch2OvState.open = false; syncCh2OverlayVisibility(); });
+      if (ch2FromSel) ch2FromSel.addEventListener('change', (e) => { ch2OvState.fromPc = parseInt(e.target.value, 10) || 0; renderCh2Overlay(); });
+      if (ch2ToSel) ch2ToSel.addEventListener('change', (e) => {
+        const toPc = parseInt(e.target.value, 10) || 0;
+        ch2OvState.semi = (toPc - ch2OvState.fromPc + 12) % 12;
+        renderCh2Overlay();
+      });
+      if (ch2SemiSel) ch2SemiSel.addEventListener('change', (e) => { ch2OvState.semi = parseInt(e.target.value, 10) || 0; renderCh2Overlay(); });
+      if (ch2AccBtn) ch2AccBtn.addEventListener('click', () => { ch2OvState.useFlats = !ch2OvState.useFlats; renderCh2Overlay(); });
+
+      // ================================================================
+      // CHAPTER 5 OVERLAY: DIATONIC KEY & CAPO STRIP
+      // ================================================================
+      const CH5_KEY_SIGS = {
+        0:  { sig: '0 sharps / flats', flats: false },
+        7:  { sig: '1 sharp (F#)', flats: false },
+        2:  { sig: '2 sharps (F#, C#)', flats: false },
+        9:  { sig: '3 sharps (F#, C#, G#)', flats: false },
+        4:  { sig: '4 sharps (F#, C#, G#, D#)', flats: false },
+        11: { sig: '5 sharps (F#, C#, G#, D#, A#)', flats: false },
+        6:  { sig: '6 sharps / 6 flats', flats: false },
+        1:  { sig: '5 flats (B♭, E♭, A♭, D♭, G♭)', flats: true },
+        8:  { sig: '4 flats (B♭, E♭, A♭, D♭)', flats: true },
+        3:  { sig: '3 flats (B♭, E♭, A♭)', flats: true },
+        10: { sig: '2 flats (B♭, E♭)', flats: true },
+        5:  { sig: '1 flat (B♭)', flats: true },
+      };
+      const ch5OvState = { open: false, keyPc: 0, mode: 'major', capo: 0 };
+      const ch5PageEl = document.getElementById('theory-page-4');
+      const ch5OvEl = document.getElementById('ch5-keys-overlay');
+      const ch5ToggleBtn = document.getElementById('ch5-overlay-toggle-btn');
+      const ch5ToggleLbl = document.getElementById('ch5-overlay-toggle-label');
+      const ch5KeySel = document.getElementById('ch5-ov-key');
+      const ch5ModeSel = document.getElementById('ch5-ov-mode');
+      const ch5CapoSel = document.getElementById('ch5-ov-capo');
+      const ch5CloseBtn = document.getElementById('ch5-ov-close-btn');
+      const ch5Summary = document.getElementById('ch5-ov-summary');
+      const ch5Tbody = document.getElementById('ch5-ov-tbody');
+
+      function syncCh5OverlayVisibility() {
+        const onCh5 = state.activeTab === 'theory' && state.theoryPage === 4;
+        const vis = ch5OvState.open && onCh5;
+        if (ch5OvEl) ch5OvEl.classList.toggle('hidden', !vis);
+        if (ch5PageEl) ch5PageEl.classList.toggle('ch-overlay-open', vis);
+        if (ch5ToggleBtn) ch5ToggleBtn.setAttribute('aria-pressed', String(ch5OvState.open));
+        if (ch5ToggleLbl) ch5ToggleLbl.textContent = ch5OvState.open ? 'Hide Diatonic Key & Capo Overlay' : 'Show Diatonic Key & Capo Overlay';
+      }
+
+      function renderCh5Overlay() {
+        if (!ch5Tbody) return;
+        const isMin = ch5OvState.mode === 'minor';
+        const relMajPc = isMin ? (ch5OvState.keyPc + 3) % 12 : ch5OvState.keyPc;
+        const sigInfo = CH5_KEY_SIGS[relMajPc] || CH5_KEY_SIGS[0];
+        const arr = sigInfo.flats ? CH1_FLATS : CH1_SHARPS;
+        const semis = isMin ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+        const romans = isMin ? ['i', 'ii°', 'III', 'iv', 'v', 'VI', 'VII'] : ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'];
+        const quals = isMin ? ['m', '°', '', 'm', 'm', '', ''] : ['', 'm', 'm', '', '', 'm', '°'];
+        const keyName = `${arr[ch5OvState.keyPc]} ${isMin ? 'Minor' : 'Major'}`;
+        const relNote = isMin ? `${arr[relMajPc]} Major` : `${arr[(ch5OvState.keyPc + 9) % 12]}m`;
+        const shapeKeyPc = (ch5OvState.keyPc - ch5OvState.capo + 12) % 12;
+        const shapeArr = (CH5_KEY_SIGS[isMin ? (shapeKeyPc + 3) % 12 : shapeKeyPc] || CH5_KEY_SIGS[0]).flats ? CH1_FLATS : CH1_SHARPS;
+        const capoTxt = ch5OvState.capo > 0
+          ? ` • Capo ${ch5OvState.capo}: play ${shapeArr[shapeKeyPc]}${isMin ? 'm' : ''} shapes`
+          : ' • Open position (no capo)';
+        if (ch5Summary) ch5Summary.textContent = `${keyName} • ${sigInfo.sig} • Relative: ${relNote}${capoTxt}`;
+
+        const romRow = document.createElement('tr');
+        romRow.className = 'border-b border-slate-200';
+        const rH = document.createElement('th');
+        rH.scope = 'row';
+        rH.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        rH.textContent = 'Numeral';
+        romRow.appendChild(rH);
+
+        const chdRow = document.createElement('tr');
+        if (ch5OvState.capo > 0) chdRow.className = 'border-b border-slate-200';
+        const cH = document.createElement('th');
+        cH.scope = 'row';
+        cH.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        cH.textContent = 'Sounding';
+        chdRow.appendChild(cH);
+
+        const capoRow = document.createElement('tr');
+        const pH = document.createElement('th');
+        pH.scope = 'row';
+        pH.className = 'py-1.5 px-2.5 text-left font-bold text-amber-800 bg-amber-50/70 border-r border-slate-200 whitespace-nowrap';
+        pH.textContent = `Capo ${ch5OvState.capo} Shape`;
+        capoRow.appendChild(pH);
+
+        for (let i = 0; i < 7; i++) {
+          const isTonic = i === 0;
+          const isPrim = (!isMin && (i === 3 || i === 4)) || (isMin && (i === 3 || i === 4));
+          const cls = isTonic
+            ? 'bg-amber-100 text-amber-900 font-extrabold'
+            : isPrim
+              ? 'bg-emerald-50 text-emerald-900 font-bold'
+              : 'text-slate-700 font-semibold';
+
+          const tdR = document.createElement('td');
+          tdR.className = `py-1.5 px-2 border-r last:border-r-0 border-slate-200 ${cls}`;
+          tdR.textContent = romans[i];
+          romRow.appendChild(tdR);
+
+          const tdC = document.createElement('td');
+          tdC.className = `py-1.5 px-2 border-r last:border-r-0 border-slate-200 ${cls}`;
+          tdC.textContent = `${arr[(ch5OvState.keyPc + semis[i]) % 12]}${quals[i]}`;
+          chdRow.appendChild(tdC);
+
+          if (ch5OvState.capo > 0) {
+            const tdP = document.createElement('td');
+            tdP.className = 'py-1.5 px-2 border-r last:border-r-0 border-slate-200 font-bold text-indigo-800 bg-indigo-50/40';
+            tdP.textContent = `${shapeArr[(shapeKeyPc + semis[i]) % 12]}${quals[i]}`;
+            capoRow.appendChild(tdP);
+          }
+        }
+
+        ch5Tbody.innerHTML = '';
+        ch5Tbody.appendChild(romRow);
+        ch5Tbody.appendChild(chdRow);
+        if (ch5OvState.capo > 0) ch5Tbody.appendChild(capoRow);
+      }
+
+      if (ch5ToggleBtn) ch5ToggleBtn.addEventListener('click', () => { ch5OvState.open = !ch5OvState.open; renderCh5Overlay(); syncCh5OverlayVisibility(); });
+      if (ch5CloseBtn) ch5CloseBtn.addEventListener('click', () => { ch5OvState.open = false; syncCh5OverlayVisibility(); });
+      if (ch5KeySel) ch5KeySel.addEventListener('change', (e) => { ch5OvState.keyPc = parseInt(e.target.value, 10) || 0; renderCh5Overlay(); });
+      if (ch5ModeSel) ch5ModeSel.addEventListener('change', (e) => { ch5OvState.mode = e.target.value; renderCh5Overlay(); });
+      if (ch5CapoSel) ch5CapoSel.addEventListener('change', (e) => { ch5OvState.capo = parseInt(e.target.value, 10) || 0; renderCh5Overlay(); });
+
+      // ================================================================
+      // CHAPTER 6 OVERLAY: STRUM & SUBDIVISION GRID
+      // ================================================================
+      const CH6_PRESETS = {
+        island:    { meter: '4/4', subdiv: 2, tip: 'Miss beat 3 cleanly; keep arm moving continuously', counts: ['1','&','2','&','3','&','4','&'], strums: ['D','–','D','U','–','U','D','U'] },
+        backbeat:  { meter: '4/4', subdiv: 2, tip: 'Chuck (×) on beats 2 and 4 like a snare drum',      counts: ['1','&','2','&','3','&','4','&'], strums: ['D','–','×','U','–','U','×','U'] },
+        rock16:    { meter: '4/4', subdiv: 4, tip: 'One full 16th-note cycle per two beats (repeat for 3–4)', counts: ['1','e','&','a','2','e','&','a'], strums: ['D','–','D','U','–','U','D','U'] },
+        waltz:     { meter: '3/4', subdiv: 2, tip: 'Pluck bass root (B) on beat 1; light treble on 2 & 3', counts: ['1','&','2','&','3','&'], strums: ['B','–','D','U','D','U'] },
+        boomchick: { meter: '2/4', subdiv: 2, tip: 'Alternate root & 5th bass note on beat 1',            counts: ['1','&','2','&'], strums: ['B','–','D','U'] },
+        ballad68:  { meter: '6/8', subdiv: 1, tip: 'Strong pulse on 1 and 4; gentle treble on 2, 3, 5, 6', counts: ['1','2','3','4','5','6'], strums: ['D','–','U','D','D','U'] },
+        blues128:  { meter: '12/8',subdiv: 1, tip: 'Lean into 1, 4, 7, 10; accent beats 4 and 10 (D>)',    counts: ['1','2','3','4','5','6','7','8','9','10','11','12'], strums: ['D','D','U','D>','D','U','D','D','U','D>','D','U'] },
+        five4:     { meter: '5/4', subdiv: 2, tip: '3 + 2 feel: accent beat 1 and beat 4',                 counts: ['1','&','2','&','3','&','4','&','5','&'], strums: ['D','–','D','U','D','–','D','–','D','U'] },
+        m_44:      { meter: '4/4', subdiv: 2, tip: 'Simple quadruple • Strong beat 1, medium beat 3',      counts: ['1','&','2','&','3','&','4','&'], strums: ['D','U','D','U','D','U','D','U'] },
+        m_34:      { meter: '3/4', subdiv: 2, tip: 'Simple triple • Waltz feel (Strong–weak–weak)',        counts: ['1','&','2','&','3','&'], strums: ['D','U','D','U','D','U'] },
+        m_24:      { meter: '2/4', subdiv: 2, tip: 'Simple duple • March / upbeat folk (Strong–weak)',     counts: ['1','&','2','&'], strums: ['D','U','D','U'] },
+        m_68:      { meter: '6/8', subdiv: 1, tip: 'Compound duple • 2 big dotted-quarter pulses (1 & 4)', counts: ['1','2','3','4','5','6'], strums: ['D>','D','U','D>','D','U'] },
+        m_128:     { meter: '12/8',subdiv: 1, tip: 'Compound quadruple • 4 triplet groups (1, 4, 7, 10)',  counts: ['1','2','3','4','5','6','7','8','9','10','11','12'], strums: ['D>','D','U','D','D','U','D>','D','U','D','D','U'] },
+        m_54:      { meter: '5/4', subdiv: 2, tip: 'Quintuple (3+2) • Strong on 1, secondary on 4',        counts: ['1','&','2','&','3','&','4','&','5','&'], strums: ['D>','U','D','U','D','U','D>','U','D','U'] },
+        m_78:      { meter: '7/8', subdiv: 1, tip: 'Asymmetric (2+2+3) • Pulses on 1, 3, and 5',           counts: ['1','2','3','4','5','6','7'], strums: ['D>','U','D>','U','D>','D','U'] },
+      };
+      const ch6OvState = { open: false, preset: 'island' };
+      const ch6PageEl = document.getElementById('theory-page-5');
+      const ch6OvEl = document.getElementById('ch6-rhythm-overlay');
+      const ch6ToggleBtn = document.getElementById('ch6-overlay-toggle-btn');
+      const ch6ToggleLbl = document.getElementById('ch6-overlay-toggle-label');
+      const ch6PresetSel = document.getElementById('ch6-ov-preset');
+      const ch6SyncBtn = document.getElementById('ch6-ov-sync-btn');
+      const ch6CloseBtn = document.getElementById('ch6-ov-close-btn');
+      const ch6Summary = document.getElementById('ch6-ov-summary');
+      const ch6Tbody = document.getElementById('ch6-ov-tbody');
+
+      function syncCh6OverlayVisibility() {
+        const onCh6 = state.activeTab === 'theory' && state.theoryPage === 5;
+        const vis = ch6OvState.open && onCh6;
+        if (ch6OvEl) ch6OvEl.classList.toggle('hidden', !vis);
+        if (ch6PageEl) ch6PageEl.classList.toggle('ch-overlay-open', vis);
+        if (ch6ToggleBtn) ch6ToggleBtn.setAttribute('aria-pressed', String(ch6OvState.open));
+        if (ch6ToggleLbl) ch6ToggleLbl.textContent = ch6OvState.open ? 'Hide Strum & Subdivision Overlay' : 'Show Strum & Subdivision Overlay';
+      }
+
+      function renderCh6Overlay() {
+        if (!ch6Tbody) return;
+        const p = CH6_PRESETS[ch6OvState.preset] || CH6_PRESETS.island;
+        if (ch6Summary) ch6Summary.textContent = `Meter: ${p.meter} • ${p.tip} • Live-tracks global metronome when running`;
+
+        const cntRow = document.createElement('tr');
+        cntRow.className = 'border-b border-slate-200';
+        const cH = document.createElement('th');
+        cH.scope = 'row';
+        cH.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        cH.textContent = 'Count';
+        cntRow.appendChild(cH);
+
+        const strRow = document.createElement('tr');
+        const sH = document.createElement('th');
+        sH.scope = 'row';
+        sH.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        sH.textContent = 'Strum';
+        strRow.appendChild(sH);
+
+        p.counts.forEach((c, idx) => {
+          const st = p.strums[idx] || '–';
+          const isMain = /^\d+$/.test(c);
+          const tdC = document.createElement('td');
+          tdC.dataset.ch6Slot = String(idx);
+          tdC.className = `py-1.5 px-2 border-r last:border-r-0 border-slate-200 transition-colors ${isMain ? 'font-extrabold text-slate-900 bg-slate-50/70' : 'font-medium text-slate-500'}`;
+          tdC.textContent = c;
+          cntRow.appendChild(tdC);
+
+          const stCls = st === '–'
+            ? 'text-slate-300 font-normal'
+            : st === '×'
+              ? 'text-rose-700 font-extrabold bg-rose-50/60'
+              : st === 'B'
+                ? 'text-amber-800 font-extrabold bg-amber-50'
+                : st === 'D>'
+                  ? 'text-indigo-800 font-extrabold bg-indigo-50'
+                  : st === 'D'
+                    ? 'text-emerald-800 font-bold'
+                    : 'text-sky-700 font-bold';
+          const tdS = document.createElement('td');
+          tdS.dataset.ch6Slot = String(idx);
+          tdS.className = `py-1.5 px-2 border-r last:border-r-0 border-slate-200 transition-colors ${stCls}`;
+          tdS.textContent = st;
+          strRow.appendChild(tdS);
+        });
+
+        ch6Tbody.innerHTML = '';
+        ch6Tbody.appendChild(cntRow);
+        ch6Tbody.appendChild(strRow);
+      }
+
+      function syncCh6OverlayBeat(beatIdx, subIdx, subdiv) {
+        if (!ch6OvState.open || !ch6Tbody || state.activeTab !== 'theory' || state.theoryPage !== 5) return;
+        const p = CH6_PRESETS[ch6OvState.preset] || CH6_PRESETS.island;
+        const total = p.counts.length;
+        const slot = (beatIdx * p.subdiv + (subdiv === p.subdiv ? subIdx : 0)) % total;
+        ch6Tbody.querySelectorAll('td[data-ch6-slot]').forEach((td) => {
+          td.classList.toggle('ch6-beat-active', parseInt(td.dataset.ch6Slot, 10) === slot);
+        });
+      }
+
+      if (ch6ToggleBtn) ch6ToggleBtn.addEventListener('click', () => { ch6OvState.open = !ch6OvState.open; renderCh6Overlay(); syncCh6OverlayVisibility(); });
+      if (ch6CloseBtn) ch6CloseBtn.addEventListener('click', () => { ch6OvState.open = false; syncCh6OverlayVisibility(); });
+      if (ch6PresetSel) ch6PresetSel.addEventListener('change', (e) => { ch6OvState.preset = e.target.value; renderCh6Overlay(); });
+      if (ch6SyncBtn) ch6SyncBtn.addEventListener('click', () => {
+        const p = CH6_PRESETS[ch6OvState.preset] || CH6_PRESETS.island;
+        const mSel = document.getElementById('metro-meter');
+        if (mSel) { mSel.value = p.meter; mSel.dispatchEvent(new Event('change')); }
+      });
+
+      // ================================================================
+      // CHAPTER 7 OVERLAY: CAGED & CLOSED TRIAD ZONE FINDER
+      // ================================================================
+      // Base CAGED positions for C (keyPc=0): each entry = { shape, baseStart, span, rootStr }
+      const CH7_CAGED_BASE = [
+        { shape: 'C', baseStart: 0,  span: 3, rootStr: 'Str 5 & 2' },
+        { shape: 'A', baseStart: 3,  span: 2, rootStr: 'Str 5 & 3' },
+        { shape: 'G', baseStart: 5,  span: 3, rootStr: 'Str 6, 3 & 1' },
+        { shape: 'E', baseStart: 8,  span: 2, rootStr: 'Str 6, 4 & 1' },
+        { shape: 'D', baseStart: 10, span: 3, rootStr: 'Str 4 & 2' },
+      ];
+      // Closed triad shapes on string sets [3,2,1] (G=7, B=11, e=4) and [4,3,2] (D=2, G=7, B=11)
+      const CH7_TRIAD_OPEN = { '321': [7, 11, 4], '432': [2, 7, 11] };
+      const ch7OvState = { open: false, keyPc: 0, qual: 'maj', strSet: '321' };
+      const ch7PageEl = document.getElementById('theory-page-6');
+      const ch7OvEl = document.getElementById('ch7-caged-overlay');
+      const ch7ToggleBtn = document.getElementById('ch7-overlay-toggle-btn');
+      const ch7ToggleLbl = document.getElementById('ch7-overlay-toggle-label');
+      const ch7KeySel = document.getElementById('ch7-ov-key');
+      const ch7QualSel = document.getElementById('ch7-ov-qual');
+      const ch7StrSel = document.getElementById('ch7-ov-strings');
+      const ch7CloseBtn = document.getElementById('ch7-ov-close-btn');
+      const ch7ContentEl = document.getElementById('ch7-ov-content');
+
+      function syncCh7OverlayVisibility() {
+        const onCh7 = state.activeTab === 'theory' && state.theoryPage === 6;
+        const vis = ch7OvState.open && onCh7;
+        if (ch7OvEl) ch7OvEl.classList.toggle('hidden', !vis);
+        if (ch7PageEl) ch7PageEl.classList.toggle('ch-overlay-open', vis);
+        if (ch7ToggleBtn) ch7ToggleBtn.setAttribute('aria-pressed', String(ch7OvState.open));
+        if (ch7ToggleLbl) ch7ToggleLbl.textContent = ch7OvState.open ? 'Hide CAGED & Triad Zone Overlay' : 'Show CAGED & Triad Zone Overlay';
+      }
+
+      function computeClosedTriadFrets(openPcs, targetPcs) {
+        // Place lowest string note in frets 1..12, then stack adjacent strings within <=3 frets
+        let best = null;
+        for (let f0 = 0; f0 <= 12; f0++) {
+          if ((openPcs[0] + f0) % 12 !== targetPcs[0]) continue;
+          let f1 = (targetPcs[1] - openPcs[1] + 12) % 12;
+          while (f1 < f0 - 2) f1 += 12;
+          while (f1 - f0 > 3 && f1 >= 12) f1 -= 12;
+          let f2 = (targetPcs[2] - openPcs[2] + 12) % 12;
+          while (f2 < Math.min(f0, f1) - 2) f2 += 12;
+          while (f2 - Math.max(f0, f1) > 3 && f2 >= 12) f2 -= 12;
+          const span = Math.max(f0, f1, f2) - Math.min(f0, f1, f2);
+          if (span <= 4) { best = [f0, f1, f2]; break; }
+        }
+        return best || [0, 0, 0];
+      }
+
+      function renderCh7Overlay() {
+        if (!ch7ContentEl) return;
+        const useFlats = [1, 3, 5, 8, 10].includes(ch7OvState.keyPc);
+        const arr = useFlats ? CH1_FLATS : CH1_SHARPS;
+        const kName = `${arr[ch7OvState.keyPc]} ${ch7OvState.qual === 'min' ? 'Minor' : 'Major'}`;
+        const thirdSemi = ch7OvState.qual === 'min' ? 3 : 4;
+        const rPc = ch7OvState.keyPc;
+        const tPc = (rPc + thirdSemi) % 12;
+        const fPc = (rPc + 7) % 12;
+
+        // 5 CAGED zones sorted ascending up the neck
+        const zones = CH7_CAGED_BASE.map((z) => {
+          const start = (z.baseStart + ch7OvState.keyPc) % 12;
+          return { shape: z.shape, start, end: start + z.span, rootStr: z.rootStr };
+        }).sort((a, b) => a.start - b.start);
+
+        const openPcs = CH7_TRIAD_OPEN[ch7OvState.strSet] || CH7_TRIAD_OPEN['321'];
+        const strLbl = ch7OvState.strSet === '432' ? 'D–G–B' : 'G–B–e';
+        const invs = [
+          { label: 'Root Pos (1–3–5)', frets: computeClosedTriadFrets(openPcs, [rPc, tPc, fPc]), notes: `${arr[rPc]}–${arr[tPc]}–${arr[fPc]}` },
+          { label: '1st Inv (3–5–1)',  frets: computeClosedTriadFrets(openPcs, [tPc, fPc, rPc]), notes: `${arr[tPc]}–${arr[fPc]}–${arr[rPc]}` },
+          { label: '2nd Inv (5–1–3)',  frets: computeClosedTriadFrets(openPcs, [fPc, rPc, tPc]), notes: `${arr[fPc]}–${arr[rPc]}–${arr[tPc]}` },
+        ];
+
+        ch7ContentEl.innerHTML = `
+          <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
+            ${zones.map((z) => `
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5">
+                <div class="font-extrabold text-amber-800">${z.shape}${ch7OvState.qual === 'min' ? 'm' : ''} Shape</div>
+                <div class="font-bold text-slate-800 text-[11px]">Frets ${z.start}–${z.end}</div>
+                <div class="text-[10px] text-slate-500">${z.rootStr}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs">
+            ${invs.map((iv) => `
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-emerald-900 text-[11px]">${iv.label}</div>
+                  <div class="text-[10px] text-slate-500">${kName}: ${iv.notes}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] text-slate-500">${strLbl}</div>
+                  <div class="font-extrabold text-slate-900">${iv.frets.join('–')}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (ch7ToggleBtn) ch7ToggleBtn.addEventListener('click', () => { ch7OvState.open = !ch7OvState.open; renderCh7Overlay(); syncCh7OverlayVisibility(); });
+      if (ch7CloseBtn) ch7CloseBtn.addEventListener('click', () => { ch7OvState.open = false; syncCh7OverlayVisibility(); });
+      if (ch7KeySel) ch7KeySel.addEventListener('change', (e) => { ch7OvState.keyPc = parseInt(e.target.value, 10) || 0; renderCh7Overlay(); });
+      if (ch7QualSel) ch7QualSel.addEventListener('change', (e) => { ch7OvState.qual = e.target.value; renderCh7Overlay(); });
+      if (ch7StrSel) ch7StrSel.addEventListener('change', (e) => { ch7OvState.strSet = e.target.value; renderCh7Overlay(); });
+
+      function syncAllTheoryOverlays() {
+        syncCh1OverlayVisibility();
+        syncCh2OverlayVisibility();
+        if (typeof syncCh3OverlayVisibility === 'function') syncCh3OverlayVisibility();
+        if (typeof syncCh4OverlayVisibility === 'function') syncCh4OverlayVisibility();
+        syncCh5OverlayVisibility();
+        syncCh6OverlayVisibility();
+        syncCh7OverlayVisibility();
+      }
+
+      // ================================================================
+      // CHAPTER 3 FIXED BOTTOM OVERLAY: SCALE FORMULA & DEGREE STRIP
+      // ================================================================
+      const CH3_OV_SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const CH3_OV_FLATS  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+      const CH3_OV_SCALES = {
+        major: {
+          label: 'Major',
+          semitones: [0, 2, 4, 5, 7, 9, 11, 12],
+          degrees: ['1', '2', '3', '4', '5', '6', '7', '8'],
+          flatRoots: new Set([1, 3, 5, 8, 10]),
+        },
+        natural_minor: {
+          label: 'Natural Minor',
+          semitones: [0, 2, 3, 5, 7, 8, 10, 12],
+          degrees: ['1', '2', '♭3', '4', '5', '♭6', '♭7', '8'],
+          flatRoots: new Set([0, 2, 3, 5, 7, 8, 10]),
+        },
+        harmonic_minor: {
+          label: 'Harmonic Minor',
+          semitones: [0, 2, 3, 5, 7, 8, 11, 12],
+          degrees: ['1', '2', '♭3', '4', '5', '♭6', '7', '8'],
+          flatRoots: new Set([0, 2, 3, 5, 7, 8, 10]),
+        },
+        melodic_minor: {
+          label: 'Melodic Minor',
+          semitones: [0, 2, 3, 5, 7, 9, 11, 12],
+          degrees: ['1', '2', '♭3', '4', '5', '6', '7', '8'],
+          flatRoots: new Set([0, 2, 3, 5, 7, 10]),
+        },
+        major_pent: {
+          label: 'Major Pentatonic',
+          semitones: [0, 2, 4, 7, 9, 12],
+          degrees: ['1', '2', '3', '5', '6', '8'],
+          flatRoots: new Set([1, 3, 5, 8, 10]),
+        },
+        minor_pent: {
+          label: 'Minor Pentatonic',
+          semitones: [0, 3, 5, 7, 10, 12],
+          degrees: ['1', '♭3', '4', '5', '♭7', '8'],
+          flatRoots: new Set([0, 2, 3, 5, 7, 8, 10]),
+        },
+        blues: {
+          label: 'Blues',
+          semitones: [0, 3, 5, 6, 7, 10, 12],
+          degrees: ['1', '♭3', '4', '♭5', '5', '♭7', '8'],
+          flatRoots: new Set([0, 2, 3, 5, 7, 8, 10]),
+        },
+      };
+      const ch3OvState = { open: false, rootPc: 0, scale: 'major', useFlats: false };
+
+      const ch3PageEl = document.getElementById('theory-page-2');
+      const ch3ScaleExamples = ch3PageEl ? Array.from(ch3PageEl.querySelectorAll('.ch3-scale-example')) : [];
+      const ch3OvEl = document.getElementById('ch3-scales-overlay');
+      const ch3OvToggleBtn = document.getElementById('ch3-overlay-toggle-btn');
+      const ch3OvToggleLbl = document.getElementById('ch3-overlay-toggle-label');
+      const ch3OvRootSel = document.getElementById('ch3-ov-root');
+      const ch3OvScaleSel = document.getElementById('ch3-ov-scale');
+      const ch3OvAccBtn = document.getElementById('ch3-ov-acc-btn');
+      const ch3OvCloseBtn = document.getElementById('ch3-ov-close-btn');
+      const ch3OvSummary = document.getElementById('ch3-ov-summary');
+      const ch3OvTbody = document.getElementById('ch3-ov-tbody');
+
+      function ch3StepLabel(diff) {
+        if (diff === 1) return { text: 'H', cls: 'ch3-step-h', title: 'Half step (1 semitone)' };
+        if (diff === 2) return { text: 'W', cls: 'ch3-step-w', title: 'Whole step (2 semitones)' };
+        if (diff === 3) return { text: 'W+H', cls: 'ch3-step-wh', title: 'Whole + Half step (3 semitones)' };
+        return { text: `+${diff}`, cls: 'ch3-step-wh', title: `${diff} semitones` };
+      }
+
+      function syncCh3ScaleExamplesState() {
+        const onCh3 = state.activeTab === 'theory' && state.theoryPage === 2;
+        const interactive = ch3OvState.open && onCh3;
+        if (ch3PageEl) ch3PageEl.classList.toggle('ch3-overlay-open', interactive);
+        ch3ScaleExamples.forEach((el) => {
+          const rMatch = parseInt(el.dataset.ch3Root, 10) === ch3OvState.rootPc;
+          const sMatch = el.dataset.ch3Scale === ch3OvState.scale;
+          const isMatch = interactive && rMatch && sMatch;
+          el.classList.toggle('ch3-scale-active', isMatch);
+          if (interactive) {
+            el.setAttribute('role', 'button');
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('title', 'Click to display in Scale Formula overlay');
+            el.setAttribute('aria-pressed', String(isMatch));
+          } else {
+            el.removeAttribute('role');
+            el.removeAttribute('tabindex');
+            el.removeAttribute('title');
+            el.removeAttribute('aria-pressed');
+          }
+        });
+      }
+
+      function syncCh3OverlayVisibility() {
+        const onCh3 = state.activeTab === 'theory' && state.theoryPage === 2;
+        const visible = ch3OvState.open && onCh3;
+        if (ch3OvEl) ch3OvEl.classList.toggle('hidden', !visible);
+        if (ch3OvToggleBtn) ch3OvToggleBtn.setAttribute('aria-pressed', String(ch3OvState.open));
+        if (ch3OvToggleLbl) ch3OvToggleLbl.textContent = ch3OvState.open ? 'Hide Scale Formula & Degree Overlay' : 'Show Scale Formula & Degree Overlay';
+        syncCh3ScaleExamplesState();
+      }
+
+      function renderCh3Overlay() {
+        if (!ch3OvTbody) return;
+        const def = CH3_OV_SCALES[ch3OvState.scale] || CH3_OV_SCALES.major;
+        const notesArr = ch3OvState.useFlats ? CH3_OV_FLATS : CH3_OV_SHARPS;
+        const notes = def.semitones.map((s) => notesArr[(ch3OvState.rootPc + s) % 12]);
+        const steps = [];
+        for (let i = 0; i < def.semitones.length - 1; i++) {
+          steps.push(ch3StepLabel(def.semitones[i + 1] - def.semitones[i]));
+        }
+
+        if (ch3OvAccBtn) ch3OvAccBtn.textContent = ch3OvState.useFlats ? '# / ♭: Flats' : '# / ♭: Sharps';
+        if (ch3OvSummary) {
+          const rName = notesArr[ch3OvState.rootPc];
+          const stepStr = steps.map((st) => st.text).join('–');
+          ch3OvSummary.textContent = `${rName} ${def.label} (${notes.slice(0, -1).join('–')}) • Steps: ${stepStr} • Click any highlighted scale example above`;
+        }
+
+        const degRow = document.createElement('tr');
+        degRow.className = 'border-b border-slate-200';
+        const degHdr = document.createElement('th');
+        degHdr.scope = 'row';
+        degHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        degHdr.textContent = 'Scale Degree';
+        degRow.appendChild(degHdr);
+
+        const noteRow = document.createElement('tr');
+        const noteHdr = document.createElement('th');
+        noteHdr.scope = 'row';
+        noteHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        noteHdr.textContent = 'Actual Note';
+        noteRow.appendChild(noteHdr);
+
+        for (let i = 0; i < def.semitones.length; i++) {
+          const isTonic = i === 0 || i === def.semitones.length - 1;
+          const degText = def.degrees[i];
+          const isBlue = degText === '♭5';
+          const cellCls = isTonic
+            ? 'bg-amber-100 text-amber-900 font-extrabold'
+            : isBlue
+              ? 'bg-indigo-50 text-indigo-800 font-bold'
+              : 'bg-emerald-50/70 text-emerald-900 font-bold';
+
+          const tdDeg = document.createElement('td');
+          tdDeg.className = `py-1.5 px-2 border-r last:border-r-0 border-slate-200 whitespace-nowrap ${cellCls}`;
+          tdDeg.textContent = degText;
+          degRow.appendChild(tdDeg);
+
+          const tdNote = document.createElement('td');
+          tdNote.className = `py-1.5 px-2 border-r last:border-r-0 border-slate-200 whitespace-nowrap ${cellCls}`;
+          tdNote.textContent = notes[i];
+          noteRow.appendChild(tdNote);
+
+          // Interleaved W / H / W+H step connector column spanning both rows
+          if (i < steps.length) {
+            const st = steps[i];
+            const tdStep = document.createElement('td');
+            tdStep.rowSpan = 2;
+            tdStep.title = st.title;
+            tdStep.className = `py-1 px-1 border-r border-slate-200 align-middle ${st.cls}`;
+            tdStep.innerHTML = `<div class="font-extrabold text-[11px] leading-tight whitespace-nowrap">${st.text}</div><div class="text-[10px] opacity-75 leading-none mt-0.5">→</div>`;
+            degRow.appendChild(tdStep);
+          }
+        }
+
+        ch3OvTbody.innerHTML = '';
+        ch3OvTbody.appendChild(degRow);
+        ch3OvTbody.appendChild(noteRow);
+        syncCh3ScaleExamplesState();
+      }
+
+      if (ch3OvToggleBtn) {
+        ch3OvToggleBtn.addEventListener('click', () => {
+          ch3OvState.open = !ch3OvState.open;
+          renderCh3Overlay();
+          syncCh3OverlayVisibility();
+        });
+      }
+      if (ch3OvCloseBtn) {
+        ch3OvCloseBtn.addEventListener('click', () => {
+          ch3OvState.open = false;
+          syncCh3OverlayVisibility();
+        });
+      }
+      if (ch3OvRootSel) {
+        ch3OvRootSel.addEventListener('change', (e) => {
+          ch3OvState.rootPc = parseInt(e.target.value, 10) || 0;
+          const def = CH3_OV_SCALES[ch3OvState.scale];
+          if (def) ch3OvState.useFlats = def.flatRoots.has(ch3OvState.rootPc);
+          renderCh3Overlay();
+        });
+      }
+      if (ch3OvScaleSel) {
+        ch3OvScaleSel.addEventListener('change', (e) => {
+          ch3OvState.scale = e.target.value;
+          const def = CH3_OV_SCALES[ch3OvState.scale];
+          if (def) ch3OvState.useFlats = def.flatRoots.has(ch3OvState.rootPc);
+          renderCh3Overlay();
+        });
+      }
+      if (ch3OvAccBtn) {
+        ch3OvAccBtn.addEventListener('click', () => {
+          ch3OvState.useFlats = !ch3OvState.useFlats;
+          renderCh3Overlay();
+        });
+      }
+
+      function handleCh3ScaleExampleSelect(el) {
+        if (!ch3OvState.open) return;
+        const scaleKey = el.dataset.ch3Scale;
+        if (!scaleKey || !CH3_OV_SCALES[scaleKey]) return;
+        ch3OvState.rootPc = parseInt(el.dataset.ch3Root, 10) || 0;
+        ch3OvState.scale = scaleKey;
+        ch3OvState.useFlats = el.dataset.ch3Flats === 'true';
+        if (ch3OvRootSel) ch3OvRootSel.value = String(ch3OvState.rootPc);
+        if (ch3OvScaleSel) ch3OvScaleSel.value = scaleKey;
+        renderCh3Overlay();
+      }
+
+      ch3ScaleExamples.forEach((el) => {
+        el.addEventListener('click', () => handleCh3ScaleExampleSelect(el));
+        el.addEventListener('keydown', (e) => {
+          if (!ch3OvState.open) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleCh3ScaleExampleSelect(el);
+          }
+        });
+      });
+
+      const CH4_OV_SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const CH4_OV_FLATS  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+      const CH4_OV_FORMULAS = {
+        none: [],
+        maj:  [0, 4, 7],
+        min:  [0, 3, 7],
+        dim:  [0, 3, 6],
+        aug:  [0, 4, 8],
+        maj7: [0, 4, 7, 11],
+        dom7: [0, 4, 7, 10],
+        min7: [0, 3, 7, 10],
+        m7b5: [0, 3, 6, 10],
+        dim7: [0, 3, 6, 9],
+        sus2: [0, 2, 7],
+        sus4: [0, 5, 7],
+        add9: [0, 2, 4, 7],
+        dom9: [0, 2, 4, 7, 10],
+      };
+      // Ascending tertian/step sequence for the 4th "Stacking 3rds" row
+      const CH4_OV_STACK_META = {
+        maj:  { tones: [0, 4, 7],      tail: 'M3 + m3 = Major triad' },
+        min:  { tones: [0, 3, 7],      tail: 'm3 + M3 = Minor triad' },
+        dim:  { tones: [0, 3, 6],      tail: 'm3 + m3 = Dim triad' },
+        aug:  { tones: [0, 4, 8],      tail: 'M3 + M3 = Aug triad' },
+        maj7: { tones: [0, 4, 7, 11],  tail: 'M3·m3·M3' },
+        dom7: { tones: [0, 4, 7, 10],  tail: 'M3·m3·m3' },
+        min7: { tones: [0, 3, 7, 10],  tail: 'm3·M3·m3' },
+        m7b5: { tones: [0, 3, 6, 10],  tail: 'm3·m3·M3' },
+        dim7: { tones: [0, 3, 6, 9],   tail: 'm3·m3·m3 (sym)' },
+        sus2: { tones: [0, 2, 7],      tail: 'No 3rd (sus2)' },
+        sus4: { tones: [0, 5, 7],      tail: 'No 3rd (sus4)' },
+        add9: { tones: [0, 4, 7],      addNote: 2 },
+        dom9: { tones: [0, 4, 7, 10],  wrap9: true },
+      };
+      const ch4OvState = { open: false, rootPc: 0, chord: 'maj', useFlats: false };
+
+      const ch4PageEl = document.getElementById('theory-page-3');
+      const ch4ChordExamples = ch4PageEl ? Array.from(ch4PageEl.querySelectorAll('.ch4-chord-example')) : [];
+      const ch4OvEl = document.getElementById('ch4-intervals-overlay');
+      const ch4OvToggleBtn = document.getElementById('ch4-overlay-toggle-btn');
+      const ch4OvToggleLbl = document.getElementById('ch4-overlay-toggle-label');
+      const ch4OvRootSel = document.getElementById('ch4-ov-root');
+      const ch4OvChordSel = document.getElementById('ch4-ov-chord');
+      const ch4OvAccBtn = document.getElementById('ch4-ov-acc-btn');
+      const ch4OvCloseBtn = document.getElementById('ch4-ov-close-btn');
+      const ch4OvSummary = document.getElementById('ch4-ov-summary');
+      const ch4OvTbody = document.getElementById('ch4-ov-tbody');
+
+      function syncCh4ChordExamplesState() {
+        const onCh4 = state.activeTab === 'theory' && state.theoryPage === 3;
+        const interactive = ch4OvState.open && onCh4;
+        if (ch4PageEl) ch4PageEl.classList.toggle('ch4-overlay-open', interactive);
+        ch4ChordExamples.forEach((el) => {
+          const isMatch = interactive && ch4OvState.rootPc === 0 && el.dataset.ch4Chord === ch4OvState.chord;
+          el.classList.toggle('ch4-chord-active', isMatch);
+          if (interactive) {
+            el.setAttribute('role', 'button');
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('title', 'Click to display in Intervals from Root overlay');
+            el.setAttribute('aria-pressed', String(isMatch));
+          } else {
+            el.removeAttribute('role');
+            el.removeAttribute('tabindex');
+            el.removeAttribute('title');
+            el.removeAttribute('aria-pressed');
+          }
+        });
+      }
+
+      function syncCh4OverlayVisibility() {
+        const onCh4 = state.activeTab === 'theory' && state.theoryPage === 3;
+        const visible = ch4OvState.open && onCh4;
+        if (ch4OvEl) ch4OvEl.classList.toggle('hidden', !visible);
+        if (ch4OvToggleBtn) ch4OvToggleBtn.setAttribute('aria-pressed', String(ch4OvState.open));
+        if (ch4OvToggleLbl) ch4OvToggleLbl.textContent = ch4OvState.open ? 'Hide Intervals from Root Overlay' : 'Show Intervals from Root Overlay';
+        syncCh4ChordExamplesState();
+      }
+
+      function renderCh4Overlay() {
+        if (!ch4OvTbody) return;
+        const notesArr = ch4OvState.useFlats ? CH4_OV_FLATS : CH4_OV_SHARPS;
+        const formula = CH4_OV_FORMULAS[ch4OvState.chord] || [];
+        const hasFormula = formula.length > 0;
+        const activeSet = new Set(formula);
+
+        if (ch4OvAccBtn) ch4OvAccBtn.textContent = ch4OvState.useFlats ? '# / ♭: Flats' : '# / ♭: Sharps';
+        if (ch4OvSummary) {
+          const rName = notesArr[ch4OvState.rootPc];
+          if (hasFormula) {
+            const ivNames = formula.map((s) => IDENT_SEMITONE_SHORTHAND[s]).join(' · ');
+            const nNames = formula.map((s) => notesArr[(ch4OvState.rootPc + s) % 12]).join('–');
+            ch4OvSummary.textContent = `${rName} (${nNames}) • ${ivNames} • Click any highlighted C chord above`;
+          } else {
+            ch4OvSummary.textContent = `All 12 intervals from ${rName} • Click any highlighted C chord above`;
+          }
+        }
+
+        const topRow = document.createElement('tr');
+        topRow.className = 'border-b border-slate-200';
+        const topHdr = document.createElement('th');
+        topHdr.scope = 'row';
+        topHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        topHdr.textContent = 'Semitones';
+        topRow.appendChild(topHdr);
+
+        const midRow = document.createElement('tr');
+        midRow.className = 'border-b border-slate-200';
+        const midHdr = document.createElement('th');
+        midHdr.scope = 'row';
+        midHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        midHdr.textContent = 'Interval';
+        midRow.appendChild(midHdr);
+
+        const noteRow = document.createElement('tr');
+        noteRow.className = 'border-b border-slate-200';
+        const noteHdr = document.createElement('th');
+        noteHdr.scope = 'row';
+        noteHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        noteHdr.textContent = 'Note';
+        noteRow.appendChild(noteHdr);
+
+        for (let s = 0; s <= 12; s++) {
+          const isRoot = s === 0;
+          const isActive = hasFormula && s !== 0 && activeSet.has(s);
+          const cellCls = isRoot
+            ? 'bg-amber-100 text-amber-900 font-extrabold'
+            : isActive
+              ? 'bg-emerald-50 text-emerald-800 font-bold'
+              : hasFormula
+                ? 'text-slate-400'
+                : 'text-slate-700 font-medium';
+
+          const tdTop = document.createElement('td');
+          tdTop.className = `py-1.5 px-1.5 border-r last:border-r-0 border-slate-200 transition-colors ${cellCls}`;
+          tdTop.textContent = String(s);
+          topRow.appendChild(tdTop);
+
+          const tdMid = document.createElement('td');
+          tdMid.className = `py-1.5 px-1.5 border-r last:border-r-0 border-slate-200 transition-colors ${cellCls}`;
+          tdMid.textContent = IDENT_SEMITONE_SHORTHAND[s];
+          midRow.appendChild(tdMid);
+
+          const tdNote = document.createElement('td');
+          tdNote.className = `py-1.5 px-1.5 border-r last:border-r-0 border-slate-200 transition-colors ${cellCls}`;
+          tdNote.textContent = notesArr[(ch4OvState.rootPc + s) % 12];
+          noteRow.appendChild(tdNote);
+        }
+
+        // 4th Row: Stacking 3rds (note-to-note step spans across semitone columns)
+        const stackRow = document.createElement('tr');
+        const stackHdr = document.createElement('th');
+        stackHdr.scope = 'row';
+        stackHdr.className = 'py-1.5 px-2.5 text-left font-bold text-slate-600 bg-slate-50 border-r border-slate-200 whitespace-nowrap';
+        stackHdr.textContent = 'Stacking 3rds';
+        stackRow.appendChild(stackHdr);
+
+        const meta = CH4_OV_STACK_META[ch4OvState.chord];
+        if (!meta) {
+          const tdHint = document.createElement('td');
+          tdHint.colSpan = 13;
+          tdHint.className = 'py-1.5 px-2 text-center text-slate-500 italic';
+          tdHint.textContent = 'Select a chord above or click a C example chord on the page to see how its 3rds stack.';
+          stackRow.appendChild(tdHint);
+        } else {
+          let usedCols = 0;
+          const tones = meta.tones;
+          for (let i = 0; i < tones.length - 1; i++) {
+            const fromS = tones[i];
+            const toS = tones[i + 1];
+            const step = toS - fromS;
+            const ivName = IDENT_SEMITONE_SHORTHAND[step] || `+${step}`;
+            const fromNote = notesArr[(ch4OvState.rootPc + fromS) % 12];
+            const toNote = notesArr[(ch4OvState.rootPc + toS) % 12];
+            const toneCls = step === 4 ? 'ch4-stack-M3' : step === 3 ? 'ch4-stack-m3' : 'ch4-stack-other';
+
+            const tdStep = document.createElement('td');
+            tdStep.colSpan = step;
+            tdStep.className = `py-1 px-1 border-r border-slate-200 leading-tight ${toneCls}`;
+            tdStep.innerHTML = `<div class="font-bold whitespace-nowrap">+${step} (${ivName}) →</div><div class="text-[10px] opacity-85 whitespace-nowrap">${fromNote}→${toNote}</div>`;
+            stackRow.appendChild(tdStep);
+            usedCols += step;
+          }
+
+          const remCols = 13 - usedCols;
+          if (remCols > 0) {
+            const tdTail = document.createElement('td');
+            tdTail.colSpan = remCols;
+            if (meta.wrap9) {
+              const n7 = notesArr[(ch4OvState.rootPc + 10) % 12];
+              const n9 = notesArr[(ch4OvState.rootPc + 2) % 12];
+              tdTail.className = 'py-1 px-1 leading-tight ch4-stack-M3';
+              tdTail.innerHTML = `<div class="font-bold whitespace-nowrap">+4 (M3) ↺</div><div class="text-[10px] opacity-85 whitespace-nowrap">${n7}→${n9} (9th)</div>`;
+            } else if (meta.addNote !== undefined) {
+              const n9 = notesArr[(ch4OvState.rootPc + meta.addNote) % 12];
+              tdTail.className = 'py-1 px-2 text-center text-[11px] font-medium text-slate-600 bg-slate-50/70';
+              tdTail.textContent = `M3 + m3 triad + 9th (${n9} at +2, no 7th)`;
+            } else {
+              tdTail.className = 'py-1 px-2 text-center text-[11px] font-medium text-slate-500 bg-slate-50/60 whitespace-nowrap';
+              tdTail.textContent = meta.tail || '';
+            }
+            stackRow.appendChild(tdTail);
+          }
+        }
+
+        ch4OvTbody.innerHTML = '';
+        ch4OvTbody.appendChild(topRow);
+        ch4OvTbody.appendChild(midRow);
+        ch4OvTbody.appendChild(noteRow);
+        ch4OvTbody.appendChild(stackRow);
+        syncCh4ChordExamplesState();
+      }
+
+      // Wire clickable C example chords inside Chapter 4 (active only when overlay is open)
+      function handleCh4ChordExampleSelect(el) {
+        if (!ch4OvState.open) return;
+        const chordKey = el.dataset.ch4Chord;
+        if (!chordKey || !CH4_OV_FORMULAS[chordKey]) return;
+        ch4OvState.rootPc = 0;
+        ch4OvState.chord = chordKey;
+        ch4OvState.useFlats = el.dataset.ch4Flats === 'true';
+        if (ch4OvRootSel) ch4OvRootSel.value = '0';
+        if (ch4OvChordSel) ch4OvChordSel.value = chordKey;
+        renderCh4Overlay();
+      }
+
+      ch4ChordExamples.forEach((el) => {
+        el.addEventListener('click', () => handleCh4ChordExampleSelect(el));
+        el.addEventListener('keydown', (e) => {
+          if (!ch4OvState.open) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleCh4ChordExampleSelect(el);
+          }
+        });
+      });
+
+      if (ch4OvToggleBtn) {
+        ch4OvToggleBtn.addEventListener('click', () => {
+          ch4OvState.open = !ch4OvState.open;
+          renderCh4Overlay();
+          syncCh4OverlayVisibility();
+        });
+      }
+      if (ch4OvCloseBtn) {
+        ch4OvCloseBtn.addEventListener('click', () => {
+          ch4OvState.open = false;
+          syncCh4OverlayVisibility();
+        });
+      }
+      if (ch4OvRootSel) {
+        ch4OvRootSel.addEventListener('change', (e) => {
+          ch4OvState.rootPc = parseInt(e.target.value, 10) || 0;
+          renderCh4Overlay();
+        });
+      }
+      if (ch4OvChordSel) {
+        ch4OvChordSel.addEventListener('change', (e) => {
+          ch4OvState.chord = e.target.value;
+          renderCh4Overlay();
+        });
+      }
+      if (ch4OvAccBtn) {
+        ch4OvAccBtn.addEventListener('click', () => {
+          ch4OvState.useFlats = !ch4OvState.useFlats;
+          renderCh4Overlay();
+        });
+      }
+      renderCh4Overlay();
+
     })();
   </script>
 </body>
